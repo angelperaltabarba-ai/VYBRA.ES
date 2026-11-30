@@ -108,7 +108,10 @@ body.nocur,body.nocur *{cursor:none!important}
 .rip{position:fixed;z-index:29;width:60px;height:60px;margin:-30px;border-radius:50%;border:3px solid var(--red);pointer-events:none;animation:rip .7s var(--e) forwards}
 @keyframes rip{from{transform:scale(.2);opacity:1}to{transform:scale(1.4);opacity:0}}
 .demo{padding-left:60vw;padding-right:4vw}
-.demo .h2{font-size:clamp(30px,3.2vw,60px)}
+.demo .h2{font-size:clamp(40px,4.7vw,90px);line-height:1}
+.demo .h2 .y{text-shadow:0 0 .6em rgba(229,18,27,.55)}
+.demo .kick{font-size:clamp(14px,1.3vw,22px);margin-bottom:3vh}
+.demo .feat li{font-size:clamp(16px,1.35vw,25px)}
 .feat{list-style:none;margin-top:3.2vh;display:grid;gap:1.6vh}
 .feat li{display:flex;gap:.8em;align-items:flex-start;font:500 clamp(15px,1.2vw,22px)/1.35 var(--fh);color:rgba(255,255,255,.86)}
 .feat li::before{content:"";flex:none;width:.5em;height:.5em;margin-top:.42em;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
@@ -118,8 +121,8 @@ body.nocur,body.nocur *{cursor:none!important}
 /* chat de Atlas */
 #atlas{position:fixed;z-index:25;right:4vw;bottom:9vh;width:min(36vw,620px);display:grid;gap:1.2vh;opacity:0;transform:translateY(30px);transition:opacity .7s var(--e),transform .9s var(--e);pointer-events:none}
 #atlas.v{opacity:1;transform:none}
-#s-sleep .feat,#s-sleep .badge{transition:opacity .6s}
-#s-sleep.atl .feat,#s-sleep.atl .badge{opacity:0}
+#s-ficha .feat,#s-ficha .badge{transition:opacity .6s}
+#s-ficha.atl .feat,#s-ficha.atl .badge{opacity:0}
 .bub{max-width:92%;padding:1em 1.2em;border-radius:20px;font:500 clamp(14px,1.1vw,20px)/1.4 var(--fh);box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .bub.me{justify-self:end;background:#fff;color:#0b0b0d;border-bottom-right-radius:6px}
 .bub.ai{background:rgba(24,24,28,.92);border:1px solid var(--line);border-bottom-left-radius:6px;backdrop-filter:blur(16px)}
@@ -152,9 +155,9 @@ body.nocur,body.nocur *{cursor:none!important}
 .kpi span{display:block;margin-top:1.2vh;font:600 clamp(14px,1.1vw,20px)/1.3 var(--fh);color:var(--mut)}
 .tl{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1vw;margin-top:5vh}
 .tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--red),rgba(229,18,27,.2));transform-origin:0 50%;transform:scaleX(0);transition:transform 2s var(--io) .5s}
-.on .tl::before{transform:scaleX(1)}
+.l2 .tl::before{transform:scaleX(1)}
 .tl div{position:relative;padding-top:4vh;opacity:0;transform:translateY(14px);transition:opacity .6s var(--e),transform .8s var(--e)}
-.on .tl div{opacity:1;transform:none;transition-delay:calc(.7s + var(--i)*.22s)}
+.l2 .tl div{opacity:1;transform:none;transition-delay:calc(.7s + var(--i)*.22s)}
 .tl div::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:#000;border:3px solid var(--red)}
 .tl b{display:block;font:800 clamp(13px,1vw,18px)/1 var(--fh);color:var(--red);letter-spacing:.04em}
 .tl span{display:block;margin-top:.8vh;font:600 clamp(13px,1vw,18px)/1.3 var(--fh)}
@@ -219,6 +222,7 @@ body.nocur,body.nocur *{cursor:none!important}
 .ph2 video{width:100%;height:100%;object-fit:cover;border-radius:2.1vw;display:block;background:#000}
 #s-reel.zoom .lap{transform:translate(-50%,-50%) scale(1.62);padding:0;border-radius:0}
 #s-reel.zoom .lap video{border-radius:0}
+body.zoomreel .brandmark,body.zoomreel #chap{opacity:0;transition:opacity .5s}
 #s-reel.zoom .ph2{transform:translate(40vw,10vh) rotate(12deg);opacity:0;transition-delay:0s}
 #s-reel.zoom .reelcap{opacity:0;transform:translateX(-40px)}
 /* respaldo grabado dentro del portátil */
@@ -246,6 +250,59 @@ body.nocur,body.nocur *{cursor:none!important}
 @keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.45)}28%{transform:scale(1)}42%{transform:scale(1.25)}70%{transform:scale(1)}}
 .collapse .src{opacity:0;transition:opacity .5s}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
+
+/* gala v2 */
+#s-open{flex-direction:row;justify-content:center;align-items:center;gap:5vw;text-align:left}
+#s-open .watch{height:82vh;margin-bottom:0;flex:none}
+#s-open .openq{margin:0;max-width:15ch;font-size:clamp(34px,4.6vw,88px);position:relative;z-index:2}
+#s-open .bigecg{position:absolute;left:0;right:0;top:50%;width:100%;height:22vh;transform:translateY(-50%);opacity:.5;z-index:1;pointer-events:none}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4vw;margin-top:5vh}
+.svc>div{border:1px solid var(--line);border-radius:26px;padding:4vh 1.6vw;background:var(--card);backdrop-filter:blur(14px);opacity:0;transform:translateY(40px);transition:opacity .8s var(--e),transform 1s var(--e)}
+.on .svc>div{opacity:1;transform:none;transition-delay:calc(.4s + var(--i)*.13s)}
+.svc .ico{margin:0 0 2.4vh;width:clamp(48px,3.8vw,72px);height:clamp(48px,3.8vw,72px)}
+.svc b{display:block;font:800 clamp(22px,2.1vw,40px)/1.05 var(--fh);letter-spacing:-.02em}
+.svc span{display:block;margin-top:1.2vh;font:500 clamp(15px,1.2vw,22px)/1.4 var(--fh);color:rgba(255,255,255,.75)}
+.svcnote{margin-top:4vh;font:700 clamp(18px,1.6vw,30px)/1.3 var(--fh);color:#fff}
+.svcnote em{font-style:normal;color:var(--red)}
+#s-biz{justify-content:flex-start;padding-top:11vh}
+#s-biz .h2{font-size:clamp(34px,4vw,76px)}
+#s-biz .plans{margin-top:3vh}
+#s-biz .plan{padding:3vh 1.5vw}
+#s-biz .plan h4{font-size:clamp(20px,1.9vw,36px)}
+#s-biz .plan .pr{font-size:clamp(40px,4.4vw,84px)}
+#s-biz .plan p{font-size:clamp(15px,1.3vw,24px)}
+.clubbar{display:flex;align-items:center;gap:2.4vw;margin-top:3vh;padding:3.4vh 2.4vw;border-radius:30px;border:2px solid var(--red);background:linear-gradient(120deg,rgba(229,18,27,.22),rgba(229,18,27,.05));box-shadow:0 30px 80px rgba(229,18,27,.25);opacity:0;transform:translateY(40px);transition:opacity .9s var(--e) .9s,transform 1.1s var(--e) .9s}
+.on .clubbar{opacity:1;transform:none}
+.clubbar .ico{margin:0;flex:none;width:clamp(56px,4.4vw,84px);height:clamp(56px,4.4vw,84px)}
+.clubbar .ct{flex:1;min-width:0}
+.clubbar h4{font:800 clamp(30px,3.4vw,66px)/1 var(--fh);letter-spacing:-.04em}
+.clubbar p{margin-top:1vh;font:600 clamp(15px,1.3vw,24px)/1.35 var(--fh);color:rgba(255,255,255,.85)}
+.clubbar .cp{text-align:right;flex:none}
+.clubbar .cp b{display:block;font:italic 900 clamp(44px,5vw,96px)/1 var(--fl);letter-spacing:-.02em;color:#fff}
+.clubbar .cp b small{font:600 .3em var(--fh);opacity:.8;margin-left:.3em}
+.clubbar .cp s{display:block;font:600 clamp(14px,1.2vw,22px)/1 var(--fh);color:var(--mut);margin-bottom:.6vh}
+.clubbar .cp span{display:block;margin-top:.8vh;font:700 clamp(13px,1vw,18px)/1.2 var(--fh);color:var(--red);letter-spacing:.06em;text-transform:uppercase}
+/* diferencia + logros en dos capas */
+.lay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 7vw;transition:opacity .8s var(--e),transform 1s var(--e),filter .8s var(--e)}
+.lay.b{opacity:0;transform:translateY(30px);filter:blur(10px);pointer-events:none}
+#s-diff.l2 .lay.a{opacity:0;transform:translateY(-30px);filter:blur(10px)}
+#s-diff.l2 .lay.b{opacity:1;transform:none;filter:none}
+.vs{display:flex;align-items:stretch;gap:0;margin-top:4vh;max-width:1560px}
+.vs .srcs{flex:0 0 34%;display:grid;gap:2vh}
+.vs .s3{border:1px dashed rgba(255,255,255,.28);border-radius:22px;padding:2.4vh 1.4vw;background:rgba(255,255,255,.04);opacity:0;transform:translateX(-30px);transition:opacity .7s var(--e),transform .9s var(--e)}
+.on .vs .s3{opacity:1;transform:none;transition-delay:calc(.4s + var(--i)*.2s)}
+.vs .s3 b{display:block;font:800 clamp(18px,1.6vw,30px)/1.1 var(--fh)}
+.vs .s3 span{display:block;margin-top:.6vh;font:500 clamp(14px,1.1vw,20px)/1.35 var(--fh);color:var(--mut)}
+.vs svg{flex:1;min-width:0;height:auto;align-self:stretch}
+.vs svg path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .9s var(--e)}
+.on .vs svg path{opacity:1;transition-delay:calc(1.2s + var(--i)*.15s)}
+.vs .vyc{flex:0 0 34%;align-self:center;border-radius:30px;background:var(--red);padding:3.4vh 1.8vw;box-shadow:0 30px 90px rgba(229,18,27,.5);opacity:0;transform:scale(.9);transition:opacity .8s var(--e),transform 1.1s var(--e)}
+.on .vs .vyc{opacity:1;transform:none;transition-delay:1.7s}
+.vs .vyc h4{font:800 clamp(30px,3vw,58px)/1 var(--fh);letter-spacing:-.04em}
+.vs .vyc ul{list-style:none;margin-top:2vh;display:grid;gap:1.1vh}
+.vs .vyc li{font:600 clamp(15px,1.2vw,22px)/1.3 var(--fh);display:flex;gap:.6em}
+.vs .vyc li::before{content:"✓";font-weight:900}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -281,7 +338,7 @@ body.nocur,body.nocur *{cursor:none!important}
   <div id="chaos"></div>
   <div id="fieldc">
     <p class="kick">Lo medimos con nuestra propia base de datos</p>
-    <h2 class="h2">Un año de carreras en España. <span class="y">¿Cuánto hay que mirar?</span></h2>
+    <h2 class="h2">Cada prueba está en un sitio distinto. <span class="y">Y tú tienes que encontrarlas todas.</span></h2>
     <div class="nums">
       <div class="num st" data-s="1"><b data-count="526">0</b><span>pruebas en un solo año, de noviembre a octubre</span></div>
       <div class="num st" data-s="2"><b data-count="114">0</b><span>webs, cuentas y PDF distintos donde están repartidas</span></div>
@@ -327,9 +384,9 @@ body.nocur,body.nocur *{cursor:none!important}
 
 <section class="sc demo" id="s-ficha" data-chap="La web">
   <p class="kick">La ficha de cada prueba</p>
-  <h2 class="h2">Encuentra. Pulsa <span class="y">«Participo»</span>. Llega.</h2>
-  <ul class="feat"><li>Plazos de inscripción comprobados en la web oficial</li><li>«Participo» la guarda en tu calendario y en el del móvil</li><li>Avisos cuando abre o cierra la inscripción</li><li>Foro y opiniones de corredores</li></ul>
-  <span class="badge live"><i></i>Medio Maratón de Sevilla, en directo</span>
+  <h2 class="h2">Encuentra. Pulsa <span class="y">«Participo»</span>. Viaja.</h2>
+  <ul class="feat"><li>Plazos de inscripción comprobados en la web oficial</li><li>«Participo» la guarda en tu calendario, con avisos cuando abre y cierra</li><li class="st" data-s="1">Dónde dormir: hoteles, hostales y apartamentos junto a la salida, en azul</li></ul>
+  <span class="badge live"><i></i><span id="ksleep">Medio Maratón de Sevilla, en directo</span></span>
 </section>
 
 <section class="sc demo" id="s-sports" data-chap="La web">
@@ -337,13 +394,6 @@ body.nocur,body.nocur *{cursor:none!important}
   <h2 class="h2">Trail. Hybrid Race. <span class="y">CrossFit.</span></h2>
   <ul class="feat"><li id="ksp1">Carreras por montaña: trail, ultra, vertical</li><li id="ksp2">HYROX, DEKA, Spartan, ATHX y Hyatlón</li><li id="ksp3">Competiciones de CrossFit de toda España</li></ul>
   <span class="badge live"><i></i>Cada una con su web de inscripción</span>
-</section>
-
-<section class="sc demo" id="s-sleep" data-chap="La web">
-  <p class="kick">Viaja a competir</p>
-  <h2 class="h2">Dónde dormir, en <span style="color:#3b82f6">azul</span>. Dónde comer, <span class="y">a Atlas</span>.</h2>
-  <ul class="feat"><li>Hoteles, hostales, apartamentos y alquileres alrededor de la salida</li><li>Con su web o la búsqueda para la noche de antes</li><li>Vybra Atlas responde con sitios reales y los pinta en el mapa</li></ul>
-  <span class="badge live"><i></i><span id="ksleep">Sevilla, en directo</span></span>
 </section>
 
 <section class="sc demo" id="s-radar" data-chap="La web">
@@ -374,68 +424,68 @@ body.nocur,body.nocur *{cursor:none!important}
   <span class="badge demo"><i></i>Panel real con cifras de ejemplo</span>
 </section>
 
-<!-- 13 · diferenciación -->
-<section class="sc" id="s-diff" data-chap="Por qué Vybra">
-  <p class="kick">Por qué Vybra y no otra cosa</p>
-  <h2 class="h2">Lo que nadie junta, <span class="y">en un solo sitio</span>.</h2>
-  <table class="cmp">
-    <thead><tr style="--i:0"><th></th><th>Webs de inscripción</th><th>Calendarios de federación</th><th>Redes sociales</th><th class="vy">Vybra</th></tr></thead>
-    <tbody>
-      <tr style="--i:1"><td>Todas las pruebas, de cualquier organizador</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td class="vy"><span class="ok">✓</span></td></tr>
-      <tr style="--i:2"><td>Mapa con la ubicación de cada prueba</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td class="vy"><span class="ok">✓</span></td></tr>
-      <tr style="--i:3"><td>Aviso cuando abre y cierra la inscripción</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td class="vy"><span class="ok">✓</span></td></tr>
-      <tr style="--i:4"><td>Dónde dormir y comer cerca</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td class="vy"><span class="ok">✓</span></td></tr>
-      <tr style="--i:5"><td>Panel para clubes y organizadores</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td class="vy"><span class="ok">✓</span></td></tr>
-    </tbody>
-  </table>
+<!-- servicios -->
+<section class="sc" id="s-serv" data-chap="Servicios">
+  <p class="kick">Más que una web</p>
+  <h2 class="h2">Servicios de comunicación deportiva, <span class="y">con mirada joven</span>.</h2>
+  <div class="svc">
+    <div style="--i:0"><div class="ico"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></div><b>Speaker</b><span>Presentamos y locutamos tu evento, de la salida a la meta.</span></div>
+    <div style="--i:1"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8M12 18v4"/></svg></div><b>Diseño web</b><span>Una web propia para tu prueba o tu club.</span></div>
+    <div style="--i:2"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></div><b>Filmmaker</b><span>Vídeo resumen y promo de la prueba.</span></div>
+    <div style="--i:3"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3Z"/><circle cx="12" cy="13" r="4"/></svg></div><b>Fotógrafo</b><span>Fotos de la salida, la carrera y la meta.</span></div>
+  </div>
+  <p class="svcnote">Periodismo deportivo joven: <em>lo contamos desde dentro</em>.</p>
 </section>
 
-<!-- 14 · nuestra voz -->
-<section class="sc" id="s-voice" data-chap="La marca">
-  <div class="split">
-    <div>
-      <p class="kick">Una marca que se mueve</p>
-      <h2 class="h2">Vybra con <span class="y">y</span>: la de vibrar.</h2>
-      <p class="lead">Nombre corto, dominio propio en vybra.eu, un rojo que se reconoce y un latido como firma. Grabamos, editamos y publicamos nuestro propio contenido en @vybra_es.</p>
-    </div>
-    <div class="phone"><video id="promo" src="media/promo.mp4" poster="media/promo.jpg" muted loop playsinline preload="auto"></video></div>
-  </div>
-</section>
-
-<!-- 15 · logros -->
-<section class="sc" id="s-proof" data-chap="Lo conseguido">
-  <p class="kick">Lo que ya hemos conseguido</p>
-  <h2 class="h2">Y esto acaba <span class="y">de empezar</span>.</h2>
-  <div class="kpis">
-    <div class="kpi r"><b data-live="up">334</b><span>pruebas próximas en la web</span></div>
-    <div class="kpi"><b data-live="pv">44</b><span>provincias, más Portugal y Andorra</span></div>
-    <div class="kpi"><b data-count="60">0</b><span>cuentas de deportistas creadas</span></div>
-    <div class="kpi r"><b data-count="36">0</b><span>de ellas en 24 horas, durante SINERCOM</span></div>
-  </div>
-  <div class="tl">
-    <div style="--i:0"><b>7 OCT</b><span>Investigación: empatía y curva de valor</span></div>
-    <div style="--i:1"><b>29 OCT</b><span>Primera versión de la web</span></div>
-    <div style="--i:2"><b>9 NOV</b><span>Asistente con IA y foro moderado</span></div>
-    <div style="--i:3"><b>18 NOV</b><span>Planes de pago, Trail y Hybrid Race</span></div>
-    <div style="--i:4"><b>23 NOV</b><span>SINERCOM: 36 cuentas en 24 horas</span></div>
-    <div style="--i:5"><b>26 NOV</b><span>Clubes, CrossFit y dónde dormir</span></div>
-  </div>
-</section>
-
-<!-- 16 · negocio -->
-<section class="sc" id="s-biz" data-chap="El negocio">
+<!-- negocio: la oferta -->
+<section class="sc" id="s-biz" data-chap="La oferta">
   <p class="kick">Cómo gana dinero Vybra</p>
   <h2 class="h2">Gratis para empezar. <span class="y">Imprescindible</span> para competir.</h2>
   <div class="plans">
-    <div class="plan" style="--i:0"><h4>Vybra</h4><div class="pr">0 €</div><p>Mapa, fichas, noticias y cuenta atrás.</p></div>
+    <div class="plan" style="--i:0"><h4>Vybra</h4><div class="pr">Gratis</div><p>Mapa, fichas, noticias y cuenta atrás.</p></div>
     <div class="plan" style="--i:1"><h4>Plus</h4><div class="pr">2,50 €<small>/mes</small></div><p>Calendario, avisos, foro y Vybra Atlas.</p></div>
     <div class="plan hot" style="--i:2"><h4>Podio</h4><div class="pr">5,99 €<small>/mes</small></div><p>Radar de inscripciones, plan de temporada y marcas.</p></div>
     <div class="plan" style="--i:3"><h4>Amigos</h4><div class="pr">7,99 €<small>/mes</small></div><p>Podio para dos personas.</p></div>
   </div>
-  <div class="extra">
-    <div class="st" data-s="1"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg></div><div><b>Socios fundadores</b><span>Los 100 primeros: Podio a mitad de precio el primer año.</span></div></div>
-    <div class="st" data-s="1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><b>Clubes y organizadores</b><span>Vybra Clubes, 49 € al año, y pruebas destacadas.</span></div></div>
-    <div class="st" data-s="1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9Z"/></svg></div><div><b>Servicios</b><span>Speaker, vídeo, foto, redes y web para eventos.</span></div></div>
+  <div class="clubbar">
+    <div class="ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+    <div class="ct"><h4>Vybra Clubes</h4><p>Todo el club en un panel: deportistas, niveles, calendario y objetivos.</p></div>
+    <div class="cp"><s>49 € al año</s><b>24,50 €<small>/año</small></b><span>Los 10 primeros clubes fundadores</span></div>
+  </div>
+</section>
+
+<!-- ventajas + logros, en dos capas -->
+<section class="sc" id="s-diff" data-chap="Por qué Vybra">
+  <div class="lay a">
+    <p class="kick">Por qué Vybra y no otra cosa</p>
+    <h2 class="h2">Lo que nadie junta, <span class="y">en un solo sitio</span>.</h2>
+    <div class="vs">
+      <div class="srcs">
+        <div class="s3" style="--i:0"><b>Webs de inscripción</b><span>Solo las pruebas de cada organizador.</span></div>
+        <div class="s3" style="--i:1"><b>Calendarios de federación</b><span>Solo las pruebas de su federación.</span></div>
+        <div class="s3" style="--i:2"><b>Redes sociales</b><span>Las pruebas se pierden entre publicaciones.</span></div>
+      </div>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path style="--i:0" pathLength="1" d="M0 17C55 17 45 50 100 50"/><path style="--i:1" pathLength="1" d="M0 50H100"/><path style="--i:2" pathLength="1" d="M0 83C55 83 45 50 100 50"/></svg>
+      <div class="vyc"><h4>Vybra</h4><ul><li>Todas las pruebas, de cualquier organizador</li><li>Mapa con la ubicación de cada una</li><li>Aviso cuando abre y cierra la inscripción</li><li>Dónde dormir y comer cerca</li><li>Panel para clubes y organizadores</li></ul></div>
+    </div>
+  </div>
+  <div class="lay b">
+    <p class="kick">Lo que ya hemos conseguido</p>
+    <h2 class="h2">Y esto acaba <span class="y">de empezar</span>.</h2>
+    <div class="kpis">
+      <div class="kpi r"><b data-live="up">334</b><span>pruebas próximas en la web</span></div>
+      <div class="kpi"><b data-live="pv">44</b><span>provincias, más Portugal y Andorra</span></div>
+      <div class="kpi"><b data-count="60">0</b><span>cuentas de deportistas creadas</span></div>
+      <div class="kpi r"><b data-count="36">0</b><span>de ellas en 24 horas, durante SINERCOM</span></div>
+    </div>
+    <div class="tl">
+      <div style="--i:0"><b>7 OCT</b><span>Investigación: empatía y curva de valor</span></div>
+      <div style="--i:1"><b>29 OCT</b><span>Primera versión de la web</span></div>
+      <div style="--i:2"><b>9 NOV</b><span>Asistente con IA y foro moderado</span></div>
+      <div style="--i:3"><b>18 NOV</b><span>Planes de pago, Trail y Hybrid Race</span></div>
+      <div style="--i:4"><b>23 NOV</b><span>SINERCOM: 36 cuentas en 24 horas</span></div>
+      <div style="--i:5"><b>26 NOV</b><span>Clubes, CrossFit y dónde dormir</span></div>
+    </div>
   </div>
 </section>
 
@@ -477,7 +527,7 @@ const vw=v=>v*innerWidth/100,vh=v=>v*innerHeight/100;
 
 /* ---------- textos animados ---------- */
 function words(el,txt,red){el.innerHTML=txt.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${red&&red.includes(w.replace(/[.,¿?]/g,''))?`<span class="y">${w}</span>`:w}</span>`).join(' ')}
-words($('#openq'),'Cada fin de semana alguien se queda sin correr una carrera que no sabía que existía.',['carrera']);
+words($('#openq'),'¿Sabes cuántos deportistas se quedan sin competir cada fin de semana porque no sabían que existía la prueba?',['sin','competir']);
 words($('#whyh'),'Creemos que nadie debería quedarse sin su carrera por no enterarse a tiempo.',['carrera','tiempo']);
 
 /* caos de fuentes */
@@ -559,37 +609,39 @@ const PILOT={
 
 /* ---------- escenas ---------- */
 const SC=[
- {id:'s-open',spk:'Ángel',t:'0:00',vid:0,g:['8vw','20vh','90vw','70vh'],ecg:0,brand:0,notes:'Silencio dos segundos. Se dibuja el latido. Leer despacio: «Cada fin de semana alguien se queda sin correr una carrera que no sabía que existía.»'},
+ {id:'s-open',spk:'Ángel',t:'0:00',vid:0,g:['8vw','20vh','90vw','70vh'],ecg:0,brand:0,notes:'Silencio dos segundos. Se dibuja el latido. Ángel lee despacio: «¿Sabes cuántos deportistas se quedan sin competir cada fin de semana porque no sabían que existía la prueba?» Jesús añade: «No solo hablamos de federados, también de populares.» Y seguimos.'},
  {id:'s-why',tx:'sweep',spk:'Ángel',t:'0:15',vid:0,steps:1,g:['-20vw','60vh','100vw','-10vh'],notes:'«Creemos que nadie debería quedarse sin su carrera por no enterarse a tiempo.» (clic) «Por eso hemos construido el sitio donde empieza cada carrera.» Presentarnos: somos Ángel Peralta y Jesús Chamorro, estudiantes de Comunicación en Sevilla, y esto es Vybra.'},
- {id:'s-field',tx:'sweep',spk:'Jesús',t:'0:45',vid:.25,vd:.8,vs:1.25,steps:4,g:['60vw','-20vh','-10vw','80vh'],notes:'Jesús: «¿Cuánto tiene que mirar un deportista en un año?» (clic) 526 pruebas entre noviembre y octubre. (clic) Repartidas en 114 webs, cuentas y PDF distintos. (clic) Y solo 154 con el organizador identificado: 3 de cada 10. (clic) Todo ese ruido… cabe en un solo punto.'},
+ {id:'s-field',tx:'sweep',spk:'Jesús',t:'0:45',vid:.25,vd:.8,vs:1.25,steps:4,g:['60vw','-20vh','-10vw','80vh'],notes:'Jesús: «Cada prueba está en un sitio distinto, y el deportista tiene que encontrarlas todas.» (clic) 526 pruebas entre noviembre y octubre. (clic) Repartidas en 114 webs, cuentas y PDF distintos. (clic) Y solo 154 con el organizador identificado: 3 de cada 10. (clic) Todo eso… debería caber en un solo punto.'},
  {id:'s-brand',tx:'dot',spk:'Jesús',t:'1:25',vid:0,ecg:1,g:['30vw','40vh','30vw','40vh'],brand:0,notes:'Pausa. Que aparezca la marca. «Vybra. Bienvenidos a Vybra.» Se escribe el dominio: vybra.eu.'},
  {id:'s-how',tx:'sweep',spk:'Ángel',t:'1:40',vid:0,ecg:1,steps:3,g:['-10vw','70vh','85vw','-10vh'],notes:'Ángel: tres promesas. (clic) Todo en un solo mapa. (clic) Siempre la web oficial, sin comisión. (clic) Llegar a tiempo: te avisamos cuando abre y cierra la inscripción.'},
  {id:'s-reel',tx:'ecg',spk:'Ángel',t:'1:55',vid:0,ecg:0,steps:1,g:['60vw','70vh','-20vw','-10vh'],notes:'«Y esto es lo que hemos construido.» La web grabada en ordenador y en el móvil. (clic) Zoom dentro de la pantalla: entramos en la web.'},
  {id:'s-map',spk:'Ángel',t:'2:30',dev:'left',g:['75vw','-10vh','-15vw','60vh'],notes:'El mapa vuela hasta Andalucía. Decir la cifra en directo: «hoy hay X pruebas próximas, cada una con su web oficial».'},
- {id:'s-ficha',spk:'Ángel',t:'2:55',dev:'left',g:['80vw','60vh','-20vw','0vh'],notes:'Ficha real del Medio Maratón de Sevilla. «Encuentras la prueba, pulsas Participo y se guarda en tu calendario. Te avisamos cuando abre y cierra la inscripción.»'},
+ {id:'s-ficha',spk:'Ángel',t:'2:55',dev:'left',steps:2,g:['80vw','60vh','-20vw','0vh'],notes:'Ficha real del Medio Maratón de Sevilla. «Encuentras la prueba, pulsas Participo y se guarda en tu calendario.» (clic) Jesús: «¿Y dónde duermo? Activas Dónde dormir y aparecen las casas azules alrededor de la salida.» (clic) Ángel: «Y si le preguntas a Vybra Atlas dónde comer cerca, te responde con sitios reales que aparecen en el mapa.»'},
  {id:'s-sports',spk:'Jesús',t:'3:25',dev:'left',g:['70vw','-15vh','-10vw','75vh'],notes:'Jesús: «Y no nos quedamos en el asfalto: Trail, Hybrid Race y, esta semana, CrossFit, con competiciones reales de toda España.»'},
- {id:'s-sleep',spk:'Jesús',t:'3:30',dev:'left',steps:1,g:['75vw','70vh','-15vw','-15vh'],notes:'Jesús: «¿Y dónde duermo? Activas Dónde dormir y aparecen las casas azules: hoteles, hostales y apartamentos alrededor de la salida.» (clic) Ángel: «Y si le preguntas a Vybra Atlas dónde comer cerca, te responde con sitios reales que aparecen en el mapa.»'},
  {id:'s-radar',spk:'Ángel',t:'4:10',dev:'left',g:['80vw','-10vh','-20vw','70vh'],notes:'Ángel: «Pulsas Participo y la prueba entra en tu calendario. Y el Radar te dice qué inscripciones abren, cuáles cierran este mes y cuáles se agotan.» Calendario de ejemplo; pruebas y Radar con datos reales.'},
  {id:'s-podio',spk:'Ángel',t:'4:40',dev:'left',g:['70vw','70vh','-10vw','-10vh'],notes:'«Y Vybra Podio, el plan completo: plan de temporada con IA, inscripción sin perder plaza, comparador, mapa de viaje y tus marcas.»'},
  {id:'s-clubs',spk:'Jesús',t:'5:05',dev:'left',steps:1,g:['70vw','60vh','-10vw','-10vh'],notes:'Jesús: «Para los clubes: el club da de alta a sus deportistas, cada uno hace un cuestionario de nivel y tiene su calendario con objetivos. Y el entrenador ve todo el club de un vistazo.» Panel real, deportistas de ejemplo.'},
  {id:'s-org',spk:'Jesús',t:'5:20',dev:'left',g:['75vw','-10vh','-15vw','70vh'],notes:'«Y para quien organiza: publicar es gratis y sin comisión. Ve sus visitas, cuántos pulsan Participo, lo que opinan, y puede destacar su prueba.» Cifras de ejemplo.'},
- {id:'s-diff',tx:'sweep',spk:'Ángel',t:'5:45',vid:0,ecg:1,g:['-15vw','-10vh','80vw','70vh'],notes:'Ángel: «¿Por qué Vybra? Porque nadie junta todo esto en un solo sitio: todas las pruebas, el mapa, los avisos, dónde dormir y el panel para clubes y organizadores.»'},
- {id:'s-voice',tx:'dot',spk:'Jesús',t:'6:10',vid:0,ecg:1,g:['60vw','60vh','-20vw','-20vh'],notes:'Jesús: «Vybra con y, la de vibrar. Dominio propio, un rojo que se reconoce y un latido como firma. Y el contenido lo grabamos nosotros: @vybra_es.»'},
- {id:'s-proof',tx:'ecg',spk:'Jesús',t:'6:35',vid:.3,vd:.8,vs:1.18,ecg:0,g:['-10vw','70vh','80vw','-10vh'],notes:'«Lo que ya hemos conseguido»: pruebas en directo, provincias, 60 cuentas creadas y 36 en solo 24 horas durante SINERCOM. Y todo esto en ocho semanas.'},
- {id:'s-biz',tx:'sweep',spk:'Ángel',t:'7:00',vid:0,ecg:1,steps:1,g:['70vw','-10vh','-10vw','70vh'],notes:'Ángel: «Ver pruebas es gratis para siempre. Plus 2,50, Podio 5,99 y Amigos 7,99 al mes.» (clic) «Socios fundadores a mitad de precio, Vybra Clubes, pruebas destacadas y nuestros servicios para eventos.»'},
+ {id:'s-serv',tx:'sweep',spk:'Jesús',t:'5:45',vid:0,ecg:1,g:['60vw','60vh','-20vw','-20vh'],notes:'Jesús: «Además de la web, ofrecemos servicios para eventos: Speaker, diseño web, Filmmaker y Fotógrafo. Periodismo deportivo joven, contado desde dentro.»'},
+ {id:'s-biz',tx:'sweep',spk:'Ángel',t:'6:15',vid:0,ecg:1,g:['70vw','-10vh','-10vw','70vh'],notes:'Ángel: «Ver pruebas es gratis. Plus 2,50, Podio 5,99 y Amigos 7,99 al mes. Y para clubes, Vybra Clubes: 24,50 € al año para los 10 primeros clubes fundadores, en lugar de 49.»'},
+ {id:'s-diff',tx:'sweep',spk:'Ángel',t:'6:50',vid:0,ecg:1,steps:1,g:['-15vw','-10vh','80vw','70vh'],notes:'Ángel: «¿Por qué Vybra? Webs de inscripción, calendarios de federación y redes: cada uno enseña un trozo. Vybra los junta en un solo sitio.» (clic) Jesús: «Lo que ya hemos conseguido»: pruebas en directo, provincias, 60 cuentas y 36 en 24 horas durante SINERCOM. Y todo en ocho semanas.'},
  {id:'s-team',tx:'sweep',spk:'Jesús',t:'7:30',vid:0,ecg:1,g:['30vw','80vh','30vw','-30vh'],notes:'Jesús presenta al equipo: Ángel y yo como cofundadores; Gonzalo, Ramón, Fernando y Juan.'},
  {id:'s-end',tx:'dot',spk:'Los dos',t:'7:45',vid:.5,vd:.72,vs:1.02,ecg:1,steps:1,g:['5vw','10vh','95vw','90vh'],notes:'Los dos: «Entrad ahora en vybra.eu.» (clic: aparece el QR) «Gracias. Vybra: conecta con el deporte.»'}
 ];
 const secs=SC.map(s=>document.getElementById(s.id));
 let cur=-1,step=0;
-const bv=$('#bv'),promo=$('#promo');
+const bv=$('#bv');
 function setBg(s){R.setProperty('--vo',s.vid||0);R.setProperty('--vd',s.vd!=null?s.vd:.6);R.setProperty('--vs',s.vs||1.05);
   const g=s.g||['0','0','100vw','100vh'];R.setProperty('--g1x',g[0]);R.setProperty('--g1y',g[1]);R.setProperty('--g2x',g[2]);R.setProperty('--g2y',g[3]);
   R.setProperty('--eo',s.ecg?.9:0);R.setProperty('--bo',s.brand===0?0:1);
   if(s.vid>0){bv.play().catch(()=>{})}}
 function applySteps(i){const el=secs[i];$$('#'+SC[i].id+' .st').forEach(x=>{x.classList.toggle('in',+x.dataset.s<=step)});
-  if(SC[i].id==='s-reel')el.classList.toggle('zoom',step>=1);
-  if(SC[i].id==='s-sleep'){el.classList.toggle('atl',step>=1);if(step>=1&&ready&&!forceV){if(!el._at){el._at=1;PILOT['s-atlas'](tok)}}else{el._at=0;$('#atlas').classList.remove('v')}}
+  if(SC[i].id==='s-reel'){const z=step>=1;if(z&&!el.classList.contains('zoom')){const v=$('#rv1');v.currentTime=0;v.play().catch(()=>{})}el.classList.toggle('zoom',z);document.body.classList.toggle('zoomreel',z)}else document.body.classList.remove('zoomreel');
+  if(SC[i].id==='s-ficha'){el.classList.toggle('atl',step>=2);
+    if(step>=1&&ready&&!forceV&&!el._sl){el._sl=1;PILOT['s-sleep'](tok)}
+    if(step===0&&el._sl){el._sl=0;runScene(i)}
+    if(step>=2&&ready&&!forceV){if(!el._at){el._at=1;PILOT['s-atlas'](tok)}}else{el._at=0;$('#atlas').classList.remove('v')}}
+  if(SC[i].id==='s-diff'){const on=step>=1;if(on&&!el.classList.contains('l2'))setTimeout(()=>$$('#s-diff [data-count]').forEach(b=>count(b,+b.dataset.count,1600)),500);el.classList.toggle('l2',on)}
   if(SC[i].id==='s-clubs'&&ready&&!forceV){try{if(step>=1){W.cpA=null;W.cpT='cal';W.cpM=new Date('2026-12-01T00:00');W.render();W.document.getElementById('view').scrollTop=0}else if(el._cs){W.cpT='dep';W.cpA=null;W.render()}el._cs=step}catch(e){}}
   if(SC[i].id==='s-field'){el.classList.toggle('collapse',step>=4);el.classList.toggle('dim',step>=1);$('#fieldc').style.opacity=step>=4?0:1;$('#fieldc').style.transition='opacity .8s';
     $$('#s-field .num').forEach(n=>{const b=n.querySelector('b');if(+n.dataset.s<=step&&!b._d){b._d=1;count(b,+b.dataset.count,1400)}})}
@@ -597,7 +649,7 @@ function applySteps(i){const el=secs[i];$$('#'+SC[i].id+' .st').forEach(x=>{x.cl
 async function runScene(i,again){const s=SC[i];const t=++tok;
   if(s.dev){dev(s.dev);useRec(s.id);if(ready&&!forceV&&PILOT[s.id]){try{await PILOT[s.id](t)}catch(e){console.warn(e)}}}
   else{dev('hide');hideCur();devv.pause()}
-  if(s.id!=='s-sleep')$('#atlas').classList.remove('v');secs[i]._at=0}
+  if(s.id!=='s-ficha')$('#atlas').classList.remove('v');secs[i]._at=0}
 let busy=false;const tx=$('#tx'),tp1=tx.querySelector('.p1'),tp2=tx.querySelector('.p2'),tmk=tx.querySelector('.mk');
 const MK='V<span style="color:#fff">y</span>bra<svg viewBox="0 0 200 40"><path pathLength="1" d="M0 20H80l6-12 10 26 8-30 8 22 6-6H200"/></svg>';
 function go(i,dir){if(busy||i<0||i>=SC.length)return;const t=SC[i].tx;
@@ -624,14 +676,13 @@ function doGo(i,dir){const prev=cur;cur=i;step=dir<0&&SC[i].steps?SC[i].steps:0;
   setTimeout(()=>{if(prev>=0&&prev!==cur)secs[prev].classList.remove('gone')},1300);
   const s=SC[i];setBg(s);$('#chapn').textContent=String(i+1).padStart(2,'0')+' / '+SC.length;$('#chapt').textContent=secs[i].dataset.chap||'';
   $('#prog').style.width=((i+1)/SC.length*100)+'%';
+  secs[i]._sl=0;
   applySteps(i);
   // efectos al entrar
   if(s.id==='s-brand'){const d=$('#domt');d.textContent='';const txt='vybra.eu';[...txt].forEach((c,k)=>setTimeout(()=>{if(cur===i)d.textContent=txt.slice(0,k+1)},1700+k*110))}
-  if(s.id==='s-proof'){setTimeout(()=>$$('#s-proof [data-count]').forEach(b=>count(b,+b.dataset.count,1600)),500)}
   const wv=$('#wv');if(s.id==='s-open'){wv.currentTime=0;wv.playbackRate=.55;wv.loop=true;wv.play().catch(()=>{})}else wv.pause();
   $$('#s-why .tri video').forEach(v=>{if(s.id==='s-why'){v.currentTime=0;v.play().catch(()=>{})}else v.pause()});
   const r1=$('#rv1'),r2=$('#rv2');if(s.id==='s-reel'){if(prev!==i&&dir>0||step===0){r1.currentTime=0;r2.currentTime=0}r1.play().catch(()=>{});r2.play().catch(()=>{})}else{r1.pause();r2.pause()}
-  if(s.id==='s-voice'){promo.currentTime=0;promo.play().catch(()=>{})}else promo.pause();
   if(s.id==='s-end'){applySteps(i)}
   runScene(i);sync();
   try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
