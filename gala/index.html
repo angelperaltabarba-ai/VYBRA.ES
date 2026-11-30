@@ -346,7 +346,7 @@ body.zoomreel .brandmark,body.zoomreel #chap{opacity:0;transition:opacity .5s}
 
 <section class="sc" id="s-why" data-chap="El porqué">
   <div class="tri"><video src="media/run.mp4" poster="media/run.jpg" muted loop playsinline preload="auto"></video><video src="media/kb.mp4" poster="media/kb.jpg" muted loop playsinline preload="auto"></video><video src="media/row.mp4" poster="media/row.jpg" muted loop playsinline preload="auto"></video><i style="left:33.33%"></i><i style="left:66.66%"></i></div>
-  <p class="kick">Por qué existe Vybra</p>
+  <p class="kick">Por qué existe nuestro proyecto</p>
   <h1 class="h" id="whyh"></h1>
   <p class="lead st" data-s="1">Por eso hemos construido el sitio donde empieza cada carrera: la encuentras, te apuntas a tiempo y llegas.</p>
 </section>
@@ -470,9 +470,9 @@ body.zoomreel .brandmark,body.zoomreel #chap{opacity:0;transition:opacity .5s}
 </section>
 
 <section class="sc demo" id="s-sleep" data-chap="La web">
-  <p class="kick">Vybra Plus · Viaja a competir</p>
-  <h2 class="h2">Dónde dormir, en <span style="color:#3b82f6">azul</span>. Dónde comer, <span class="y">a Atlas</span>.</h2>
-  <ul class="feat"><li>Hoteles, hostales, apartamentos y alquileres alrededor de la salida</li><li>Con su web o la búsqueda para la noche de antes</li><li>Vybra Atlas responde con sitios reales y los pinta en el mapa</li></ul>
+  <p class="kick">Vybra Plus · Tu prioridad es competir</p>
+  <h2 class="h2">Tú, a <span class="y">competir</span>. Dormir y comer, <span style="color:#3b82f6">resuelto</span>.</h2>
+  <ul class="feat"><li>Alojamientos en azul alrededor de la salida, para llegar descansado</li><li>Vybra Atlas te dice dónde comer cerca, con sitios reales en el mapa</li><li>Menos tiempo organizando el viaje, más tiempo preparando la prueba</li></ul>
   <span class="badge live"><i></i><span id="ksleep">Media Maratón de Sevilla, en directo</span></span>
 </section>
 
@@ -512,7 +512,7 @@ body.zoomreel .brandmark,body.zoomreel #chap{opacity:0;transition:opacity .5s}
 
 <section class="sc" id="s-team" data-chap="El equipo">
   <p class="kick">Quiénes somos</p>
-  <h2 class="h2">Estudiantes de Comunicación <span class="y">que compiten</span>.</h2>
+  <h2 class="h2">Estudiantes de Comunicación <span class="y">que compiten</span> por mejorar el deporte.</h2>
   <div class="team">
     <div class="mem big" style="--i:0"><img src="/img/equipo/jesus.jpg" alt=""><b>Jesús Chamorro Aceituno</b><span>Cofundador y speaker</span></div>
     <div class="mem big" style="--i:1"><img src="/img/equipo/angel.jpg" alt=""><b>Ángel Peralta Barba</b><span>Cofundador y programador web</span></div>
@@ -586,17 +586,17 @@ const REC={'s-radar':'media/web-radar.mp4','s-podio':'media/web-podio.mp4','s-fi
 const devv=document.getElementById('devv');
 function useRec(id){const src=REC[id];const on=(forceV||!ready)&&!!src;document.getElementById('dev').classList.toggle('usev',on);if(on){if(!devv.src.endsWith(src))devv.src=src;devv.currentTime=0;devv.play().catch(()=>{})}else devv.pause()}
 setTimeout(()=>{if(!ready&&cur>=0)useRec(SC[cur].id)},9000);
-const SEV=()=>W.S.ev.find(x=>x.nm=='Medio Maratón de Sevilla')||W.S.ev.find(x=>x.pv=='Sevilla'&&x.lat);
+const SEV=()=>W.S.ev.find(x=>/^Media? Marat[oó]n de Sevilla$/i.test(x.nm))||W.S.ev.find(x=>x.pv=='Sevilla'&&x.lat);
 let tok=0;
 /* guiones de cada escena de la web */
 const PILOT={
  's-map':async t=>{cleanWeb();W.tab='mapa';W.render();for(let i=0;i<30&&!(W.MAP&&W.MAP.loaded&&W.MAP.loaded());i++)await sleep(200);if(t!==tok)return;try{W.MAP.jumpTo({center:[-3.7,40.1],zoom:4.9});await sleep(1400);W.MAP.flyTo({center:[-5.3,37.6],zoom:7.2,duration:4200,curve:1.5})}catch(e){}await sleep(4600);if(t!==tok)return;await moveTo('#mcnt',false);await sleep(600);hideCur()},
  's-ficha':async t=>{cleanWeb();const e=SEV();try{W.sessionStorage.setItem('vv:'+e.id,'1')}catch(x){}await W.openEv(e.id);W.render();await sleep(1200);if(t!==tok)return;reveal();await moveTo('[data-a="part"],[data-a="participo"],.btn.part',true);await sleep(900);if(t!==tok)return;hideCur();await scrollView(560,2400);await sleep(1600);if(t!==tok)return;await scrollView(1150,2400)},
  's-sports':async t=>{cleanWeb();for(const k of ['trail','hybrid','crossfit']){if(t!==tok)return;W.fdOpen(k);await sleep(700);reveal();await sleep(2600)}await scrollView(1200,2400)},
- 's-sleep':async t=>{cleanWeb();const e=SEV();W.doAct('alojmap',e.id);await sleep(3200);if(t!==tok)return;try{W.MAP.easeTo({zoom:14.3,duration:2500})}catch(x){}await sleep(3000);if(t!==tok)return;await moveTo('.amk',true);try{const m=W.document.querySelector('.amk');m&&m.click()}catch(x){}const n=(W.alMk||[]).length;if(n)$('#ksleep').textContent=n+' alojamientos solo en el centro de Sevilla'},
+ 's-sleep':async t=>{const stop=()=>t!==tok||step>=1;cleanWeb();const e=SEV();W.doAct('alojmap',e.id);await sleep(3200);if(stop())return;try{W.MAP.easeTo({zoom:14.3,duration:2500})}catch(x){}await sleep(3000);if(stop())return;await moveTo('.amk',true);if(stop()){hideCur();return}try{const m=W.document.querySelector('.amk');m&&m.click()}catch(x){}const n=(W.alMk||[]).length;if(n)$('#ksleep').textContent=n+' alojamientos solo en el centro de Sevilla'},
  's-atlas':async t=>{const e=SEV();const box=$('#atlas');box.innerHTML='<div class="bub me">¿Dónde se puede comer cerca de la salida?</div><div class="bub ai typing"><span></span><span></span><span></span></div>';box.classList.add('v');
-   let L=[];try{const bx=W.boxAround(e.lat,e.lon,1.5);L=W.withD(await W.osmFind('comer',bx[0],bx[1],bx[2],bx[3]),e.lat,e.lon).slice(0,5)}catch(x){}
-   if(t!==tok)return;box.innerHTML='<div class="bub me">¿Dónde se puede comer cerca de la salida?</div><div class="bub ai">'+(L.length?'Cerca de la salida del <b>'+e.nm+'</b> tienes:<div class="pl">'+L.map(p=>'<div><b>'+p.nm+'</b><span>'+p.t+' · '+String(p.d).replace('.',',')+' km</span></div>').join('')+'</div><small>Sitios reales de OpenStreetMap. Confirma horarios antes de ir.</small>':'Ahora mismo no puedo cargar los sitios de la zona.')+'</div>';
+   let L=[];try{const bx=W.boxAround(e.lat,e.lon,1.5);L=W.withD(await Promise.race([W.osmFind('comer',bx[0],bx[1],bx[2],bx[3]),sleep(7000).then(()=>[])]),e.lat,e.lon).slice(0,5)}catch(x){}
+   if(t!==tok)return;box.innerHTML='<div class="bub me">¿Dónde se puede comer cerca de la salida?</div><div class="bub ai">'+(L.length?'Cerca de la salida del <b>'+e.nm+'</b> tienes:<div class="pl">'+L.map(p=>'<div><b>'+p.nm+'</b><span>'+p.t+' · '+String(p.d).replace('.',',')+' km</span></div>').join('')+'</div><small>Sitios reales de OpenStreetMap. Confirma horarios antes de ir.</small>':'Ahora mismo no consigo cargar los sitios de la zona. Inténtalo de nuevo en unos segundos.')+'</div>';
    try{W.atPl[e.id]=L.map(p=>Object.assign({},p,{k:'comer'}));W.doAct('atmap',e.id);await sleep(2500);W.MAP&&W.MAP.easeTo({zoom:15.2,duration:2200})}catch(x){}},
  's-radar':async t=>{cleanWeb();const ev=W.S.ev,td=W.today(),inD=(d,n)=>{const x=new Date(d+'T00:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
    const pick=ids=>ids.map(id=>ev.find(e=>e.id==id)).filter(Boolean);let C=pick(['a14','h14','n52','hx-hyrox-madrid-2027','h16']);if(C.length<3)C=ev.filter(e=>e.pv=='Sevilla').slice(0,4);
@@ -616,7 +616,7 @@ const PILOT={
  's-clubs':async t=>{cleanWeb();W.role='club';W.CODE='demo';W.orgName='Club Vybra';W.tab='acc';W.cpT='dep';W.cpA=null;W.cpLv='';
    W.S.cp={club:{name:'Club Vybra',slug:'club-vybra',sport:'Atletismo',province:'Sevilla'},events:[]};
    W.S.ct={athletes:[{id:'a1',first_name:'Lucía',last_name:'Martín Ruiz',discipline:'10 km',category:'Sénior',level:'avanzado',score:12,quiz:{}},{id:'a2',first_name:'Pablo',last_name:'Gómez',discipline:'Medio maratón',category:'Máster 40',level:'intermedio',score:8},{id:'a3',first_name:'Marta',last_name:'Sánchez Vela',discipline:'Trail',category:'Sub-23',level:'elite',score:16},{id:'a4',first_name:'Diego',last_name:'Ortega',discipline:'5 km',category:'Sénior',level:'iniciacion',score:3}],
-   events:[{id:'e1',athlete_id:'a1',name:'Cross de Itálica',dt:'2026-12-14',place:'Santiponce',category:'10 km',priority:'B',goal:'Top 20',status:'inscrito'},{id:'e2',athlete_id:'a1',name:'Medio Maratón de Sevilla',dt:'2026-12-13',place:'Sevilla',category:'21 km',priority:'A',goal:'Bajar de 1:25:00',status:'planificada'},{id:'e4',athlete_id:'a2',name:'Zurich Maratón de Sevilla',dt:'2027-02-21',place:'Sevilla',priority:'A',status:'inscrito'},{id:'e5',athlete_id:'a3',name:'Trail Ciudad del Cobre',dt:'2026-12-13',place:'Gerena',priority:'A',status:'planificada'}],
+   events:[{id:'e1',athlete_id:'a1',name:'Cross de Itálica',dt:'2026-12-14',place:'Santiponce',category:'10 km',priority:'B',goal:'Top 20',status:'inscrito'},{id:'e2',athlete_id:'a1',name:'Media Maratón de Sevilla',dt:'2026-12-13',place:'Sevilla',category:'21 km',priority:'A',goal:'Bajar de 1:25:00',status:'planificada'},{id:'e4',athlete_id:'a2',name:'Zurich Maratón de Sevilla',dt:'2027-02-21',place:'Sevilla',priority:'A',status:'inscrito'},{id:'e5',athlete_id:'a3',name:'Trail Ciudad del Cobre',dt:'2026-12-13',place:'Gerena',priority:'A',status:'planificada'}],
    goals:[{id:'g1',athlete_id:'a1',title:'Bajar de 36:00 en 10 km',due:'2027-03-01',done:false},{id:'g2',athlete_id:'a1',title:'Tres semanas seguidas sin molestias',done:true},{id:'g3',athlete_id:'a2',title:'Terminar el maratón',done:false}]};
    W.page=null;W.render();await sleep(1800);if(t!==tok)return;await moveTo('.ctc[data-v="a1"]',true);W.doAct('cta','a1');await sleep(2600);if(t!==tok)return;hideCur();await scrollView(520,2000);},
  's-org':async t=>{cleanWeb();W.role='org';W.CODE='demo';W.orgName='Club Triana';W.tab='acc';W.page=null;
@@ -629,7 +629,7 @@ const PILOT={
 /* ---------- escenas ---------- */
 const SC=[
  {id:'s-open',spk:'Ángel',t:'0:00',vid:0,g:['8vw','20vh','90vw','70vh'],ecg:0,brand:0,notes:'Silencio dos segundos. Se dibuja el latido. Ángel lee despacio: «¿Sabes cuántos deportistas se quedan sin competir cada fin de semana porque no sabían que existía la prueba?» Jesús añade: «No solo hablamos de federados, también de populares.» Y seguimos.'},
- {id:'s-why',tx:'sweep',spk:'Ángel',t:'0:15',vid:0,steps:1,g:['-20vw','60vh','100vw','-10vh'],notes:'«Creemos que nadie debería quedarse sin su carrera por no enterarse a tiempo.» (clic) «Por eso hemos construido el sitio donde empieza cada carrera.» Presentarnos: somos Ángel Peralta y Jesús Chamorro, estudiantes de Comunicación en Sevilla, y esto es Vybra.'},
+ {id:'s-why',tx:'sweep',spk:'Ángel',t:'0:15',vid:0,steps:1,g:['-20vw','60vh','100vw','-10vh'],notes:'«Creemos que nadie debería quedarse sin su carrera por no enterarse a tiempo.» (clic) «Por eso hemos construido el sitio donde empieza cada carrera.» Presentarnos: somos Ángel Peralta y Jesús Chamorro, estudiantes de Comunicación en Sevilla. Todavía no decimos el nombre del proyecto: se descubre en la diapositiva 4.'},
  {id:'s-field',tx:'sweep',spk:'Jesús',t:'0:45',vid:.25,vd:.8,vs:1.25,steps:4,g:['60vw','-20vh','-10vw','80vh'],notes:'Jesús: «Cada prueba está en un sitio distinto, y el deportista tiene que encontrarlas todas.» (clic) 526 pruebas entre noviembre y octubre. (clic) Repartidas en 114 webs, cuentas y PDF distintos. (clic) Y solo 154 con el organizador identificado: 3 de cada 10. (clic) Todo eso… debería caber en un solo punto.'},
  {id:'s-brand',tx:'dot',spk:'Jesús',t:'1:25',vid:0,ecg:1,g:['30vw','40vh','30vw','40vh'],brand:0,notes:'Pausa. Que aparezca la marca. «Vybra. Bienvenidos a Vybra.» Se escribe el dominio: vybra.eu.'},
  {id:'s-how',tx:'sweep',spk:'Ángel',t:'1:40',vid:0,ecg:1,steps:3,g:['-10vw','70vh','85vw','-10vh'],notes:'Ángel: tres promesas. (clic) Todo en un solo mapa. (clic) Siempre la web oficial, sin comisión. (clic) Llegar a tiempo: te avisamos cuando abre y cierra la inscripción.'},
@@ -640,16 +640,16 @@ const SC=[
  {id:'s-org',spk:'Jesús',t:'3:50',dev:'left',g:['75vw','-10vh','-15vw','70vh'],notes:'«Para los organizadores: publicar es más cómodo y medir, también. Ven sus visitas, cuántos pulsan Participo, lo que opinan, y pueden destacar su prueba.» Cifras de ejemplo.'},
  {id:'s-serv',tx:'sweep',spk:'Jesús',t:'4:20',vid:0,ecg:1,g:['60vw','60vh','-20vw','-20vh'],notes:'Jesús: «Además de la web, ofrecemos servicios para eventos: Speaker, diseño web, Filmmaker y Fotógrafo. Periodismo deportivo joven, contado desde dentro.»'},
  {id:'s-biz',tx:'sweep',spk:'Ángel',t:'4:45',vid:0,ecg:1,g:['70vw','-10vh','-10vw','70vh'],notes:'Ángel: «Ver pruebas es gratis. Plus 2,50, Podio 5,99 y Amigos 7,99 al mes. Y para clubes, Vybra Clubes: 24,50 € al año para los 10 primeros clubes fundadores, en lugar de 49.» Después explicamos cada plan.'},
- {id:'s-clubs',spk:'Jesús',t:'5:10',dev:'left',steps:1,g:['70vw','60vh','-10vw','-10vh'],notes:'Jesús: «Para los clubes: el club da de alta a sus deportistas, cada uno hace un cuestionario de nivel y tiene su calendario con objetivos. Y el entrenador ve todo el club de un vistazo.» Panel real, deportistas de ejemplo.'},
+ {id:'s-radar',spk:'Ángel',t:'5:10',dev:'left',g:['80vw','-10vh','-20vw','70vh'],notes:'Ángel: «Pulsas Participo y la prueba entra en tu calendario. Y el Radar te dice qué inscripciones abren, cuáles cierran este mes y cuáles se agotan.» Calendario de ejemplo; pruebas y Radar con datos reales.'},
  {id:'s-podio',spk:'Ángel',t:'5:35',dev:'left',g:['70vw','70vh','-10vw','-10vh'],notes:'«Y Vybra Podio, el plan completo: plan de temporada con IA, inscripción sin perder plaza, comparador, mapa de viaje y tus marcas.»'},
- {id:'s-radar',spk:'Ángel',t:'6:00',dev:'left',g:['80vw','-10vh','-20vw','70vh'],notes:'Ángel: «Pulsas Participo y la prueba entra en tu calendario. Y el Radar te dice qué inscripciones abren, cuáles cierran este mes y cuáles se agotan.» Calendario de ejemplo; pruebas y Radar con datos reales.'},
- {id:'s-sleep',spk:'Jesús',t:'6:25',dev:'left',steps:1,g:['75vw','70vh','-15vw','-15vh'],notes:'Jesús: «Desde Vybra Plus: ¿y dónde duermo? Activas Dónde dormir y aparecen las casas azules alrededor de la salida.» (clic) Ángel: «Y si le preguntas a Vybra Atlas dónde comer cerca, te responde con sitios reales en el mapa.»'},
+ {id:'s-clubs',spk:'Jesús',t:'6:00',dev:'left',steps:1,g:['70vw','60vh','-10vw','-10vh'],notes:'Jesús: «Para los clubes: el club da de alta a sus deportistas, cada uno hace un cuestionario de nivel y tiene su calendario con objetivos. Y el entrenador ve todo el club de un vistazo.» Panel real, deportistas de ejemplo.'},
+ {id:'s-sleep',spk:'Jesús',t:'6:25',dev:'left',steps:1,g:['75vw','70vh','-15vw','-15vh'],notes:'Jesús: «Tu prioridad es competir, no organizar el viaje. Desde Vybra Plus activas Dónde dormir y aparecen las casas azules alrededor de la salida.» (clic) Ángel: «Y si le preguntas a Vybra Atlas dónde comer cerca, te responde con sitios reales en el mapa.»'},
  {id:'s-diff',tx:'sweep',spk:'Ángel',t:'6:50',vid:0,ecg:1,steps:1,g:['-15vw','-10vh','80vw','70vh'],notes:'Ángel: «¿Por qué Vybra? Webs de inscripción, calendarios de federación y redes: cada uno enseña un trozo. Vybra los junta en un solo sitio.» (clic) Jesús: «Lo que ya hemos conseguido»: pruebas en directo, provincias, 60 cuentas y 36 en 24 horas durante SINERCOM. Y todo en ocho semanas.'},
- {id:'s-team',tx:'sweep',spk:'Jesús',t:'7:30',vid:0,ecg:1,g:['30vw','80vh','30vw','-30vh'],notes:'Jesús presenta al equipo: Ángel y yo como cofundadores; Gonzalo, Ramón, Fernando y Juan.'},
+ {id:'s-team',tx:'sweep',spk:'Jesús',t:'7:30',vid:0,ecg:1,g:['30vw','80vh','30vw','-30vh'],notes:'Jesús presenta al equipo: Ángel y yo como cofundadores; Gonzalo, Ramón, Fernando y Juan. «Competimos por mejorar el deporte.»'},
  {id:'s-end',tx:'dot',spk:'Los dos',t:'7:45',vid:.5,vd:.72,vs:1.02,ecg:1,steps:1,g:['5vw','10vh','95vw','90vh'],notes:'Los dos: «Entrad ahora en vybra.eu.» (clic: aparece el QR) «Gracias. Vybra: conecta con el deporte.»'}
 ];
 const secs=SC.map(s=>document.getElementById(s.id));
-let cur=-1,step=0;
+let cur=-1,step=0,entering=false;
 const bv=$('#bv');
 function setBg(s){R.setProperty('--vo',s.vid||0);R.setProperty('--vd',s.vd!=null?s.vd:.6);R.setProperty('--vs',s.vs||1.05);
   const g=s.g||['0','0','100vw','100vh'];R.setProperty('--g1x',g[0]);R.setProperty('--g1y',g[1]);R.setProperty('--g2x',g[2]);R.setProperty('--g2y',g[3]);
@@ -657,20 +657,24 @@ function setBg(s){R.setProperty('--vo',s.vid||0);R.setProperty('--vd',s.vd!=null
   if(s.vid>0){bv.play().catch(()=>{})}}
 function applySteps(i){const el=secs[i];$$('#'+SC[i].id+' .st').forEach(x=>{x.classList.toggle('in',+x.dataset.s<=step)});
   if(SC[i].id==='s-reel'){const z=step>=1;if(z&&!el.classList.contains('zoom')){const v=$('#rv1');v.currentTime=0;v.play().catch(()=>{})}el.classList.toggle('zoom',z);document.body.classList.toggle('zoomreel',z)}else document.body.classList.remove('zoomreel');
-  if(SC[i].id==='s-sleep'){el.classList.toggle('atl',step>=1);if(step>=1&&ready&&!forceV){if(!el._at){el._at=1;PILOT['s-atlas'](tok)}}else{el._at=0;$('#atlas').classList.remove('v')}}
+  if(SC[i].id==='s-sleep'){el.classList.toggle('atl',step>=1);if(entering){}else if(step>=1&&ready&&!forceV){if(!el._at){el._at=1;hideCur();PILOT['s-atlas'](tok).catch(x=>console.warn(x))}}else{el._at=0;$('#atlas').classList.remove('v')}}
   if(SC[i].id==='s-diff'){const on=step>=1;if(on&&!el.classList.contains('l2'))setTimeout(()=>$$('#s-diff [data-count]').forEach(b=>count(b,+b.dataset.count,1600)),500);el.classList.toggle('l2',on)}
   if(SC[i].id==='s-clubs'&&ready&&!forceV){try{if(step>=1){W.cpA=null;W.cpT='cal';W.cpM=new Date('2026-12-01T00:00');W.render();W.document.getElementById('view').scrollTop=0}else if(el._cs){W.cpT='dep';W.cpA=null;W.render()}el._cs=step}catch(e){}}
   if(SC[i].id==='s-field'){el.classList.toggle('collapse',step>=4);el.classList.toggle('dim',step>=1);$('#fieldc').style.opacity=step>=4?0:1;$('#fieldc').style.transition='opacity .8s';
     $$('#s-field .num').forEach(n=>{const b=n.querySelector('b');if(+n.dataset.s<=step&&!b._d){b._d=1;count(b,+b.dataset.count,1400)}})}
   if(SC[i].id==='s-biz'||SC[i].id==='s-how')null;}
 async function runScene(i,again){const s=SC[i];const t=++tok;
-  if(s.dev){dev(s.dev);useRec(s.id);if(ready&&!forceV&&PILOT[s.id]){try{await PILOT[s.id](t)}catch(e){console.warn(e)}}}
-  else{dev('hide');hideCur();devv.pause()}
-  if(s.id!=='s-sleep')$('#atlas').classList.remove('v');secs[i]._at=0}
+  secs[i]._at=0;
+  if(s.id!=='s-sleep')$('#atlas').classList.remove('v');
+  if(s.dev){dev(s.dev);useRec(s.id);
+    if(s.id==='s-sleep'&&step>=1&&ready&&!forceV){cleanWeb();secs[i]._at=1;hideCur();try{await PILOT['s-atlas'](t)}catch(e){console.warn(e)}}
+    else{if(s.id==='s-sleep'){$('#atlas').classList.remove('v')}
+      if(ready&&!forceV&&PILOT[s.id]){try{await PILOT[s.id](t)}catch(e){console.warn(e)}}}}
+  else{dev('hide');hideCur();devv.pause()}}
 let busy=false;const tx=$('#tx'),tp1=tx.querySelector('.p1'),tp2=tx.querySelector('.p2'),tmk=tx.querySelector('.mk');
 const MK='V<span style="color:#fff">y</span>bra<svg viewBox="0 0 200 40"><path pathLength="1" d="M0 20H80l6-12 10 26 8-30 8 22 6-6H200"/></svg>';
 function go(i,dir){if(busy||i<0||i>=SC.length)return;const t=SC[i].tx;
-  if(dir>0&&cur>=0&&t&&!matchMedia('(prefers-reduced-motion:reduce)').matches){busy=true;transition(t,()=>doGo(i,dir),()=>{busy=false});return}
+  if(dir>0&&cur>=0&&t&&!matchMedia('(prefers-reduced-motion:reduce)').matches){busy=true;const free=()=>{busy=false;tx.style.visibility='hidden'};const wd=setTimeout(free,3200);transition(t,()=>{try{doGo(i,dir)}catch(e){console.warn(e);free()}},()=>{clearTimeout(wd);busy=false});return}
   doGo(i,dir)}
 function transition(t,mid,end){tx.style.visibility='visible';tmk.innerHTML='';const io='cubic-bezier(.77,0,.175,1)';
   [tp1,tp2,tmk].forEach(e=>{e.getAnimations().forEach(a=>a.cancel());e.style.cssText=''});
@@ -694,7 +698,7 @@ function doGo(i,dir){const prev=cur;cur=i;step=dir<0&&SC[i].steps?SC[i].steps:0;
   const s=SC[i];setBg(s);$('#chapn').textContent=String(i+1).padStart(2,'0')+' / '+SC.length;$('#chapt').textContent=secs[i].dataset.chap||'';
   $('#prog').style.width=((i+1)/SC.length*100)+'%';
   secs[i]._sl=0;
-  applySteps(i);
+  entering=true;try{applySteps(i)}finally{entering=false}
   // efectos al entrar
   if(s.id==='s-brand'){const d=$('#domt');d.textContent='';const txt='vybra.eu';[...txt].forEach((c,k)=>setTimeout(()=>{if(cur===i)d.textContent=txt.slice(0,k+1)},1700+k*110))}
   const wv=$('#wv');if(s.id==='s-open'){wv.currentTime=0;wv.playbackRate=.55;wv.loop=true;wv.play().catch(()=>{})}else wv.pause();
