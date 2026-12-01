@@ -595,7 +595,7 @@ const vw=v=>v*innerWidth/100,vh=v=>v*innerHeight/100;
 
 /* ---------- textos animados ---------- */
 function words(el,txt,red){el.innerHTML=txt.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${red&&red.includes(w.replace(/[.,¿?]/g,''))?`<span class="y">${w}</span>`:w}</span>`).join(' ')}
-words($('#openq'),'¿Sabéis cuántos deportistas se quedan sin competir cada fin de semana porque no sabían que existía la prueba?',['sin','competir']);
+words($('#openq'),'¿Saben cuántos deportistas se quedan sin competir cada fin de semana porque no sabían que existía la prueba?',['sin','competir']);
 words($('#whyh'),'Creemos que nadie debería quedarse sin su carrera por no enterarse a tiempo.',['carrera','tiempo']);
 
 /* caos de fuentes */
@@ -680,7 +680,7 @@ const PILOT={
 
 /* ---------- escenas ---------- */
 const SC=[
- {id:'s-open',spk:'Ángel',t:'0:00',vid:0,g:['8vw','20vh','90vw','70vh'],ecg:0,brand:0,notes:'[Ángel · 14 s · rápida] ESCALETA: Pantalla en negro y se dibuja el latido (ECG). Dos segundos de silencio. Leer despacio y mirar al público al acabar la pregunta. GUION: ¿Sabéis cuántos deportistas se quedan sin competir cada fin de semana porque no sabían que existía la prueba? Y no hablo solo de federados: hablo de populares, de los que corren por ganas.'},
+ {id:'s-open',spk:'Ángel',t:'0:00',vid:0,g:['8vw','20vh','90vw','70vh'],ecg:0,brand:0,notes:'[Ángel · 14 s · rápida] ESCALETA: Pantalla en negro y se dibuja el latido (ECG). Dos segundos de silencio. Leer despacio y mirar al público al acabar la pregunta. GUION: ¿Saben cuántos deportistas se quedan sin competir cada fin de semana porque no sabían que existía la prueba? Y no hablo solo de federados: hablo de populares, de los que corren por ganas.'},
  {id:'s-why',tx:'sweep',spk:'Jesús',t:'0:14',vid:0,steps:1,g:['-20vw','60vh','100vw','-10vh'],notes:'[Jesús · 14 s · rápida] ESCALETA: Tres vídeos a la vez (correr, kettlebell, remo). El título dice «Por qué existe nuestro proyecto»: NO se dice todavía el nombre. Un clic: aparece «Por eso hemos construido el sitio donde empieza cada carrera». GUION: Creemos que nadie debería quedarse sin su carrera por no enterarse a tiempo. [clic] Somos Jesús Chamorro y Ángel Peralta, estudiantes de Comunicación en Sevilla, y hemos construido algo para que eso no pase.'},
  {id:'s-field',tx:'sweep',spk:'Ángel',t:'0:28',vid:.25,vd:.8,vs:1.25,steps:4,g:['60vw','-20vh','-10vw','80vh'],notes:'[Ángel · 40 s · lenta] ESCALETA: Tarjetas caóticas de fondo. Cada clic hace subir un contador: 526, 114 y 154. Cuarto clic: todo colapsa en un solo punto. GUION: Hay un problema, y lo hemos medido. Cada prueba vive en un sitio distinto, y el deportista tiene que ir a buscarlas una por una, como quien busca una aguja en un pajar. [clic] Con nuestra base de datos: 526 pruebas en un solo año, de noviembre a octubre. [clic] Repartidas en 114 webs, cuentas y PDF distintos. [clic] Y solo 154 tienen el organizador identificado: tres de cada diez. [clic] Todo eso debería caber en un solo punto: un sitio, todas las pruebas, siempre la web oficial.'},
  {id:'s-brand',tx:'dot',spk:'Jesús y Ángel',t:'1:08',vid:0,ecg:1,g:['30vw','40vh','30vw','40vh'],brand:0,notes:'[Jesús y Ángel · 14 s · rápida] ESCALETA: Transición con el punto que late y se convierte en la marca. Se teclea vybra.eu. Pausa de dos segundos antes del «Bienvenidos». Los dos juntos, mirando al público. GUION: JESÚS: Y por eso nace Vybra. [pausa] LOS DOS: Bienvenidos a Vybra.'},
