@@ -1086,7 +1086,7 @@ function loadMapbox(){return window._mbp||(window._mbp=new Promise(function(ok,k
 function initMap(){var el=$('map');if(!el)return;killMap();
 if(MAPBOX_TOKEN&&!window.mapboxgl&&!window._mbfail){el.innerHTML='<div class="sk" style="height:100%;min-height:240px"></div>';loadMapbox().then(function(){if($('map'))initMap()},function(){window._mbfail=1;if($('map'))initMap()});return}
 if(MAPBOX_TOKEN&&window.mapboxgl){el.className='mbx';mapboxgl.accessToken=MAPBOX_TOKEN;var light=document.documentElement.dataset.theme=='light';
-MAP=new mapboxgl.Map({container:'map',style:'mapbox://styles/mapbox/'+(light?'streets-v12':'satellite-streets-v12'),center:mapFocus?mapFocus.c:RC[region][0],zoom:mapFocus?mapFocus.z:RC[region][1]});mapFocus=null;
+MAP=new mapboxgl.Map({container:'map',style:'mapbox://styles/mapbox/'+(light?'streets-v12':'dark-v11'),center:mapFocus?mapFocus.c:RC[region][0],zoom:mapFocus?mapFocus.z:RC[region][1]});mapFocus=null;
 MAP.addControl(new mapboxgl.NavigationControl(),'top-right');MAP.addControl(new mapboxgl.GeolocateControl({trackUserLocation:false}),'top-right');
 MAP.on('load',function(){MAP.addSource('ev',{type:'geojson',data:geo(),cluster:true,clusterMaxZoom:11,clusterRadius:48});
 MAP.addLayer({id:'cl',type:'circle',source:'ev',filter:['has','point_count'],paint:{'circle-color':'#E5121B','circle-radius':['step',['get','point_count'],20,10,26,30,32],'circle-stroke-width':3,'circle-stroke-color':'#fff'}});
