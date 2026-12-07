@@ -45,7 +45,7 @@ function dateAt(s: string, race: string): string | null {
 }
 const KW = `(?:inscripci[oó]n(?:es)?|inscripcions|inscripcio|inscrici[oó]ns|inscriciones|plazo|termini|registration)`;
 const WD = `(?:(?:el|al|a|la|dia|día|del|fins al|fins el|hasta el)\\s+)*(?:(?:lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo|dilluns|dimarts|dimecres|dijous|divendres|dissabte|diumenge)\\s*,?\\s*)?(?:(?:el|dia|día)\\s+)?`;
-type R = { struct?: boolean; conflict?: boolean; state?: string; open?: string; openTime?: string; close?: string; closeTxt?: string; openTxt?: string; official?: string; why?: string[] };
+type R = { agg?: boolean; struct?: boolean; conflict?: boolean; state?: string; open?: string; openTime?: string; close?: string; closeTxt?: string; openTxt?: string; official?: string; why?: string[] };
 function parseText(t: string, race: string, r: R) {
   const why = r.why || (r.why = []);
   // "del 10 de septiembre (de 2026) al 10 de noviembre (de 2026)" cerca de inscripción
@@ -108,6 +108,28 @@ function haid(h: string, base: string, r: R) {
   }
   void base;
 }
+
+// --- Descubrir la web OFICIAL de inscripción cuando la fuente es un agregador/calendario/noticia ---
+const AGG = /(^|\.)(gotrail\.run|running\.life|finishers\.com|trainerday\.com|vivirediciones\.es|carrerasdemontana\.com|esmadrid\.com|zaragozala\.com|ahotu\.com|correrjuntos|sansebastianturismoa\.eus|valencia\.es|runedia|calendariocarreras|carreraspopulares|soydezaragoza|marathons\.com|timeout\.es|lasrozas\.es|alcobendas\.org)$/i;
+const PLAT = /(rockthesport|sportmaniacs|haid\.app|mychip|championchip|evenzia|dorsalchip|avaibooksports|ticketsport|deporticket|kirolklik|cronomancha|chronotiming|tuvoz|raceid|crono|timing|inscripciones\.|inscripcion)/i;
+const BLOCK = /(facebook|instagram|twitter|x\.com|youtube|youtu\.be|google\.|goo\.gl|wa\.me|whatsapp|tiktok|linkedin|apple\.com|strava|wikipedia|t\.me|telegram|mailto:|tel:|pinterest|bing\.com|amazon|booking|tripadvisor)/i;
+function officialLink(h: string, base: string): string | undefined {
+  let bh = ''; try { bh = new URL(base).hostname.replace(/^www\./, ''); } catch { return; }
+  let best: { u: string; sc: number } | null = null;
+  for (const m of h.matchAll(/<a\b[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+    let u: URL; try { u = new URL(m[1].replace(/&amp;/g, '&'), base); } catch { continue; }
+    if (!/^https?:$/.test(u.protocol)) continue;
+    const host = u.hostname.replace(/^www\./, '');
+    if (host == bh || BLOCK.test(u.href) || (AGG.test(host) && !PLAT.test(host))) continue;
+    const txt = clean(m[2]).toLowerCase();
+    let sc = 0;
+    if (/inscri|registr|apúntate|apuntate|reserva tu dorsal|compra/.test(txt)) sc += 3;
+    if (/web oficial|sitio web|p[aá]gina web|official|web del evento|web de la carrera|organizador|m[aá]s informaci[oó]n/.test(txt)) sc += 2;
+    if (PLAT.test(host)) sc += 2;
+    if (sc >= 2 && (!best || sc > best.sc)) best = { u: u.href, sc };
+  }
+  return best?.u;
+}
 async function scanOne(u: string, race: string, today: string) {
   const r: R = { why: [] };
   const res = await fetch(u, { redirect: 'follow', headers: { 'user-agent': UA, 'accept-language': 'es-ES,es;q=0.9' }, signal: AbortSignal.timeout(15000) });
@@ -120,6 +142,9 @@ async function scanOne(u: string, race: string, today: string) {
   if (/sportmaniacs\.com/.test(fin)) sportmaniacs(h, t, race, today, r);
   if (/haid\.app/.test(fin)) haid(h, fin, r);
   parseText(t, race, r);
+  let fh = ''; try { fh = new URL(fin).hostname; } catch { /* nada */ }
+  r.agg = AGG.test(fh) && !/sportmaniacs|haid\.app/.test(fh);
+  if (r.agg && !r.official) r.official = officialLink(h, fin);
   return { status: res.status, final: fin, r };
 }
 Deno.serve(async (req) => {
@@ -128,8 +153,8 @@ Deno.serve(async (req) => {
   const b = await req.json().catch(() => ({}));
   if (!data || b.token !== data.v) return new Response('forbidden', { status: 403 });
   const today = madridToday();
-  let q = sb.from('events').select('id,dt,url,reg_url,cierre,reg_open,closed,reg_state').gte('dt', today).order('dt');
-  if (b.ids) q = q.in('id', b.ids); else q = q.range(b.from || 0, (b.from || 0) + (b.n || 25) - 1);
+  let q = sb.from('events').select('id,dt,url,reg_url,cierre,reg_open,closed,reg_state,org_web').gte('dt', today).order('dt');
+  if (b.ids) q = q.in('id', b.ids); else if (b.stale) q = sb.from('events').select('id,dt,url,reg_url,cierre,reg_open,closed,reg_state,org_web').gte('dt', today).order('reg_checked', { ascending: true, nullsFirst: true }).limit(b.n || 25); else q = q.range(b.from || 0, (b.from || 0) + (b.n || 25) - 1);
   const { data: ev } = await q;
   const out: any[] = [];
   await Promise.all((ev || []).map(async (e: any) => {
@@ -143,7 +168,10 @@ Deno.serve(async (req) => {
       if (!R.close && r.close) R.close = r.close;
       if (R.close && /devoluci|cesi[oó]n|reembols|cambio de|dorsal a otr/i.test((off && off.r.closeTxt) || r.closeTxt || '')) { R.close = undefined; }
       const upd: any = { reg_checked: new Date().toISOString(), reg_src: final.slice(0, 300) };
-      if (status == 200) {
+      const aggOnly = !!(r.agg && !(off && off.status == 200));
+      if (aggOnly) { upd.note = 'agregador sin web oficial: no se pisan datos'; }
+      if (status == 200 && !aggOnly) {
+        if (off && off.status == 200 && !e.org_web && off.final && !PLAT.test(off.final)) { try { upd.org_web = new URL(off.final).origin + '/'; } catch { /* nada */ } }
         if (off && off.status == 200 && off.final && !/haid\.app/.test(off.final)) upd.reg_url = off.final;
         if (R.close) upd.cierre = R.close;
         if (R.open) { upd.reg_open = R.open; upd.reg_open_time = R.openTime || null; }
@@ -166,7 +194,7 @@ Deno.serve(async (req) => {
         if (st == 'cerrada' || st == 'agotada') upd.closed = true; else if (st == 'abierta' || st == 'abre') upd.closed = false;
         upd.checked = today;
       }
-      if (b.apply && status == 200) { const { pending, ...clean_ } = upd; void pending; const { error } = await sb.from('events').update(clean_).eq('id', e.id); if (error) upd.err = error.message; }
+      if (b.apply && status == 200) { const { pending, note, ...clean_ } = upd; void pending; void note; const { error } = await sb.from('events').update(clean_).eq('id', e.id); if (error) upd.err = error.message; }
       await sb.from('reg_audit').upsert({ id: e.id, url: u, final_url: final, status, parsed: { r, off: off ? { st: off.status, final: off.final, r: off.r } : null, upd }, at: new Date().toISOString() });
       out.push({ id: e.id, status, upd });
     } catch (er) { out.push({ id: e.id, error: String(er).slice(0, 120) }); }
