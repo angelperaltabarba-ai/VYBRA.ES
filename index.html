@@ -1005,7 +1005,7 @@ body.bf .top .logo::after{content:"BLACK";font:900 9px/1 -apple-system,Figtree,A
 <style>
 /* ===== Vybra · Liquid Glass + pulido profesional ===== */
 :root{--gl-bg:rgba(24,24,28,.56);--gl-bg2:rgba(255,255,255,.07);--gl-brd:rgba(255,255,255,.12);--gl-hi:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.04);--gl-sh:0 10px 34px -12px rgba(0,0,0,.6);--gl-blur:saturate(170%) blur(22px)}
-:root[data-theme=light]{--gl-bg:rgba(255,255,255,.64);--gl-bg2:rgba(255,255,255,.55);--gl-brd:rgba(22,22,26,.09);--gl-hi:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.35);--gl-sh:0 12px 34px -14px rgba(22,16,16,.22)}
+:root[data-theme=light]{--gl-bg:rgba(255,255,255,.78);--gl-bg2:rgba(255,255,255,.55);--gl-brd:rgba(22,22,26,.09);--gl-hi:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.35);--gl-sh:0 12px 34px -14px rgba(22,16,16,.22)}
 /* capas: el menú y el cajón quedan por encima de cualquier control de la página */
 .mm{z-index:45}.bk{z-index:46}.dr{z-index:47}.toast{z-index:55}.srch{z-index:50}#cel{z-index:50}
 .mm.on~*{pointer-events:auto}
@@ -2273,6 +2273,11 @@ P.push([/^(\d+) pruebas pr[oó]ximas$/,function(m){return m[1]+' upcoming races'
 [/^Todas · (\d+)$/,function(m){return 'All · '+m[1]}],
 [/^Todos · (\d+)$/,function(m){return 'All · '+m[1]}]
 );
+
+var MO={DIC:'DEC',ENE:'JAN',ABR:'APR',AGO:'AUG'};for(var mk in MO)D[mk]=MO[mk];D['España']='Spain';
+P.push([/^Hazte socio fundador: los (\d+) primeros pagan (.+?) al mes el primer año\. Despu[eé]s, (.+)\.$/,function(m){return 'Become a founding member: the first '+m[1]+' pay '+m[2]+' a month for the first year. After that, '+m[3]+'.'}],
+[/^Vybra Podio para ti y para un amigo o amiga, con descuento de amigos: (.+) al mes entre los dos\.$/,function(m){return 'Vybra Podio for you and a friend, with a friends discount: '+m[1]+' a month between you.'}],
+[/^(\d+) races in España$/,function(m){return m[1]+' races in Spain'}]);
 var ATT=['placeholder','title','aria-label','alt'];
 var orig=new WeakMap(),oa=new WeakMap(),busy=false,obs=null;
 function tr(s){var t=s.replace(/\s+/g,' ').trim();if(!t)return s;var r=D[t];
