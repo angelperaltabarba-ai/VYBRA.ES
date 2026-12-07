@@ -1081,24 +1081,49 @@ nav{position:absolute;bottom:0;left:0;right:0;z-index:15}
 .mmcl{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .mmcd{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;pointer-events:none}.mmcd i{width:5px;height:5px;border-radius:99px;background:rgba(255,255,255,.5);transition:width .25s,background .25s}.mmcd i.on{width:16px;background:#fff}
 .mmcs b{margin-bottom:12px}
+
+/* ===== Movimiento (guía Emil Kowalski): ease-out fuerte, <250 ms, presión, escalonado, sin animar lo frecuente ===== */
+:root{--eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.77,0,.175,1)}
+.btn,.chip,.nav button,nav button,.ib,.mm button,.rc,.card[data-a]{transition:transform 160ms var(--eo),background-color 160ms ease,box-shadow 200ms var(--eo),filter 160ms ease}
+.btn:active,.chip:active,.ib:active,nav button:active,.mm button:active{transform:scale(.97)}
+.rc:active{transform:scale(.985)}
+@media(hover:hover) and (pointer:fine){.rc:hover{transform:translateY(-2px);box-shadow:var(--gl-hi),0 2px 4px rgba(0,0,0,.18),0 22px 40px -18px rgba(0,0,0,.6)}}
+/* menú: entra desde su botón (arriba a la derecha), 220 ms ease-out; sale más rápido */
+.mm{transform-origin:100% 0}
+.mm.on{animation:mmin 220ms var(--eo) both}
+@keyframes mmin{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+.mm.on button{animation:mmi 260ms var(--eo) both}
+.mm.on button:nth-child(1){animation-delay:20ms}.mm.on button:nth-child(2){animation-delay:50ms}.mm.on button:nth-child(3){animation-delay:80ms}.mm.on button:nth-child(4){animation-delay:110ms}.mm.on button:nth-child(5){animation-delay:140ms}.mm.on button:nth-child(6){animation-delay:170ms}.mm.on button:nth-child(7){animation-delay:200ms}.mm.on button:nth-child(8){animation-delay:230ms}
+@keyframes mmi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.mm.on .mmc{animation:mmi 320ms var(--eo) 200ms both}
+.mmcs{transition:transform 600ms var(--eo)}
+/* tarjetas: aparición escalonada corta al pintar la lista (solo opacidad y 8 px) */
+.rc{animation:rcin 300ms var(--eo) both}.rc:nth-child(2){animation-delay:40ms}.rc:nth-child(3){animation-delay:80ms}.rc:nth-child(4){animation-delay:120ms}.rc:nth-child(n+5){animation-delay:150ms}
+@keyframes rcin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.toast{animation-timing-function:var(--eo)}
+@media(prefers-reduced-motion:reduce){.mm.on,.mm.on button,.mm.on .mmc,.rc{animation:none}.mmct{scroll-behavior:auto}.rc:hover{transform:none}}
 </style>
 <script>
 /* carrusel de fotos deportivas en el menú: se baraja en cada apertura */
-(function(){var mm=document.getElementById('mm');if(!mm)return;var timer=null,HERO=['img/p1.jpg','img/p5.jpg','img/p2.jpg','img/p3.jpg','img/p4.jpg'];
+(function(){var mm=document.getElementById('mm');if(!mm)return;var timer=null,HERO=[['img/p1.jpg','50% 60%'],['img/p5.jpg','50% 55%'],['img/p2.jpg','50% 40%'],['img/p3.jpg','50% 45%'],['img/p4.jpg','50% 55%']];
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
-function slides(){var by={},out=[];(typeof S!='undefined'&&S.ev||[]).forEach(function(e){if(typeof imgOk=='function'&&imgOk(e.img)){(by[e.sp]=by[e.sp]||[]).push(e)}});
- var sps=shuf(Object.keys(by));sps.forEach(function(k){by[k]=shuf(by[k])});
- for(var r=0;out.length<6&&r<3;r++)sps.forEach(function(k){if(out.length<6&&by[k][r])out.push({img:by[k][r].img,sp:by[k][r].sp,nm:by[k][r].nm,id:by[k][r].id})});
- shuf(HERO).slice(0,2).forEach(function(h,i){out.splice(1+i*3,0,{img:h,sp:'Vybra',nm:'Conecta con el deporte',id:''})});
- return out}
 function esc2(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function stop(){if(timer){clearInterval(timer);timer=null}}
-function build(){stop();var old=mm.querySelector('.mmc');if(old)old.remove();var sl=slides();if(!sl.length)return;
+function slideH(s){return '<div class="mmcs" role="link" tabindex="0" '+(s.id?'data-a="ev" data-v="'+esc2(s.id)+'"':'data-a="tab" data-v="eventos"')+' style="background-image:url(\''+esc2(s.img)+'\');background-position:'+(s.pos||'center')+'"><span class="mmcl">'+esc2(s.sp)+'</span><b>'+esc2(s.nm)+'</b></div>'}
+function build(){stop();var old=mm.querySelector('.mmc');if(old)old.remove();
+ var hs=shuf(HERO).slice(0,3).map(function(h){var z=['20% 55%','50% 55%','80% 55%'][Math.floor(Math.random()*3)];return {img:h[0],pos:h[1].split(' ')[0]=='50%'?z:h[1],sp:'MTB',nm:'Carreras de toda España',id:''}});
  var d=document.createElement('div');d.className='mmc';d.setAttribute('aria-roledescription','carousel');
- d.innerHTML='<div class="mmct">'+sl.map(function(s){return '<div class="mmcs" role="link" tabindex="0" '+(s.id?'data-a="ev" data-v="'+esc2(s.id)+'"':'data-a="tab" data-v="eventos"')+' style="background-image:url(\''+esc2(s.img)+'\')"><span class="mmcl">'+esc2(s.sp)+'</span><b>'+esc2(s.nm)+'</b></div>'}).join('')+'</div><div class="mmcd">'+sl.map(function(_,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('')+'</div>';
- var dd=mm.querySelector('.dd');mm.insertBefore(d,dd);var tr=d.querySelector('.mmct'),dots=d.querySelectorAll('.mmcd i'),n=sl.length,cur=0;
- function go(i){cur=(i+n)%n;tr.scrollTo({left:cur*tr.clientWidth,behavior:'smooth'})}
- tr.addEventListener('scroll',function(){var i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(i!=cur){cur=i}dots.forEach(function(x,k){x.className=k==cur?'on':''})},{passive:true});
+ d.innerHTML='<div class="mmct">'+hs.map(slideH).join('')+'</div><div class="mmcd"></div>';
+ var dd=mm.querySelector('.dd');mm.insertBefore(d,dd);var tr=d.querySelector('.mmct'),dt=d.querySelector('.mmcd'),cur=0;
+ function dots(){var n=tr.children.length,h='';for(var i=0;i<n;i++)h+='<i'+(i==cur?' class="on"':'')+'></i>';dt.innerHTML=h}
+ dots();
+ function go(i){var n=tr.children.length;cur=(i+n)%n;tr.scrollTo({left:cur*tr.clientWidth,behavior:'smooth'})}
+ tr.addEventListener('scroll',function(){var i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(i!=cur){cur=i;dots()}},{passive:true});
+ /* fotos reales de pruebas de otros deportes: solo las que cargan y no son banners */
+ var by={};(typeof S!='undefined'&&S.ev||[]).forEach(function(e){if(typeof imgOk=='function'&&imgOk(e.img)&&!/default_dark|default\./i.test(e.img)&&e.sp!='MTB')(by[e.sp]=by[e.sp]||[]).push(e)});
+ var cands=[];shuf(Object.keys(by)).forEach(function(k){shuf(by[k]).slice(0,2).forEach(function(e){cands.push(e)})});
+ cands=cands.slice(0,10);var added=0;
+ cands.forEach(function(e){var im=new Image();im.onload=function(){if(added>=4||!d.isConnected)return;var r=im.naturalWidth/Math.max(1,im.naturalHeight);if(r>2.2||im.naturalWidth<600)return;added++;var pos=Math.max(1,Math.floor(Math.random()*(tr.children.length+1)));var t=document.createElement('div');t.innerHTML=slideH({img:e.img,sp:e.sp,nm:e.nm,id:e.id});var node=t.firstChild;if(pos>=tr.children.length)tr.appendChild(node);else tr.insertBefore(node,tr.children[pos]);dots()};im.src=e.img});
  timer=setInterval(function(){if(!mm.classList.contains('on')){stop();return}go(cur+1)},3600)}
 var busy=false;new MutationObserver(function(){if(busy)return;busy=true;try{if(mm.classList.contains('on')){if(!mm.querySelector('.mmc'))build()}else stop()}finally{setTimeout(function(){busy=false},0)}}).observe(mm,{attributes:true,attributeFilter:['class'],childList:true});
 })();
