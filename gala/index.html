@@ -354,6 +354,41 @@ body.zoomreel .brandmark,body.zoomreel #chap{opacity:0;transition:opacity .5s}
 @keyframes xlin{from{opacity:0;transform:scale(.86) translateY(24px);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
 .demo .sub{margin-top:1.4vh;font:700 clamp(20px,2vw,38px)/1.15 var(--fh);letter-spacing:-.02em;color:#fff}
 .demo .sub em{font-style:normal;color:var(--red)}
+
+/* --- v3: Instagram, datos, proyección, apertura con dato --- */
+.opstat{position:relative;z-index:2;margin:0 0 3vh;display:none;align-items:baseline;gap:1.2vw;flex-wrap:wrap}
+#s-open.ig .opstat{display:flex}
+.opstat b{font:italic 900 clamp(64px,9vw,170px)/.9 var(--fl);color:var(--red);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.opstat span{font:700 clamp(16px,1.5vw,28px)/1.25 var(--fh);max-width:20ch;color:#fff}
+.igg{display:grid;grid-template-columns:1.35fr 1fr;gap:2.4vw;margin-top:3.4vh;align-items:stretch}
+.igc{border:1px solid var(--line);border-radius:26px;background:var(--card);backdrop-filter:blur(14px);padding:2.4vh 1.6vw 1.6vh;display:flex;flex-direction:column}
+.igc h4{margin:0 0 1vh;font:700 clamp(12px,.95vw,17px)/1 var(--fh);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.igc svg{width:100%;height:34vh;overflow:visible}
+.igc .ln{fill:none;stroke:var(--red);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 8px rgba(229,18,27,.7))}
+.on .igc .ln{animation:draw 2.4s var(--io) .6s forwards}
+.igc .ar{fill:url(#igf);opacity:0;transition:opacity 1s var(--e) 2.2s}
+.on .igc .ar{opacity:1}
+.igc text{fill:var(--mut);font:600 11px var(--fh)}
+.igk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2vw}
+.igk .kpi{padding:2.2vh 1vw}
+.igk .kpi b{font-size:clamp(36px,4.2vw,80px)}
+.igs{display:flex;gap:1vw;margin-top:1.6vh;flex:1;min-height:0}
+.igs img{flex:1;min-width:0;height:100%;max-height:30vh;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--line)}
+.igs:empty{display:none}
+.proj{display:grid;grid-template-columns:.9fr 1.5fr;gap:2.4vw;margin-top:3.4vh}
+.mk{border-left:3px solid var(--red);padding-left:1.4vw;display:flex;flex-direction:column;gap:2.4vh;justify-content:center}
+.mk div b{display:block;font:italic 900 clamp(34px,3.8vw,70px)/.95 var(--fl)}
+.mk div span{display:block;margin-top:.6vh;font:600 clamp(13px,1.05vw,19px)/1.3 var(--fh);color:var(--mut)}
+.scn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2vw}
+.scn>div{border:1px solid var(--line);border-radius:24px;background:var(--card);backdrop-filter:blur(14px);padding:2.4vh 1.2vw;opacity:0;transform:translateY(16px);transition:opacity .6s var(--e),transform .8s var(--e)}
+.on .scn>div{opacity:1;transform:none;transition-delay:calc(.5s + var(--i)*.25s)}
+.scn .r{border-color:rgba(229,18,27,.7);box-shadow:0 0 0 1px rgba(229,18,27,.35) inset}
+.scn h5{margin:0;font:800 clamp(14px,1.1vw,20px)/1 var(--fh);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.scn b{display:block;margin-top:1.6vh;font:italic 900 clamp(34px,3.6vw,68px)/.95 var(--fl);font-variant-numeric:tabular-nums}
+.scn p{margin:.6vh 0 0;font:600 clamp(12px,.95vw,17px)/1.3 var(--fh);color:var(--mut)}
+.scn .m{margin-top:1.4vh;font-weight:800;color:#fff}
+.src{margin-top:2.2vh;font:500 clamp(10px,.8vw,14px)/1.4 var(--fh);color:var(--mut)}
+@media(max-width:900px){.igg,.proj{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -372,6 +407,7 @@ body.zoomreel .brandmark,body.zoomreel #chap{opacity:0;transition:opacity .5s}
 <section class="sc" id="s-open" data-chap="El porqué">
   <div class="watch"><video id="wv" src="media/watch.mp4" poster="media/watch.jpg" muted playsinline preload="auto"></video></div>
   <svg class="bigecg" viewBox="0 0 1000 120" preserveAspectRatio="none"><path class="base" pathLength="1" d="M0 60H380l18 0 14-34 20 78 18-96 18 72 12-20H560l14-10 12 24 10-14H1000"/><path pathLength="1" d="M0 60H380l18 0 14-34 20 78 18-96 18 72 12-20H560l14-10 12 24 10-14H1000"/></svg>
+  <p class="opstat" id="opstat"><b id="opn">0</b><span id="opt"></span></p>
   <p class="openq" id="openq"></p>
 </section>
 
@@ -539,7 +575,25 @@ body.zoomreel .brandmark,body.zoomreel #chap{opacity:0;transition:opacity .5s}
       <div class="vyc"><h4>Vybra</h4><ul><li>Todas las pruebas, de cualquier organizador</li><li>Mapa con la ubicación de cada una</li><li>Aviso cuando abre y cierra la inscripción</li><li>Dónde dormir y comer cerca</li><li>Panel para clubes y organizadores</li></ul></div>
     </div>
   </div>
-  <div class="lay b">
+</section>
+
+<section class="sc" id="s-ig" data-chap="Métricas">
+  <p class="kick">Métricas · Instagram <span id="ighandle">@vybra_es</span></p>
+  <h2 class="h2">La demanda <span class="y">ya existe</span>.</h2>
+  <div class="igg">
+    <div class="igc"><h4>Visualizaciones del perfil <span id="igrange"></span></h4>
+      <svg id="igsvg" viewBox="0 0 600 220" preserveAspectRatio="none"><defs><linearGradient id="igf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5121B" stop-opacity=".45"/><stop offset="1" stop-color="#E5121B" stop-opacity="0"/></linearGradient></defs></svg>
+      <div class="igs" id="igshots"></div>
+    </div>
+    <div class="igk" style="align-content:start;grid-template-columns:1fr;gap:1.4vw">
+      <div class="kpi r"><b id="igv">0</b><span>visualizaciones del perfil</span></div>
+      <div class="kpi"><b id="igp">0</b><span>publicaciones</span></div>
+      <div class="kpi r"><b id="ig1k">0</b><span>con 1.000 visualizaciones o más</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sc" id="s-data" data-chap="Datos de la web">
     <p class="kick">Lo que ya hemos conseguido</p>
     <h2 class="h2">Y esto acaba <span class="y">de empezar</span>.</h2>
     <div class="kpis">
@@ -556,7 +610,23 @@ body.zoomreel .brandmark,body.zoomreel #chap{opacity:0;transition:opacity .5s}
       <div style="--i:4"><b>23 NOV</b><span>SINERCOM: 36 cuentas en 24 horas</span></div>
       <div style="--i:5"><b>26 NOV</b><span>Clubes, CrossFit y dónde dormir</span></div>
     </div>
+  </section>
+
+<section class="sc" id="s-future" data-chap="Proyección">
+  <p class="kick">Proyección a 12 meses</p>
+  <h2 class="h2">Un mercado que ya corre, <span class="y">y una web que lo ordena</span>.</h2>
+  <div class="proj">
+    <div class="mk">
+      <div><b>1 de cada 5</b><span>españoles de 18 a 65 años ha participado en alguna carrera popular</span></div>
+      <div><b>85.000</b><span>maratonianos solo en las seis grandes citas de 2025</span></div>
+    </div>
+    <div class="scn">
+      <div style="--i:0"><h5>Prudente</h5><b>~80</b><p>suscriptores de pago</p><p>1.000 cuentas · 8 % de pago</p><p class="m">≈ 360 €/mes</p></div>
+      <div class="r" style="--i:1"><h5>Base</h5><b>~320</b><p>suscriptores de pago</p><p>4.000 cuentas · 8 % de pago</p><p class="m">≈ 1.440 €/mes</p></div>
+      <div style="--i:2"><h5>Ambiciosa</h5><b>~960</b><p>suscriptores de pago</p><p>12.000 cuentas · 8 % de pago</p><p class="m">≈ 4.320 €/mes</p></div>
+    </div>
   </div>
+  <p class="src">Hipótesis propias: crecimiento orgánico por SEO (cada ficha de prueba es una página indexable), conversión de pago del 8 % sobre cuentas y precio medio de 4,50 €/mes; sin contar ingresos de organizadores ni clubes. Fuentes: Madison Research para Beer Runners (2.602 encuestados); Vozpópuli, 2026.</p>
 </section>
 
 <section class="sc" id="s-team" data-chap="El equipo">
@@ -678,28 +748,40 @@ const PILOT={
    W.S.all=W.S.all||[];W.render();await sleep(1500);if(t!==tok)return;const o=W.document.querySelector('.osk');if(o)await scrollView(Math.max(0,o.offsetTop-90),2000);await sleep(1200);if(t!==tok)return;await moveTo('[data-a="orgfe"]',true);W.doAct('orgfe','x1');await sleep(1200);hideCur()}
 };
 
+/* ---------- datos de Instagram (ig.json; si no hay, la diapositiva se omite) ---------- */
+let IG=null;try{const x=new XMLHttpRequest();x.open('GET','ig.json?'+Date.now(),false);x.send();if(x.status==200){const j=JSON.parse(x.responseText);if(j&&j.ok&&j.series&&j.series.length>1)IG=j}}catch(e){}
+/* apertura con dato real de Instagram */
+if(IG){const o=document.getElementById('s-open');o.classList.add('ig');document.getElementById('opt').textContent='visualizaciones de perfil en Instagram en '+(IG.weeks||'pocas')+' semanas, sin pagar publicidad';document.getElementById('opn').dataset.to=IG.views||0}
+function drawIG(){if(!IG)return;const sv=$('#igsvg'),W0=600,H0=220,P=14,v=IG.series.map(p=>+p.v),mx=Math.max(...v,1),n=v.length;
+  const X=i=>P+i*(W0-2*P)/(n-1),Y=y=>H0-24-(y/mx)*(H0-50);let d='M'+v.map((y,i)=>X(i).toFixed(1)+' '+Y(y).toFixed(1)).join('L');
+  sv.querySelectorAll('.ln,.ar,text').forEach(e=>e.remove());
+  sv.insertAdjacentHTML('beforeend','<path class="ar" d="'+d+'L'+X(n-1)+' '+(H0-24)+'L'+X(0)+' '+(H0-24)+'Z"/><path class="ln" pathLength="1" d="'+d+'"/><text x="'+P+'" y="'+(H0-6)+'">'+IG.series[0].d.slice(5).split('-').reverse().join('/')+'</text><text x="'+(W0-P)+'" y="'+(H0-6)+'" text-anchor="end">'+IG.series[n-1].d.slice(5).split('-').reverse().join('/')+'</text><text x="'+P+'" y="12">máx. '+mx.toLocaleString('es-ES')+' / día</text>');
+  $('#ighandle').textContent=IG.handle||'@vybra_es';
+  $('#igshots').innerHTML=(IG.shots||[]).map(f=>'<img src="media/'+f+'" alt="" onerror="this.remove()">').join('');
+  setTimeout(()=>{count($('#igv'),IG.views||0,1800);count($('#igp'),IG.posts||0,1400);count($('#ig1k'),IG.over1k||0,1400)},700)}
 /* ---------- escenas ---------- */
-const SC=[
+let SC=[
  {id:'s-open',spk:'Ángel',t:'0:00',vid:0,g:['8vw','20vh','90vw','70vh'],ecg:0,brand:0,notes:'[Ángel · 14 s · rápida] ESCALETA: Pantalla en negro y se dibuja el latido (ECG). Dos segundos de silencio. Leer despacio y mirar al público al acabar la pregunta. GUION: ¿Saben cuántos deportistas se quedan sin competir cada fin de semana porque no sabían que existía la prueba? Y no hablo solo de federados: hablo de populares, de los que corren por ganas.'},
  {id:'s-why',tx:'sweep',spk:'Jesús',t:'0:14',vid:0,steps:1,g:['-20vw','60vh','100vw','-10vh'],notes:'[Jesús · 14 s · rápida] ESCALETA: Tres vídeos a la vez (correr, kettlebell, remo). El título dice «Por qué existe nuestro proyecto»: NO se dice todavía el nombre. Un clic: aparece «Por eso hemos construido el sitio donde empieza cada carrera». GUION: Creemos que nadie debería quedarse sin su carrera por no enterarse a tiempo. [clic] Somos Jesús Chamorro y Ángel Peralta, estudiantes de Comunicación en Sevilla, y hemos construido algo para que eso no pase.'},
  {id:'s-field',tx:'sweep',spk:'Ángel',t:'0:28',vid:.25,vd:.8,vs:1.25,steps:4,g:['60vw','-20vh','-10vw','80vh'],notes:'[Ángel · 40 s · lenta] ESCALETA: Tarjetas caóticas de fondo. Cada clic hace subir un contador: 526, 114 y 154. Cuarto clic: todo colapsa en un solo punto. GUION: Hay un problema, y lo hemos medido. Cada prueba vive en un sitio distinto, y el deportista tiene que ir a buscarlas una por una, como quien busca una aguja en un pajar. [clic] Con nuestra base de datos: 526 pruebas en un solo año, de noviembre a octubre. [clic] Repartidas en 114 webs, cuentas y PDF distintos. [clic] Y solo 154 tienen el organizador identificado: tres de cada diez. [clic] Todo eso debería caber en un solo punto: un sitio, todas las pruebas, siempre la web oficial.'},
  {id:'s-brand',tx:'dot',spk:'Jesús y Ángel',t:'1:08',vid:0,ecg:1,g:['30vw','40vh','30vw','40vh'],brand:0,notes:'[Jesús y Ángel · 14 s · rápida] ESCALETA: Transición con el punto que late y se convierte en la marca. Se teclea vybra.eu. Pausa de dos segundos antes del «Bienvenidos». Los dos juntos, mirando al público. GUION: JESÚS: Y por eso nace Vybra. [pausa] LOS DOS: Bienvenidos a Vybra.'},
  {id:'s-how',tx:'sweep',spk:'Jesús',t:'1:22',vid:0,ecg:1,steps:3,g:['-10vw','70vh','85vw','-10vh'],notes:'[Jesús · 26 s · normal] ESCALETA: Tres clics, uno por promesa (01, 02, 03). GUION: Vybra se resume en tres promesas, tres ideas que cualquier deportista entiende en cinco segundos. [clic] Todo en un solo mapa: España, Portugal y Andorra, con su fecha, su lugar y su organizador. [clic] Siempre la web oficial: te inscribes con el organizador, sin intermediarios y sin comisión. [clic] Y llegar a tiempo: te avisamos cuando la inscripción abre, cuando cierra y si algo cambia.'},
  {id:'s-reel',tx:'ecg',spk:'Ángel',t:'1:48',vid:0,ecg:0,steps:1,g:['60vw','70vh','-20vw','-10vh'],notes:'[Ángel · 14 s · rápida] ESCALETA: La web grabada en portátil y en móvil. Un clic: zoom dentro de la pantalla, entramos en la web. GUION: Y esto es lo que hemos construido: una web diseñada y programada por nosotros, en ordenador y en móvil, hecha para que den ganas de competir. [clic] Vamos a entrar.'},
- {id:'s-map',spk:'Jesús',t:'2:02',dev:'left',g:['75vw','-10vh','-15vw','60vh'],notes:'[Jesús · 26 s · normal] ESCALETA: El portátil entra en grande y desaparece enseguida (poco rato). El mapa vuela hasta Andalucía. La cifra de pruebas la muestra la pantalla en directo. GUION: Empezamos por el mapa. Hoy hay más de trescientas próximas pruebas, y se actualizan solas. Filtras por deporte, distancia, fecha y lugar, y ves de un vistazo el estado de la inscripción. Cada punto es una prueba real con su ubicación exacta: no hay que adivinar dónde queda la salida ni abrir veinte pestañas para comparar.'},
- {id:'s-ficha',spk:'Ángel',t:'2:28',dev:'left',g:['80vw','60vh','-20vw','0vh'],notes:'[Ángel · 14 s · rápida] ESCALETA: Ficha real de la Media Maratón de Sevilla; el cursor pulsa «Participo» y la ficha se desplaza. GUION: Encuentras tu carrera, te inscribes en la web oficial, pulsas «Participo» y la prueba viaja contigo. Aquí, la Media Maratón de Sevilla, con datos reales.'},
- {id:'s-sports',steps:1,spk:'Jesús',t:'2:42',dev:'left',g:['70vw','-15vh','-10vw','75vh'],notes:'[Jesús · 40 s · lenta] ESCALETA: Capa 1: «Del atletismo al triatlón», con el listado de pruebas en el portátil. Un clic: capa 2, «Trail. Hybrid Race. CrossFit.», y el portátil abre cada deporte. GUION: Y no es solo una cosa: Vybra reúne todos los deportes. Atletismo, con 10K, medias maratones y maratones; BTT y ciclismo; triatlón y natación. Cada prueba con su web de inscripción, en toda España. El atletismo sigue siendo la base: casi la mitad de las pruebas. [clic] Pero hemos ido más allá: Trail, que ya suma más de ochenta pruebas de montaña; Hybrid Race, con HYROX, DEKA o Spartan; y, esta semana, CrossFit, con competiciones reales de toda España. El deporte que tú haces, ya tiene sitio.'},
- {id:'s-org',spk:'Ángel',t:'3:22',dev:'left',g:['75vw','-10vh','-15vw','70vh'],notes:'[Ángel · 26 s · normal] ESCALETA: Panel real con cifras de ejemplo. El título ya es «Publicar es más cómodo. Medir, también.»: no repetir «organizadores» de forma literal. GUION: Y pensamos también en quien organiza. Publicar una prueba es más cómodo, y medir, también. Cada organizador ve las visitas a su ficha día a día, cuántos deportistas pulsan «Participo» y lo que opinan en el foro de su prueba, y puede destacarla en el Inicio. Las cifras son de ejemplo; el panel es real.'},
- {id:'s-serv',tx:'sweep',spk:'Jesús',t:'3:48',vid:0,ecg:1,g:['60vw','60vh','-20vw','-20vh'],notes:'[Jesús · 26 s · normal] ESCALETA: Cuatro tarjetas: Speaker, Diseño web, Filmmaker y Fotógrafo. Cierra con «lo contamos desde dentro». GUION: Además de la web, ofrecemos servicios para eventos: Speaker, que presenta y locuta tu prueba; diseño web; Filmmaker, con vídeo resumen y promo; y Fotógrafo, de la salida a la meta. Así el organizador no tiene que buscar a cuatro proveedores distintos para que su prueba se vea, se cuente y se recuerde. Es periodismo deportivo joven, contado desde dentro.'},
- {id:'s-biz',tx:'sweep',spk:'Ángel',t:'4:14',vid:0,ecg:1,g:['70vw','-10vh','-10vw','70vh'],notes:'[Ángel · 40 s · lenta] ESCALETA: Cuatro planes entran en perspectiva; Podio en rojo con «Socio fundador: 2,99 €/mes para los 100 primeros». Debajo, barra más pequeña de Vybra Clubes. GUION: ¿Y cómo gana dinero Vybra? Ver pruebas es gratis, siempre. Plus cuesta dos euros con cincuenta al mes: calendario, avisos y Vybra Atlas. Podio, cinco con noventa y nueve: plan de temporada con IA, Radar e inscripción sin perder plaza; y para los cien primeros socios fundadores, solo dos con noventa y nueve al mes. Amigos, siete con noventa y nueve entre dos. Y para los clubes, Vybra Clubes: veinticuatro con cincuenta al año para los diez primeros clubes fundadores, en lugar de cuarenta y nueve. Gratis para empezar, imprescindible para competir.'},
- {id:'s-radar',steps:1,spk:'Jesús',t:'4:54',dev:'left',g:['80vw','-10vh','-20vw','70vh'],notes:'[Jesús · 14 s · rápida] ESCALETA: Arriba «Desde Vybra Plus». Título «Calendario + Vybra Radar» en grande. Un clic: subapartado de Vybra Radar («desde Podio») y el panel baja hasta el Radar. GUION: Desde Plus tienes tu calendario: cada prueba en la que pulsas «Participo» entra en tu temporada. [clic] Y desde Podio llega Vybra Radar: qué inscripciones abren, cuáles cierran y cuáles se agotan.'},
- {id:'s-podio',spk:'Ángel',t:'5:08',dev:'left',g:['70vw','70vh','-10vw','-10vh'],notes:'[Ángel · 26 s · normal] ESCALETA: La zona Podio en directo; el cursor recorre Temporada, Inscripción y Resultados. GUION: Vybra Podio es el plan completo: un plan de temporada con IA hacia tu carrera objetivo; inscripción sin perder plaza, con cuenta atrás al minuto; comparador de pruebas y mapa de viaje; y tus resultados y marcas por distancia. Todo en un solo sitio. Y los cien primeros entran como socios fundadores, a dos con noventa y nueve.'},
- {id:'s-clubs',spk:'Jesús',t:'5:34',dev:'left',steps:1,g:['70vw','60vh','-10vw','-10vh'],notes:'[Jesús · 40 s · lenta] ESCALETA: Panel real con deportistas de ejemplo; el cursor abre la ficha de una deportista. Un clic: el calendario del club, aparte. GUION: Para los clubes, Vybra Clubes. El club da de alta a sus deportistas con nombre y apellidos; cada uno hace un cuestionario de nivel, de iniciación a élite, y tiene su calendario con objetivos. Y el entrenador ve todo el club de un vistazo, en un solo panel. [clic] Además, el calendario del club, aparte: todas las pruebas de todos sus deportistas en una sola vista. Todo sin hojas de cálculo ni grupos de mensajería. Es el panel real, con deportistas de ejemplo.'},
- {id:'s-sleep',spk:'Ángel',t:'6:14',dev:'left',steps:1,g:['75vw','70vh','-15vw','-15vh'],notes:'[Ángel · 14 s · rápida] ESCALETA: Mapa con alojamientos en azul alrededor de la salida. Un clic: se ocultan el título largo y la lista, y Vybra Atlas responde con sitios reales en un chat limpio. CIERRE de la diapositiva: «Tu prioridad es competir, no los dolores de cabeza». GUION: Desde Plus, el viaje también queda resuelto: activas Dónde dormir y aparecen los alojamientos en azul alrededor de la salida. [clic] Y Vybra Atlas te dice dónde comer cerca. Tu prioridad es competir, no los dolores de cabeza.'},
- {id:'s-diff',tx:'sweep',spk:'Jesús',t:'6:28',vid:0,ecg:1,steps:1,g:['-15vw','-10vh','80vw','70vh'],notes:'[Jesús · 14 s · rápida] ESCALETA: Transición en barrido. Tres fuentes (webs de inscripción, calendarios de federación, redes) convergen en la tarjeta Vybra. GUION: ¿Por qué Vybra y no otra cosa? Las webs de inscripción, los calendarios de federación y las redes enseñan cada uno un trozo. Vybra los junta en un solo sitio. || [Jesús · 40 s · lenta] ESCALETA: Un clic: segunda capa con contadores (pruebas, provincias, 60 cuentas, 36 en 24 horas) y la línea de tiempo del 7 de octubre al 26 de noviembre. GUION: [clic] Y lo que ya hemos conseguido: más de trescientas pruebas en directo, 44 provincias, más Portugal y Andorra, 60 cuentas de deportistas y 36 de ellas en solo 24 horas, durante SINERCOM. Todo en ocho semanas: el 7 de octubre investigamos, el 29 sacamos la primera versión, el 9 de noviembre llegó el asistente con IA, el 18 los planes de pago, Trail y Hybrid Race, y el 26, Clubes, CrossFit y dónde dormir. Una web viva, que ya usan deportistas reales. Y esto acaba de empezar.'},
- {id:'s-team',tx:'sweep',spk:'Ángel',t:'7:22',vid:0,ecg:1,g:['30vw','80vh','30vw','-30vh'],notes:'[Ángel · 26 s · normal] ESCALETA: Seis fotos entran una a una. Título: «Estudiantes de Comunicación que compiten por mejorar el deporte». GUION: Detrás de Vybra hay un equipo de estudiantes de Comunicación que compiten por mejorar el deporte. Jesús Chamorro, cofundador y speaker; yo, Ángel Peralta, cofundador y programador; Gonzalo Márquez, redactor jefe; Ramón Sánchez y Fernando García, redactores; y Juan Moreno, community manager y creativo. Todos competimos por lo mismo: que ningún deportista se quede sin su carrera.'},
- {id:'s-end',tx:'dot',spk:'Jesús',t:'7:48',vid:.5,vd:.72,vs:1.02,ecg:1,steps:1,g:['5vw','10vh','95vw','90vh'],notes:'[Jesús · 14 s · rápida] ESCALETA: Aparece el nombre grande, «Vybra.», y el lema. Un clic: el QR de vybra.eu. Los dos juntos en la última frase. GUION: «Caminante, no hay camino, se hace camino al andar», escribió Machado. Y todo camino empieza en una línea de salida. [clic] Entrad ahora en vybra.eu y haceos socios fundadores. Gracias. LOS DOS: Vybra, conecta con el deporte.'}
+ {id:'s-ficha',spk:'Jesús',t:'2:02',dev:'left',g:['80vw','60vh','-20vw','0vh'],notes:'[Jesús · 14 s · rápida] ESCALETA: Ficha real de la Media Maratón de Sevilla; el cursor pulsa «Participo» y la ficha se desplaza. GUION: Encuentras tu carrera, te inscribes en la web oficial, pulsas «Participo» y la prueba viaja contigo. Aquí, la Media Maratón de Sevilla, con datos reales.'},
+ {id:'s-sports',steps:1,spk:'Ángel',t:'2:16',dev:'left',g:['70vw','-15vh','-10vw','75vh'],notes:'[Ángel · 26 s · normal] ESCALETA: Capa 1: «Del atletismo al triatlón», con el listado de pruebas en el portátil. Un clic: capa 2, «Trail. Hybrid Race. CrossFit.». GUION: Vybra reúne todos los deportes: atletismo, BTT y ciclismo, triatlón y natación, cada prueba con su web de inscripción. [clic] Y más allá: Trail, con más de ochenta pruebas de montaña; Hybrid Race, con HYROX, DEKA o Spartan; y CrossFit. El deporte que tú haces, ya tiene sitio.'},
+ {id:'s-serv',tx:'sweep',spk:'Jesús',t:'2:42',vid:0,ecg:1,g:['60vw','60vh','-20vw','-20vh'],notes:'[Jesús · 26 s · normal] ESCALETA: Cuatro tarjetas: Speaker, Diseño web, Filmmaker y Fotógrafo. Cierra con «lo contamos desde dentro». GUION: Pensamos también en quien organiza: cada organizador ve en su panel las visitas a su ficha y cuántos pulsan «Participo». Y ofrecemos servicios para eventos: Speaker, diseño web, Filmmaker y Fotógrafo, de la salida a la meta. Periodismo deportivo joven, contado desde dentro.'},
+ {id:'s-biz',tx:'sweep',spk:'Ángel',t:'3:08',vid:0,ecg:1,g:['70vw','-10vh','-10vw','70vh'],notes:'[Ángel · 40 s · lenta] ESCALETA: Cuatro planes entran en perspectiva; Podio en rojo con «Socio fundador: 2,99 €/mes para los 100 primeros». Debajo, barra más pequeña de Vybra Clubes. GUION: ¿Y cómo gana dinero Vybra? Ver pruebas es gratis, siempre. Plus cuesta dos euros con cincuenta al mes: calendario, avisos y Vybra Atlas. Podio, cinco con noventa y nueve: plan de temporada con IA, Radar e inscripción sin perder plaza; y para los cien primeros socios fundadores, solo dos con noventa y nueve al mes. Amigos, siete con noventa y nueve entre dos. Y para los clubes, Vybra Clubes: veinticuatro con cincuenta al año para los diez primeros clubes fundadores, en lugar de cuarenta y nueve. Gratis para empezar, imprescindible para competir.'},
+ {id:'s-podio',spk:'Jesús',t:'3:48',dev:'left',g:['70vw','70vh','-10vw','-10vh'],notes:'[Jesús · 26 s · normal] ESCALETA: La zona Podio en directo; el cursor recorre Temporada, Inscripción y Resultados. GUION: Vybra Podio es el plan completo: un plan de temporada con IA hacia tu carrera objetivo, realista según tu nivel; inscripción con cuenta atrás al minuto; Vybra Radar, que avisa de qué inscripciones abren, cuáles cierran y cuáles se agotan; y tus resultados y marcas. Y los cien primeros entran como socios fundadores, a dos con noventa y nueve.'},
+ {id:'s-clubs',spk:'Ángel',t:'4:14',dev:'left',steps:1,g:['70vw','60vh','-10vw','-10vh'],notes:'[Ángel · 26 s · normal] ESCALETA: Panel real con deportistas de ejemplo; el cursor abre la ficha de una deportista. Un clic: el calendario del club. GUION: Para los clubes, Vybra Clubes: el club da de alta a sus deportistas, cada uno hace un cuestionario de nivel y tiene su calendario con objetivos. [clic] Y el entrenador ve todo el club, y todas sus pruebas, en un solo panel, sin hojas de cálculo ni grupos de mensajería.'},
+ {id:'s-sleep',spk:'Jesús',t:'4:40',dev:'left',steps:1,g:['75vw','70vh','-15vw','-15vh'],notes:'[Jesús · 14 s · rápida] ESCALETA: Mapa con alojamientos en azul alrededor de la salida. Un clic: se ocultan el título largo y la lista, y Vybra Atlas responde con sitios reales en un chat limpio. CIERRE de la diapositiva: «Tu prioridad es competir, no los dolores de cabeza». GUION: Desde Plus, el viaje también queda resuelto: activas Dónde dormir y aparecen los alojamientos en azul alrededor de la salida. [clic] Y Vybra Atlas te dice dónde comer cerca. Tu prioridad es competir, no los dolores de cabeza.'},
+ {id:'s-diff',tx:'sweep',spk:'Ángel',t:'4:54',vid:0,ecg:1,g:['-15vw','-10vh','80vw','70vh'],notes:'[Ángel · 14 s · rápida] ESCALETA: Transición en barrido. Tres fuentes (webs de inscripción, calendarios de federación, redes) convergen en la tarjeta Vybra. GUION: ¿Por qué Vybra y no otra cosa? Las webs de inscripción, los calendarios de federación y las redes enseñan cada uno un trozo. Vybra los junta en un solo sitio.'},
+{id:'s-ig',tx:'sweep',spk:'Jesús',t:'5:08',vid:0,ecg:1,g:['70vw','-10vh','-15vw','70vh'],notes:'[Jesús · 26 s · normal] ESCALETA: Gráfica de visualizaciones del perfil de @vybra_es que se dibuja, tres cifras (visualizaciones, publicaciones, publicaciones con 1.000 o más) y capturas de Instagram. GUION: La demanda ya existe. En Instagram, @vybra_es suma las visualizaciones que veis en pantalla, y la curva sube cada vez que publicamos pruebas. De las publicaciones que llevamos, las que superan las mil visualizaciones demuestran que a la gente le interesa saber qué carreras hay.'},
+{id:'s-data',spk:'Ángel',t:'5:34',vid:0,ecg:1,g:['-15vw','-10vh','80vw','70vh'],notes:'[Ángel · 26 s · normal] ESCALETA: Contadores (pruebas, provincias, 60 cuentas, 36 en 24 horas) y línea de tiempo del 7 de octubre al 26 de noviembre. GUION: Y en la web: más de trescientas pruebas en directo, 44 provincias, 60 cuentas de deportistas y 36 de ellas en solo 24 horas, durante SINERCOM. Todo en ocho semanas: el 7 de octubre investigamos, el 29 sacamos la primera versión y el 26 de noviembre llegaron Clubes, CrossFit y dónde dormir.'},
+{id:'s-future',tx:'sweep',spk:'Jesús',t:'6:00',vid:0,ecg:1,g:['60vw','60vh','-20vw','-20vh'],notes:'[Jesús · 26 s · normal] ESCALETA: A la izquierda dos cifras de mercado; a la derecha tres escenarios a doce meses que entran uno a uno. GUION: ¿Y a dónde vamos? Uno de cada cinco españoles ha corrido una popular, y solo las seis grandes maratones suman 85.000 finalistas. Con SEO, porque cada ficha de prueba es una página que Google puede indexar, vemos tres escenarios a doce meses: prudente, unos ochenta suscriptores; base, unos trescientos veinte; y ambicioso, unos novecientos sesenta. Son hipótesis: 8 por ciento de conversión y 4,50 euros de precio medio, sin contar organizadores ni clubes.'},
+ {id:'s-team',tx:'sweep',spk:'Ángel',t:'6:26',vid:0,ecg:1,g:['30vw','80vh','30vw','-30vh'],notes:'[Ángel · 26 s · normal] ESCALETA: Seis fotos entran una a una. Título: «Estudiantes de Comunicación que compiten por mejorar el deporte». GUION: Detrás de Vybra hay un equipo de estudiantes de Comunicación que compiten por mejorar el deporte. Jesús Chamorro, cofundador y speaker; yo, Ángel Peralta, cofundador y programador; Gonzalo Márquez, redactor jefe; Ramón Sánchez y Fernando García, redactores; y Juan Moreno, community manager y creativo. Todos competimos por lo mismo: que ningún deportista se quede sin su carrera.'},
+ {id:'s-end',tx:'dot',spk:'Jesús',t:'6:52',vid:.5,vd:.72,vs:1.02,ecg:1,steps:1,g:['5vw','10vh','95vw','90vh'],notes:'[Jesús · 14 s · rápida] ESCALETA: Aparece el nombre grande, «Vybra.», y el lema. Un clic: el QR de vybra.eu. Los dos juntos en la última frase. GUION: «Caminante, no hay camino, se hace camino al andar», escribió Machado. Y todo camino empieza en una línea de salida. [clic] Entrad ahora en vybra.eu y haceos socios fundadores. Gracias. LOS DOS: Vybra, conecta con el deporte.'}
 ];
+if(!IG){const k=SC.findIndex(x=>x.id==='s-ig');if(k>-1)SC.splice(k,1)}
 const secs=SC.map(s=>document.getElementById(s.id));
 let cur=-1,step=0,entering=false;
 const bv=$('#bv');
@@ -712,6 +794,8 @@ function applySteps(i){const el=secs[i];$$('#'+SC[i].id+' .st').forEach(x=>{x.cl
   if(SC[i].id==='s-sleep'){el.classList.toggle('atl',step>=1);if(entering){}else if(step>=1&&ready&&!forceV){if(!el._at){el._at=1;hideCur();PILOT['s-atlas'](tok).catch(x=>console.warn(x))}}else{el._at=0;$('#atlas').classList.remove('v')}}
   if(SC[i].id==='s-sports'||SC[i].id==='s-radar'){const on=step>=1;el.classList.toggle('l2',on);
     if(!entering&&ready&&!forceV){if(SC[i].id==='s-sports'){if(on&&!el._s2){el._s2=1;PILOT['s-sports2'](tok).catch(x=>console.warn(x))}else if(!on&&el._s2){el._s2=0;const t=++tok;PILOT['s-sports'](t).catch(x=>console.warn(x))}}else radarScroll(on)}}
+  if(SC[i].id==='s-data'){el.classList.remove('l2');setTimeout(()=>{if(cur===i){el.classList.add('l2');$$('#s-data [data-count]').forEach(b=>count(b,+b.dataset.count,1600))}},500)}
+  if(SC[i].id==='s-ig')drawIG();
   if(SC[i].id==='s-diff'){const on=step>=1;if(on&&!el.classList.contains('l2'))setTimeout(()=>$$('#s-diff [data-count]').forEach(b=>count(b,+b.dataset.count,1600)),500);el.classList.toggle('l2',on)}
   if(SC[i].id==='s-clubs'&&ready&&!forceV){try{if(step>=1){W.cpA=null;W.cpT='cal';W.cpM=new Date('2026-12-01T00:00');W.render();W.document.getElementById('view').scrollTop=0}else if(el._cs){W.cpT='dep';W.cpA=null;W.render()}el._cs=step}catch(e){}}
   if(SC[i].id==='s-field'){el.classList.toggle('collapse',step>=4);el.classList.toggle('dim',step>=1);$('#fieldc').style.opacity=step>=4?0:1;$('#fieldc').style.transition='opacity .8s';
@@ -756,6 +840,7 @@ function doGo(i,dir){const prev=cur;cur=i;step=dir<0&&SC[i].steps?SC[i].steps:0;
   entering=true;try{applySteps(i)}finally{entering=false}
   // efectos al entrar
   if(s.id==='s-brand'){const d=$('#domt');d.textContent='';const txt='vybra.eu';[...txt].forEach((c,k)=>setTimeout(()=>{if(cur===i)d.textContent=txt.slice(0,k+1)},1700+k*110))}
+  if(s.id==='s-open'&&IG)setTimeout(()=>count($('#opn'),IG.views||0,2200),900);
   const wv=$('#wv');if(s.id==='s-open'){wv.currentTime=0;wv.playbackRate=.55;wv.loop=true;wv.play().catch(()=>{})}else wv.pause();
   $$('#s-why .tri video').forEach(v=>{if(s.id==='s-why'){v.currentTime=0;v.play().catch(()=>{})}else v.pause()});
   const r1=$('#rv1'),r2=$('#rv2');if(s.id==='s-reel'){if(prev!==i&&dir>0||step===0){r1.currentTime=0;r2.currentTime=0}r1.play().catch(()=>{});r2.play().catch(()=>{})}else{r1.pause();r2.pause()}
