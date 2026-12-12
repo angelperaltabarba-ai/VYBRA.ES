@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 551 106" role="img" aria-label="Vybra">
+<title>Vybra</title>
+<g fill="#E5121B" stroke="#E5121B" stroke-width="5" stroke-linejoin="round" fill-rule="evenodd">
+<!-- V -->
+<path d="M0 0H38L50 50 62 0H100L72 100H28Z"/>
+<!-- Y -->
+<path transform="translate(110 0)" d="M0 0H38L50 28 62 0H100L68 54V100H32V54Z"/>
+<!-- B -->
+<path transform="translate(220 0)" d="M0 0H62C86 0 98 13 98 28 98 39 92 46 84 50 95 54 101 62 101 73 101 89 88 100 64 100H0ZM34 21V37H56A8 8 0 0 0 56 21ZM34 63V79H58A8 8 0 0 0 58 63Z"/>
+<!-- R -->
+<path transform="translate(333 0)" d="M0 0H62C86 0 98 13 98 29 98 43 91 51 79 54L100 100H61L45 63H34V100H0ZM34 21V40H56A9.5 9.5 0 0 0 56 21Z"/>
+<!-- A -->
+<path transform="translate(445 0)" d="M0 100V42C0 15 20 0 50 0S100 15 100 42V100H66V76H34V100ZM34 54H66V47C66 36 60 28 50 28S34 36 34 47Z"/>
+</g>
+</svg>

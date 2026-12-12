@@ -22,7 +22,7 @@ background:rgba(20,20,24,.38);backdrop-filter:blur(22px) saturate(1.6);-webkit-b
 box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.08),0 10px 40px rgba(0,0,0,.35);
 opacity:0;animation:navIn .9s var(--ease) .15s forwards}
 @keyframes navIn{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
-.logo{font:400 25px var(--fs);letter-spacing:-.045em;display:inline-block;transform:skewX(-8deg)}.logo i{color:var(--red2);font-style:inherit}
+.logo{display:inline-block;line-height:0}.logo svg{height:22px;width:auto;display:block;transition:transform .3s cubic-bezier(.23,1,.32,1)}.logo:active svg{transform:scale(.97)}
 .nav ul{display:flex;gap:6px;list-style:none}
 .nav li a{display:block;padding:9px 15px;border-radius:99px;font-size:14px;font-weight:600;color:rgba(255,255,255,.82);transition:background .2s,color .2s}
 @media(hover:hover){.nav li a:hover{background:rgba(255,255,255,.12);color:#fff}}
@@ -96,11 +96,11 @@ background:rgba(255,255,255,.92);color:#16161A;box-shadow:0 14px 34px rgba(0,0,0
 
 /* escena 2: Vybra al centro con el latido */
 .fin{position:absolute;z-index:6;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0}
-.fin .in{position:relative;text-align:center;width:min(980px,92vw)}
-.fin .wm{font:400 clamp(84px,19vw,250px)/.9 var(--fs);letter-spacing:-.06em;display:inline-block;transform-origin:50% 60%;color:#fff;text-shadow:0 20px 80px rgba(0,0,0,.5)}
-.fin .wm i{font-style:inherit;color:var(--red2)}
-.fin svg{position:absolute;left:50%;top:50%;width:140vw;height:120px;transform:translate(-50%,-50%);overflow:visible}
-.fin svg path{fill:none;stroke:#ff4d4d;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 14px rgba(255,59,59,.9))}
+.fin::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(8,8,10,.78),rgba(8,8,10,.4) 75%)}.fin .in{position:relative;text-align:center;width:min(980px,92vw)}
+.fin .wm{position:relative;width:min(78vw,1000px);margin:0 auto;line-height:0;transform-origin:50% 60%;filter:drop-shadow(0 20px 60px rgba(0,0,0,.5))}.fin .wm .lg{width:100%;height:auto;display:block}
+
+.fin .ecgs{position:absolute;left:50%;top:52%;width:140vw;height:120px;transform:translate(-50%,-50%);overflow:visible}
+.fin .ecgs path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 10px rgba(255,59,59,.95))}
 .fin .tg{display:flex;justify-content:center;gap:.4em;flex-wrap:wrap;margin-top:24px;font-family:var(--fh);font-weight:800;text-transform:uppercase;letter-spacing:.22em;font-size:clamp(14px,2.2vw,26px);color:#fff}
 .fin .tg span{display:inline-block;will-change:transform,opacity}
 .fin .st3{display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap}
@@ -141,7 +141,19 @@ background:rgba(20,20,24,.5);backdrop-filter:blur(20px) saturate(1.6);-webkit-ba
 </style>
 </head>
 <body>
-<header class="nav"><a class="logo" href="#">V<i>y</i>bra</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="vlogo" viewBox="-3 -3 551 106"><g fill="#E5121B" stroke="#E5121B" stroke-width="5" stroke-linejoin="round" fill-rule="evenodd">
+<!-- V -->
+<path d="M0 0H38L50 50 62 0H100L72 100H28Z"/>
+<!-- Y -->
+<path transform="translate(110 0)" d="M0 0H38L50 28 62 0H100L68 54V100H32V54Z"/>
+<!-- B -->
+<path transform="translate(220 0)" d="M0 0H62C86 0 98 13 98 28 98 39 92 46 84 50 95 54 101 62 101 73 101 89 88 100 64 100H0ZM34 21V37H56A8 8 0 0 0 56 21ZM34 63V79H58A8 8 0 0 0 58 63Z"/>
+<!-- R -->
+<path transform="translate(333 0)" d="M0 0H62C86 0 98 13 98 29 98 43 91 51 79 54L100 100H61L45 63H34V100H0ZM34 21V40H56A9.5 9.5 0 0 0 56 21Z"/>
+<!-- A -->
+<path transform="translate(445 0)" d="M0 100V42C0 15 20 0 50 0S100 15 100 42V100H66V76H34V100ZM34 54H66V47C66 36 60 28 50 28S34 36 34 47Z"/>
+</g></symbol></svg>
+<header class="nav"><a class="logo" href="#" aria-label="Vybra"><svg viewBox="-3 -3 551 106"><use href="#vlogo"/></svg></a>
 <ul><li><a href="#">Pruebas</a></li><li><a href="#">Mapa</a></li><li><a href="#">Calendario</a></li><li><a href="#">Servicios</a></li></ul>
 <a class="pill sm" href="#">Entrar</a></header>
 
@@ -149,7 +161,7 @@ background:rgba(20,20,24,.5);backdrop-filter:blur(20px) saturate(1.6);-webkit-ba
 <section class="run" id="run">
 <div class="stage" id="stage">
  <div class="layer bg" id="bg"></div>
- <video class="vid" id="vid" muted loop playsinline preload="none" poster=""></video>
+ <video class="vid" id="vid" muted loop playsinline preload="none" poster="../../img/hero/pov-poster.jpg"></video>
  <div class="shade"></div><div class="warm"></div>
 
  <svg class="route" id="rt" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
@@ -172,8 +184,8 @@ background:rgba(20,20,24,.5);backdrop-filter:blur(20px) saturate(1.6);-webkit-ba
  </div></div>
 
  <div class="fin" id="fin"><div class="in">
-  <div class="wm" id="wm">V<i>y</i>bra</div>
-  <svg viewBox="0 0 1400 120" preserveAspectRatio="none" aria-hidden="true"><path id="ecg" d="M0 60H470l30-8 26 8 30-52 36 104 28-80 24 28H1400"/></svg>
+  <div class="wm" id="wm" role="img" aria-label="Vybra"><svg class="lg" viewBox="-3 -3 551 106"><use href="#vlogo"/></svg><svg class="ecgs" viewBox="0 0 1400 120" preserveAspectRatio="none" aria-hidden="true"><path id="ecg" d="M0 60H470l30-8 26 8 30-52 36 104 28-80 24 28H1400"/></svg></div>
+  
   <div class="tg"><span id="t1">Conecta</span><span id="t2">con</span><span id="t3">el</span><span id="t4">deporte</span></div>
   <div class="st3"><span class="pill ghost" id="s1">421 pruebas</span><span class="pill ghost" id="s2">48 provincias</span><span class="pill" id="s3">Ver el mapa</span></div>
  </div></div>
@@ -217,7 +229,7 @@ fetch(SB+'/functions/v1/api/events?limit=1000&country=ES',{headers:{apikey:KEY}}
 }).catch(function(){});
 
 /* vídeo POV (opcional: aparece solo si existe el archivo) */
-var v=$('vid');v.src='../../img/hero/pov.mp4';v.addEventListener('loadeddata',function(){v.dataset.ok=1;v.play().catch(function(){})});v.addEventListener('error',function(){v.remove()});
+var v=$('vid');v.preload='auto';v.src='../../img/hero/pov.mp4';v.load();v.addEventListener('loadeddata',function(){v.dataset.ok=1;v.play().catch(function(){})});v.addEventListener('error',function(){v.remove()});
 
 /* ===== guion de scroll ===== */
 var run=$('run'),bg=$('bg'),copy=$('copy'),ui=$('ui'),card=$('card'),c1=$('c1'),c2=$('c2'),c3=$('c3'),sc=$('sc'),
@@ -264,7 +276,7 @@ function frame(){tk=false;
  // escena 2: Vybra al centro, las piezas entran desde fuera
  finEl.style.opacity=fin>0?1:0;
  var w=eo(seg(p,.6,.74)),e=eo(seg(p,.64,.82));
- wm.style.opacity=w;wm.style.transform='skewX(-8deg) scale('+(1.5-w*.5)+')';wm.style.filter='blur('+((1-w)*14)+'px)';
+ wm.style.opacity=w;wm.style.transform='scale('+(1.5-w*.5)+')';wm.style.filter='blur('+((1-w)*14)+'px)';
  ecg.style.strokeDashoffset=EL*(1-e);ecg.style.opacity=seg(p,.62,.66);
  var tt=[t1,t2,t3,t4],dx=[-1,1,-1,1];
  tt.forEach(function(el,i){var q=eo(seg(p,.72+i*.03,.84+i*.03));el.style.opacity=q;el.style.transform='translate3d('+(dx[i]*(1-q)*(innerWidth*.55))+'px,0,0)'});
