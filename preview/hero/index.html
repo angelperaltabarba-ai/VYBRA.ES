@@ -141,7 +141,16 @@ background:rgba(20,20,24,.5);backdrop-filter:blur(20px) saturate(1.6);-webkit-ba
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="vlogo" viewBox="-3 -3 551 106"><g fill="#E5121B" stroke="#E5121B" stroke-width="5" stroke-linejoin="round" fill-rule="evenodd">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="vlogo" viewBox="-3 -3 551 106"><defs>
+<clipPath id="vtc" clip-rule="evenodd"><path d="M0 0H38L50 50 62 0H100L72 100H28Z"/><path transform="translate(110 0)" d="M0 0H38L50 28 62 0H100L68 54V100H32V54Z"/><path transform="translate(220 0)" d="M0 0H62C86 0 98 13 98 28 98 39 92 46 84 50 95 54 101 62 101 73 101 89 88 100 64 100H0ZM34 21V37H56A8 8 0 0 0 56 21ZM34 63V79H58A8 8 0 0 0 58 63Z"/><path transform="translate(333 0)" d="M0 0H62C86 0 98 13 98 29 98 43 91 51 79 54L100 100H61L45 63H34V100H0ZM34 21V40H56A9.5 9.5 0 0 0 56 21Z"/><path transform="translate(445 0)" d="M0 100V42C0 15 20 0 50 0S100 15 100 42V100H66V76H34V100ZM34 54H66V47C66 36 60 28 50 28S34 36 34 47Z"/></clipPath>
+<pattern id="vtm" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">
+<rect width="7" height="7" fill="none"/>
+<g><circle cx="1.75" cy="1.5" r="1.05" fill="#fff" opacity=".2"/><circle cx="1.75" cy="1.75" r="1.05" fill="#6e060b" opacity=".5"/>
+<circle cx="5.25" cy="5" r="1.05" fill="#fff" opacity=".2"/><circle cx="5.25" cy="5.25" r="1.05" fill="#6e060b" opacity=".5"/></g>
+</pattern>
+<linearGradient id="vts" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
+<filter id="vtn" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".85 .55" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.25"/></filter>
+</defs><g fill="#E5121B" stroke="#E5121B" stroke-width="5" stroke-linejoin="round" fill-rule="evenodd">
 <!-- V -->
 <path d="M0 0H38L50 50 62 0H100L72 100H28Z"/>
 <!-- Y -->
@@ -152,7 +161,7 @@ background:rgba(20,20,24,.5);backdrop-filter:blur(20px) saturate(1.6);-webkit-ba
 <path transform="translate(333 0)" d="M0 0H62C86 0 98 13 98 29 98 43 91 51 79 54L100 100H61L45 63H34V100H0ZM34 21V40H56A9.5 9.5 0 0 0 56 21Z"/>
 <!-- A -->
 <path transform="translate(445 0)" d="M0 100V42C0 15 20 0 50 0S100 15 100 42V100H66V76H34V100ZM34 54H66V47C66 36 60 28 50 28S34 36 34 47Z"/>
-</g></symbol></svg>
+</g><g clip-path="url(#vtc)"><rect x="-5" y="-5" width="560" height="110" fill="url(#vtm)"/><rect x="-5" y="-5" width="560" height="110" fill="#000" filter="url(#vtn)" opacity=".13"/><rect x="-5" y="-5" width="560" height="110" fill="url(#vts)"/></g></symbol></svg>
 <header class="nav"><a class="logo" href="#" aria-label="Vybra"><svg viewBox="-3 -3 551 106"><use href="#vlogo"/></svg></a>
 <ul><li><a href="#">Pruebas</a></li><li><a href="#">Mapa</a></li><li><a href="#">Calendario</a></li><li><a href="#">Servicios</a></li></ul>
 <a class="pill sm" href="#">Entrar</a></header>
