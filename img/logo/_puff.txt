@@ -1,0 +1,10 @@
+<defs><filter id="vpf" x="-4%" y="-8%" width="108%" height="124%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="3.6" result="b"/>
+<feSpecularLighting in="b" surfaceScale="7" specularConstant=".8" specularExponent="55" lighting-color="#fff" result="sp"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting>
+<feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/>
+<feDiffuseLighting in="b" surfaceScale="4" diffuseConstant="1.25" lighting-color="#fff" result="df"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting>
+<feComposite in="SourceGraphic" in2="df" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="sh"/>
+<feComposite in="sh" in2="sp2" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="lit"/>
+<feComposite in="lit" in2="SourceAlpha" operator="in" result="lit2"/>
+<feDropShadow in="lit2" dx="0" dy="3.5" stdDeviation="3" flood-color="#000" flood-opacity=".28"/>
+</filter></defs><g filter="url(#vpf)"><path transform="translate(0 0)" d="M0 0H38L50 50 62 0H100L72 100H28Z" fill="currentColor" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path transform="translate(110 0)" d="M0 0H38L50 28 62 0H100L68 54V100H32V54Z" fill="#E5121B" stroke="#E5121B" stroke-width="7" stroke-linejoin="round"/><path transform="translate(220 0)" d="M0 0H62C86 0 98 13 98 28 98 39 92 46 84 50 95 54 101 62 101 73 101 89 88 100 64 100H0ZM34 18V40H56A11 11 0 0 0 56 18ZM34 60V82H58A11 11 0 0 0 58 60Z" fill="currentColor" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path transform="translate(333 0)" d="M0 0H62C86 0 98 13 98 29 98 43 91 51 79 54L100 100H61L45 63H34V100H0ZM34 18V42H56A12 12 0 0 0 56 18Z" fill="currentColor" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path transform="translate(445 0)" d="M0 100V42C0 15 20 0 50 0S100 15 100 42V100H66V76H34V100ZM34 56H66V46C66 33 60 24 50 24S34 33 34 46Z" fill="currentColor" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/></g>
