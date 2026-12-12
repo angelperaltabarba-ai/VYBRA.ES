@@ -398,7 +398,7 @@ body.zoomreel .brandmark,body.zoomreel #chap{opacity:0;transition:opacity .5s}
 <div class="brandmark logo">V<span class="y">y</span>bra</div>
 <div id="chap"><span id="chapn"></span><b id="chapt"></b></div>
 
-<div id="dev"><div class="bar"><i></i><span>vybra.eu · en directo</span></div><div class="scr"><video id="devv" muted playsinline loop preload="auto"></video><iframe id="web" title="vybra.eu en directo" loading="eager"></iframe></div></div>
+<div id="dev"><div class="bar"><i></i><span>vybra.eu · en directo</span></div><div class="scr"><video id="devv" muted playsinline loop preload="none"></video><iframe id="web" title="vybra.eu en directo" loading="eager"></iframe></div></div>
 <div id="cur"><svg viewBox="0 0 24 24"><path d="M4 2.5 19.5 13l-6.6 1.3 3.8 7.1-2.9 1.5-3.8-7.2L4.6 20Z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
 <div id="atlas"></div>
 
@@ -412,7 +412,7 @@ body.zoomreel .brandmark,body.zoomreel #chap{opacity:0;transition:opacity .5s}
 </section>
 
 <section class="sc" id="s-why" data-chap="El porqué">
-  <div class="tri"><video src="media/run.mp4" poster="media/run.jpg" muted loop playsinline preload="auto"></video><video src="media/kb.mp4" poster="media/kb.jpg" muted loop playsinline preload="auto"></video><video src="media/row.mp4" poster="media/row.jpg" muted loop playsinline preload="auto"></video><i style="left:33.33%"></i><i style="left:66.66%"></i></div>
+  <div class="tri"><video src="media/run.mp4" poster="media/run.jpg" muted loop playsinline preload="metadata"></video><video src="media/kb.mp4" poster="media/kb.jpg" muted loop playsinline preload="metadata"></video><video src="media/row.mp4" poster="media/row.jpg" muted loop playsinline preload="metadata"></video><i style="left:33.33%"></i><i style="left:66.66%"></i></div>
   <p class="kick">Por qué existe nuestro proyecto</p>
   <h1 class="h" id="whyh"></h1>
   <p class="lead st" data-s="1">Por eso hemos construido el sitio donde empieza cada carrera: la encuentras, te apuntas a tiempo y llegas.</p>
@@ -451,8 +451,8 @@ body.zoomreel .brandmark,body.zoomreel #chap{opacity:0;transition:opacity .5s}
 
 <section class="sc" id="s-reel" data-chap="La web">
   <div class="reelcap"><p class="kick">vybra.eu</p><h2 class="h2">Hecha para que den <span class="y">ganas de competir</span>.</h2><p class="lead" style="font-size:clamp(16px,1.4vw,26px)">Diseñada y programada por nosotros, para ordenador, móvil y cualquier dispositivo. Vybra está hecha para que los deportistas conecten directamente con el deporte y se sientan representados.</p></div>
-  <div class="lap"><video id="rv1" src="media/web-hero.mp4" poster="media/web-hero.jpg" muted playsinline preload="auto"></video></div>
-  <div class="ph2"><video id="rv2" src="media/web-phone.mp4" poster="media/web-phone.jpg" muted playsinline preload="auto"></video></div>
+  <div class="lap"><video id="rv1" src="media/web-hero.mp4" poster="media/web-hero.jpg" muted playsinline preload="metadata"></video></div>
+  <div class="ph2"><video id="rv2" src="media/web-phone.mp4" poster="media/web-phone.jpg" muted playsinline preload="metadata"></video></div>
 </section>
 
 <section class="sc demo" id="s-map" data-chap="La web">
@@ -869,6 +869,11 @@ addEventListener('keydown',e=>{const k=e.key;
 addEventListener('click',e=>{if(e.target.closest('a,button'))return;if(e.clientX>innerWidth*.25){if(!t0)t0=Date.now();next()}else prev();hint(0)});
 let ht;function hint(v){$('#hint').classList.toggle('h0',!v)}setTimeout(()=>hint(0),6000);
 let mt;addEventListener('mousemove',()=>{document.body.classList.remove('nocur');clearTimeout(mt);mt=setTimeout(()=>document.body.classList.add('nocur'),2000)});
+
+/* caché sin conexión + precarga de todo el material en segundo plano */
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});
+  const warm=()=>['btt','run','kb','row','watch','web-hero','web-phone','web-sports','web-podio','web-ficha','web-clubs'].forEach((n,i)=>setTimeout(()=>fetch('media/'+n+'.mp4').catch(()=>{}),i*1200));
+  addEventListener('load',()=>setTimeout(warm,2500))}
 /* arranque */
 const start=Math.max(0,Math.min(SC.length-1,(parseInt(location.hash.slice(1))||1)-1));
 setTimeout(()=>go(start,1),300);
