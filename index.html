@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Vybra: conecta con el deporte. Mapa de competiciones deportivas populares, calendario personal y cuenta atrás de inscripción.">
 <title>Vybra · Conecta con el deporte</title>
-<link rel="preconnect" href="https://fgrcdgzqxxmlouicwfow.supabase.co" crossorigin><meta name="theme-color" content="#E5121B"><meta property="og:title" content="Vybra · Conecta con el deporte"><meta property="og:description" content="Mapa de competiciones deportivas populares, calendario personal y cuenta atrás de inscripción."><meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+<link rel="preconnect" href="https://fgrcdgzqxxmlouicwfow.supabase.co" crossorigin><meta name="theme-color" content="#E5121B"><meta property="og:title" content="Vybra · Conecta con el deporte"><meta property="og:description" content="Mapa de competiciones deportivas populares, calendario personal y cuenta atrás de inscripción."><meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
 <link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.css">
 <script>try{window.LANG=localStorage.getItem('vlang')||((navigator.language||'es').slice(0,2)=='es'?'es':'es')}catch(e){window.LANG='es'}if(window.LANG!='en')window.LANG='es';window.LOC=function(){return window.LANG=='en'?'en-GB':'es-ES'};</script><script>(function(){try{var t=localStorage.getItem('vtheme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';var n=Date.now();if(n>=Date.parse('2026-11-27T00:00:00+01:00')&&n<=Date.parse('2026-12-01T23:59:59+01:00'))t=localStorage.getItem('vtheme_bf')||'dark';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})()</script>
 <style>
@@ -351,7 +351,7 @@ input,select,textarea{border-radius:14px;background:var(--card);border:1px solid
 .view{background:var(--bg)}
 
 /* ===== v2: cabecera cuadrada, sin menú inferior, una sola tipografía, tarjetas con imagen ===== */
-:root{--fh:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Figtree,"Helvetica Neue",Arial,sans-serif;--fs:var(--fh);--fl:var(--fh);--hh:56px}
+:root{--fh:"Archivo","Helvetica Neue",Arial,sans-serif;--fs:var(--fh);--fl:var(--fh);--hh:56px}
 html,body,button,input,select,textarea{font-family:var(--fh)}
 h1,h2,h3,h4,.logo,.nw h3,.nw p,.cdn b,.sub-price,.mh,.cmt,.sh h2{font-family:var(--fh)!important}
 nav#nav{display:none!important}
@@ -1013,9 +1013,9 @@ body.bf .top .logo::after{content:"BLACK";font:900 9px/1 -apple-system,Figtree,A
 .hxp{display:block;width:100%;height:26px;margin-top:6px;overflow:visible}
 .hxp path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .hxp .t{stroke:var(--ink);stroke-opacity:.14;stroke-width:1.5;opacity:0;transition:opacity .8s ease .5s}
-.hxp .g{stroke:#E5121B;stroke-width:2.2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.7s cubic-bezier(.65,0,.35,1) .7s}
-.hv.hxgo .hxp .t{opacity:1}.hv.hxgo .hxp .g{stroke-dashoffset:0}
-.hv .intro p.hxt{margin:14px 0 0;font:600 clamp(19px,2.5vw,28px)/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Display","Libre Franklin",Inter,Helvetica,Arial,sans-serif;letter-spacing:-.022em;color:var(--ink)}
+.hxp .g{stroke:#E5121B;stroke-width:2.2;clip-path:inset(-8px 100% -8px -4px);transition:clip-path 1.7s cubic-bezier(.65,0,.35,1) .7s}
+.hv.hxgo .hxp .t{opacity:1}.hv.hxgo .hxp .g{clip-path:inset(-8px -4px -8px -4px)}
+.hv .intro p.hxt{margin:14px 0 0;font:700 clamp(19px,2.5vw,28px)/1.2 var(--fh);letter-spacing:-.015em;color:var(--ink)}
 .hxt i{display:inline-block;font-style:normal;opacity:0;transform:translate3d(0,10px,0);filter:blur(6px);transition:opacity .8s cubic-bezier(.23,1,.32,1),transform .9s cubic-bezier(.23,1,.32,1),filter .8s cubic-bezier(.23,1,.32,1);transition-delay:calc(1s + var(--w)*.08s)}
 .hv.hxgo .hxt i{opacity:1;transform:none;filter:blur(0)}
 .hv .lks,.hv .hq{opacity:0;transform:translate3d(0,14px,0);transition:opacity .9s cubic-bezier(.23,1,.32,1),transform 1s cubic-bezier(.23,1,.32,1)}
