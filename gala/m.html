@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Vybra · Gala LabProCom</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+#f{position:fixed;left:0;top:0;width:1280px;height:720px;border:0;background:#000;transform-origin:0 0;visibility:hidden}
+#rot{display:none;position:fixed;inset:0;z-index:5;background:#0A0A0B;color:#fff;align-items:center;justify-content:center;text-align:center;padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+#rot .rc{display:flex;flex-direction:column;align-items:center;gap:18px;max-width:340px}
+#rot svg{width:84px;height:84px;animation:rotp 2.4s cubic-bezier(.77,0,.175,1) infinite}
+@keyframes rotp{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+#rot h1{margin:0;font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+#rot p{margin:0;font-size:16px;line-height:1.45;color:rgba(255,255,255,.72)}
+#rot a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:99px;background:#E5121B;color:#fff;font-weight:800;font-size:16px;text-decoration:none;transition:transform .16s ease-out}
+#rot a:active{transform:scale(.97)}
+body.por #rot{display:flex}
+body.por #f{visibility:hidden!important}
+body.ok:not(.por) #f{visibility:visible}
+@media (prefers-reduced-motion:reduce){#rot svg{animation:none}}
+</style>
+</head>
+<body>
+<iframe id="f" title="Presentación Vybra" allow="autoplay; fullscreen" allowfullscreen></iframe>
+<div id="rot" role="status"><div class="rc">
+<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="6" width="28" height="52" rx="6"/><path d="M28 51h8"/></svg>
+<h1>Gira el móvil en horizontal</h1>
+<p>La presentación está pensada para pantalla apaisada.</p>
+<a href="media/problema.mp4">Ver solo el vídeo del problema</a>
+</div></div>
+<script>
+(function(){
+var f=document.getElementById('f'),W=1280,H=720,loaded=false;
+function size(){var w=window.innerWidth,h=window.innerHeight;
+  if(w>=1000&&h>=520&&w>h){location.replace('index.html'+location.hash);return}
+  var por=h>w;document.body.classList.toggle('por',por);
+  var k=Math.min(w/W,h/H),ox=(w-W*k)/2,oy=(h-H*k)/2;
+  f.style.transform='translate('+ox+'px,'+oy+'px) scale('+k+')';
+  if(!por&&!loaded){loaded=true;f.src='index.html?m=1'+location.hash;f.addEventListener('load',function(){document.body.classList.add('ok');try{f.contentWindow.focus()}catch(e){}})}
+}
+addEventListener('resize',size);addEventListener('orientationchange',function(){setTimeout(size,250)});
+if(window.visualViewport)visualViewport.addEventListener('resize',size);
+size();
+})();
+</script>
+</body>
+</html>
