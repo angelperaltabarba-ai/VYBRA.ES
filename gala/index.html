@@ -526,6 +526,9 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
 @media (hover:none){.kb{display:none}.tc{display:inline}}
 #pgo span{white-space:nowrap}
 @media (max-height:500px) and (orientation:landscape){#pgo{bottom:max(14px,env(safe-area-inset-bottom));padding:10px 20px;font-size:16px}#pgo i{width:22px;height:22px}#pgo i::after{border-left-width:7px;border-top-width:5px;border-bottom-width:5px}}
+
+#s-road .tl.rd{grid-template-columns:repeat(5,minmax(0,1fr))}
+#s-road .tl.rd>div span{font-size:clamp(15px,1.2vw,23px);line-height:1.35}
 </style>
 </head>
 <body>
@@ -547,14 +550,14 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
 </section>
 
 <section class="sc" id="s-open" data-chap="El porqué">
-  <div class="watch"><video id="wv" src="media/watch.mp4" poster="media/watch.jpg" muted playsinline preload="auto"></video></div>
+  <div class="watch"><video id="wv" src="media/watch.mp4" poster="media/watch.jpg" muted playsinline preload="none"></video></div>
   <svg class="bigecg" viewBox="0 0 1000 120" preserveAspectRatio="none"><path class="base" pathLength="1" d="M0 60H380l18 0 14-34 20 78 18-96 18 72 12-20H560l14-10 12 24 10-14H1000"/><path pathLength="1" d="M0 60H380l18 0 14-34 20 78 18-96 18 72 12-20H560l14-10 12 24 10-14H1000"/></svg>
   <p class="opstat" id="opstat"><b id="opn">0</b><span id="opt"></span></p>
   <p class="openq" id="openq"></p>
 </section>
 
 <section class="sc" id="s-why" data-chap="El porqué">
-  <div class="tri"><video src="media/run.mp4" poster="media/run.jpg" muted loop playsinline preload="metadata"></video><video src="media/kb.mp4" poster="media/kb.jpg" muted loop playsinline preload="metadata"></video><video src="media/row.mp4" poster="media/row.jpg" muted loop playsinline preload="metadata"></video><i style="left:33.33%"></i><i style="left:66.66%"></i></div>
+  <div class="tri"><video src="media/run.mp4" poster="media/run.jpg" muted loop playsinline preload="none"></video><video src="media/kb.mp4" poster="media/kb.jpg" muted loop playsinline preload="metadata"></video><video src="media/row.mp4" poster="media/row.jpg" muted loop playsinline preload="metadata"></video><i style="left:33.33%"></i><i style="left:66.66%"></i></div>
   <p class="kick">Por qué existe nuestro proyecto</p>
   <h1 class="h" id="whyh"></h1>
   <p class="lead st" data-s="1">Por eso hemos construido el sitio donde empieza cada carrera: la encuentras, te apuntas a tiempo y llegas.</p>
@@ -631,7 +634,7 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
 <section class="sc demo" id="s-org" data-chap="La web">
   <p class="kick">Para organizadores</p>
   <h2 class="h2 xl2">Publicar es más cómodo. <span class="y">Medir, también.</span></h2>
-  <ul class="feat"><li>Visitas a la ficha día a día</li><li>Cuántos deportistas pulsan «Participo»</li><li>Opiniones y foro de su prueba</li><li>Prueba destacada en el Inicio</li></ul>
+  <ul class="feat"><li>Visitas a la ficha día a día</li><li>Cuántos deportistas pulsan «Participo»</li><li>Opiniones y foro de su prueba</li><li>Prueba destacada en el Inicio</li><li><b>70 € al año</b> por organizador · precio en hipótesis</li></ul>
   <span class="badge demo"><i></i>Panel real con cifras de ejemplo</span>
 </section>
 
@@ -658,7 +661,7 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
     <div class="plan" style="--i:3"><h4>Amigos</h4><div class="pr">7,99 €<small>/mes</small></div><div class="ann"><b>79,90 €/año</b> · 2 meses gratis</div><ul><li>Podio para dos personas</li><li>Unos 4 € por persona al mes</li></ul></div>
   </div>
   <div class="lines2">
-    <div class="lbar"><div class="ct"><h4>Línea 2 · Organizadores</h4><p>Panel con visitas a su ficha y clics en «Participo»</p></div><div class="cp"><b>150 €<small>/año</small></b><span>Precio en hipótesis</span></div></div>
+    <div class="lbar"><div class="ct"><h4>Línea 2 · Organizadores</h4><p>Panel con visitas a su ficha y clics en «Participo»</p></div><div class="cp"><b>70 €<small>/año</small></b><span>Precio en hipótesis</span></div></div>
     <div class="lbar r"><div class="ct"><h4>Línea 3 · Clubes</h4><p>Todo el club en un panel: deportistas, niveles y calendario</p></div><div class="cp"><s>49 €</s><b>24,50 €<small>/año</small></b><span>10 primeros clubes</span></div></div>
   </div>
 </section>
@@ -742,8 +745,8 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
     <h2 class="h2">Online y offline, <span class="y">con números</span>.</h2>
     <div class="pre2">
       <div class="pcol" style="--i:0"><h4>Online</h4><ul>
-        <li><b>18.326</b> reproducciones en Instagram en 30 días, sin publicidad pagada</li>
-        <li><b>741</b> visitas al perfil y <b>36</b> toques al enlace de la web</li>
+        <li>Reels y stories sobre el problema, <b>sin publicidad pagada</b> (resultados en la diapositiva siguiente)</li>
+        <li>El enlace de la web como única puerta de entrada desde el perfil</li>
         <li><b>24</b> clics en las puertas falsas de Trail, Hybrid y CrossFit</li>
         <li>Códigos de descuento por email para socios fundadores</li></ul></div>
       <div class="pcol" style="--i:1"><h4>Offline</h4><ul>
@@ -795,14 +798,14 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
       <div class="kpi r"><b data-live="up">334</b><span>pruebas próximas en la web</span></div>
       <div class="kpi"><b data-live="pv">44</b><span>provincias, más Portugal y Andorra</span></div>
       <div class="kpi"><b data-count="60">0</b><span>cuentas de deportistas creadas</span></div>
-      <div class="kpi r"><b data-count="36">0</b><span>de ellas en 24 horas, durante SINERCOM</span></div>
+      <div class="kpi r"><b data-count="672">0</b><span>interacciones de uso registradas en la web</span></div>
     </div>
     <div class="tl">
       <div style="--i:0"><b>7 OCT</b><span>Investigación: empatía y curva de valor</span></div>
       <div style="--i:1"><b>29 OCT</b><span>Primera versión de la web</span></div>
       <div style="--i:2"><b>9 NOV</b><span>Asistente con IA y foro moderado</span></div>
       <div style="--i:3"><b>18 NOV</b><span>Planes de pago, Trail y Hybrid Race</span></div>
-      <div style="--i:4"><b>23 NOV</b><span>SINERCOM: 36 cuentas en 24 horas</span></div>
+      <div style="--i:4"><b>23 NOV</b><span>SINERCOM: primer evento presencial</span></div>
       <div style="--i:5"><b>26 NOV</b><span>Clubes, CrossFit y dónde dormir</span></div>
     </div>
   </section>
@@ -811,32 +814,44 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
   <div class="lay a">
     <p class="kick">Proyección a 5 años · hipótesis, no previsión</p>
     <h2 class="h2">Tres escenarios, <span class="y">con todos los costes</span>.</h2>
-    <div class="fin3"><div class="" style="--i:0"><h5>Prudente · 1,5 % de pago</h5><b>10.369 €</b><p class="u">ingresos del año 5</p>
-      <dl><div><dt>Cuentas / de pago</dt><dd>7.500 / 112</dd></div><div><dt>Costes año 5</dt><dd>3.140 €</dd></div><div><dt>Resultado 5 años</dt><dd class="pos">+13.975 €</dd></div></dl>
-      <p class="be">Ingresos cubren costes: <b>año 2</b></p><p class="u">Acumulado positivo desde el año 2</p></div><div class="r" style="--i:1"><h5>Base · 3 % de pago</h5><b>35.560 €</b><p class="u">ingresos del año 5</p>
-      <dl><div><dt>Cuentas / de pago</dt><dd>20.000 / 600</dd></div><div><dt>Costes año 5</dt><dd>8.688 €</dd></div><div><dt>Resultado 5 años</dt><dd class="pos">+55.285 €</dd></div></dl>
-      <p class="be">Ingresos cubren costes: <b>año 1</b></p><p class="u">Acumulado positivo desde el año 1</p></div><div class="" style="--i:2"><h5>Ambiciosa · 5 % de pago</h5><b>119.150 €</b><p class="u">ingresos del año 5</p>
-      <dl><div><dt>Cuentas / de pago</dt><dd>50.000 / 2.500</dd></div><div><dt>Costes año 5</dt><dd>25.914 €</dd></div><div><dt>Resultado 5 años</dt><dd class="pos">+192.311 €</dd></div></dl>
+    <div class="fin3"><div class="" style="--i:0"><h5>Prudente · 1,5 % de pago</h5><b>7.969 €</b><p class="u">ingresos del año 5</p>
+      <dl><div><dt>Cuentas / de pago</dt><dd>7.500 / 112</dd></div><div><dt>Costes año 5</dt><dd>2.716 €</dd></div><div><dt>Resultado 5 años</dt><dd class="pos">+9.287 €</dd></div></dl>
+      <p class="be">Ingresos cubren costes: <b>año 2</b></p><p class="u">Acumulado positivo desde el año 3</p></div><div class="r" style="--i:1"><h5>Base · 3 % de pago</h5><b>30.560 €</b><p class="u">ingresos del año 5</p>
+      <dl><div><dt>Cuentas / de pago</dt><dd>20.000 / 600</dd></div><div><dt>Costes año 5</dt><dd>7.818 €</dd></div><div><dt>Resultado 5 años</dt><dd class="pos">+46.012 €</dd></div></dl>
+      <p class="be">Ingresos cubren costes: <b>año 2</b></p><p class="u">Acumulado positivo desde el año 2</p></div><div class="" style="--i:2"><h5>Ambiciosa · 5 % de pago</h5><b>109.150 €</b><p class="u">ingresos del año 5</p>
+      <dl><div><dt>Cuentas / de pago</dt><dd>50.000 / 2.500</dd></div><div><dt>Costes año 5</dt><dd>24.174 €</dd></div><div><dt>Resultado 5 años</dt><dd class="pos">+173.766 €</dd></div></dl>
       <p class="be">Ingresos cubren costes: <b>año 1</b></p><p class="u">Acumulado positivo desde el año 1</p></div></div>
-    <p class="src">Hipótesis propias: conversión freemium del 1,5 / 3 / 5 % sobre cuentas; ingreso medio de 43 € al año por deportista de pago; organizadores a 150 € y clubes a 49 € al año. Costes: IA (21 € al mes), voz (ElevenLabs, 1 mes cada 3), infraestructura, comisión de cobro (3 %), marketing y una reserva del 10 % de los ingresos para tareas puntuales; los fundadores no cobran. El mercado (1 de cada 5 españoles ha corrido una popular; 85.000 finalistas en las seis grandes maratones) es la oportunidad, no la previsión.</p>
+    <p class="src">Hipótesis propias: conversión freemium del 1,5 / 3 / 5 % sobre cuentas; ingreso medio de 43 € al año por deportista de pago; organizadores a 70 € y clubes a 49 € al año. Costes: IA (21 € al mes), voz (ElevenLabs, 1 mes cada 3), infraestructura, comisión de cobro (3 %), marketing y una reserva del 10 % de los ingresos para tareas puntuales; los fundadores no cobran. El mercado (1 de cada 5 españoles ha corrido una popular; 85.000 finalistas en las seis grandes maratones) es la oportunidad, no la previsión.</p>
   </div>
   <div class="lay b">
     <p class="kick">Escenario base · 3 % de conversión</p>
-    <h2 class="h2">Cada línea aporta, <span class="y">y los costes son muy bajos</span>.</h2>
+    <h2 class="h2">Cada línea aporta, <span class="y">y los costes son bajísimos</span>.</h2>
     <div class="finb">
       <div class="fchart" id="fchart"></div>
       <div class="fside">
         <h4>Aporte de cada línea · año 5</h4>
-        <div class="ln3"><i class="a"></i><span>Deportistas</span><b>21.285 €</b><em>60 %</em></div>
-        <div class="ln3"><i class="o"></i><span>Organizadores</span><b>9.375 €</b><em>26 %</em></div>
-        <div class="ln3"><i class="c"></i><span>Clubes</span><b>4.900 €</b><em>14 %</em></div>
+        <div class="ln3"><i class="a"></i><span>Deportistas</span><b>21.285 €</b><em>70 %</em></div>
+        <div class="ln3"><i class="o"></i><span>Organizadores</span><b>4.375 €</b><em>14 %</em></div>
+        <div class="ln3"><i class="c"></i><span>Clubes</span><b>4.900 €</b><em>16 %</em></div>
         <h4 style="margin-top:2.4vh">Costes · año 5</h4>
-        <p class="cst">IA y voz <b>340 €</b> · Infraestructura <b>2.240 €</b> · Comisiones <b>1.067 €</b> · Marketing <b>2.845 €</b> · Personal <b>2.196 €</b></p>
+        <p class="cst">IA y voz <b>340 €</b> · Infraestructura <b>2.240 €</b> · Comisiones <b>917 €</b> · Marketing <b>2.445 €</b> · Personal <b>1.876 €</b></p>
       </div>
     </div>
   </div>
 </section>
 
+<section class="sc" id="s-road" data-chap="Hoja de ruta">
+  <p class="kick">Hoja de ruta · escenario base</p>
+  <h2 class="h2">Del primer socio fundador a <span class="y">20.000 cuentas</span>.</h2>
+  <div class="tl rd">
+    <div style="--i:0"><b>DIC 2026</b><span>Preventa: 100 plazas de socios fundadores<br>Meta de validación: 10 pagos reales</span></div>
+    <div style="--i:1"><b>AÑO 1 · 2027</b><span>1.000 cuentas<br>6 organizadores<br>6 clubes<br>Ingresos: 1.002 €</span></div>
+    <div style="--i:2"><b>AÑO 2 · 2028</b><span>3.000 cuentas<br>15 organizadores<br>20 clubes<br>Los ingresos cubren costes</span></div>
+    <div style="--i:3"><b>AÑOS 3–4</b><span>De 7.000 a 13.000 cuentas<br>De 30 a 50 organizadores<br>De 45 a 80 clubes</span></div>
+    <div style="--i:4"><b>AÑO 5 · 2031</b><span>20.000 cuentas<br>75 organizadores<br>120 clubes<br>Ingresos: 30.560 €</span></div>
+  </div>
+  <p class="src">Hitos del escenario base (3 % de conversión): hipótesis, no previsión. Cada hito se revisa con datos reales antes de dar el siguiente paso.</p>
+</section>
 <section class="sc" id="s-team" data-chap="El equipo">
   <div class="lay a">
     <p class="kick">Quiénes somos</p>
@@ -982,7 +997,7 @@ function drawIG(){if(!IG)return;$('#igrange').textContent='· 14 nov – 13 dic'
   const nf=IG.views?Math.round(100*(IG.viewsNF||0)/IG.views):0;$('#ignf').dataset.suf=' %';
   setTimeout(()=>{count($('#igv'),IG.views||0,1800);count($('#igr'),IG.reach||0,1600);count($('#ignf'),nf,1400);count($('#igf2'),IG.followers||0,1400);count($('#ignet'),IG.net||0,1400);count($('#igp'),IG.profile||0,1600);count($('#iglk'),IG.link||0,1400)},700)}
 /* proyección a 5 años: gráfico del escenario base */
-const FINB=[{"y": 1, "ath": 645, "org": 450, "club": 147, "rev": 1242, "cost": 1017, "res": 225}, {"y": 2, "ath": 2580, "org": 1575, "club": 637, "rev": 4792, "cost": 1531, "res": 3261}, {"y": 3, "ath": 6450, "org": 3375, "club": 1592, "rev": 11418, "cost": 3015, "res": 8402}, {"y": 4, "ath": 12900, "org": 6000, "club": 3062, "rev": 21962, "cost": 5438, "res": 16525}, {"y": 5, "ath": 21285, "org": 9375, "club": 4900, "rev": 35560, "cost": 8688, "res": 26872}];
+const FINB=[{"y": 1, "ath": 645, "org": 210, "club": 147, "rev": 1002, "cost": 1010, "res": -8}, {"y": 2, "ath": 2580, "org": 735, "club": 637, "rev": 3952, "cost": 1415, "res": 2537}, {"y": 3, "ath": 6450, "org": 1575, "club": 1592, "rev": 9618, "cost": 2733, "res": 6884}, {"y": 4, "ath": 12900, "org": 2800, "club": 3062, "rev": 18762, "cost": 4906, "res": 13857}, {"y": 5, "ath": 21285, "org": 4375, "club": 4900, "rev": 30560, "cost": 7818, "res": 22742}];
 function buildFin(){const R=FINB,mx=Math.max(...R.map(r=>Math.max(r.rev,r.cost)))*1.08,fm=n=>fmtN(n),sg=n=>(n>0?'+':n<0?'−':'')+fm(Math.abs(n));
   let h='<div class="yc lab"><div class="plot"></div><b style="visibility:hidden">Año</b><div class="cell">Ingresos</div><div class="cell">Costes</div><div class="cell">Resultado</div></div>';
   R.forEach((r,k)=>{const p=x=>(100*x/mx).toFixed(1)+'%';
@@ -992,24 +1007,24 @@ function buildFin(){const R=FINB,mx=Math.max(...R.map(r=>Math.max(r.rev,r.cost))
 buildFin();
 /* ---------- escenas ---------- */
 let SC=[
- {id:'s-prob',spk:'Jesús',t:'0:00',vid:0,ecg:0,brand:0,steps:1,g:['60vw','-20vh','-10vw','80vh'],notes:'[Vídeo · 25 s] ESCALETA: Pantalla en negro con el buscador y el aviso «Pulsa → para empezar». Pulsa → UNA vez: arranca el vídeo con voz (23 s) que muestra el problema: un deportista pierde horas con doce pestañas para encontrar carrera, inscripción, viaje y alojamiento; después todo cabe en una sola pestaña. NO hables encima. Cuando termine queda el logo; pulsa → para seguir. GUION: [silencio mientras suena el vídeo] Eso es lo que vive hoy cualquier deportista un domingo por la mañana.'},
- {id:'s-why',tx:'sweep',spk:'Jesús',t:'0:25',vid:0,steps:1,g:['-20vw','60vh','100vw','-10vh'],notes:'[Jesús · 14 s · rápida] ESCALETA: Tres vídeos a la vez (correr, kettlebell, remo). Un clic: aparece «Por eso hemos construido el sitio donde empieza cada carrera». GUION: Creemos que nadie debería quedarse sin su carrera por no enterarse a tiempo. [clic] Somos Jesús Chamorro y Ángel Peralta, estudiantes de Comunicación en Sevilla, y hemos construido algo para que eso no pase.'},
- {id:'s-field',tx:'sweep',spk:'Ángel',t:'0:39',vid:.25,vd:.8,vs:1.25,steps:4,g:['60vw','-20vh','-10vw','80vh'],notes:'[Ángel · 32 s · normal] ESCALETA: Tarjetas caóticas de fondo. Cada clic hace subir un contador: 526, 114 y 154. Cuarto clic: todo colapsa en un solo punto. GUION: Y no es una sensación: lo hemos medido. [clic] Con nuestra base de datos: 526 pruebas en un solo año. [clic] Repartidas en 114 webs, cuentas y PDF distintos. [clic] Y solo 154 tienen el organizador identificado: tres de cada diez. [clic] Todo eso debería caber en un solo punto: un sitio, todas las pruebas, siempre la web oficial.'},
- {id:'s-brand',tx:'dot',spk:'Jesús y Ángel',t:'1:11',vid:0,ecg:1,g:['30vw','40vh','30vw','40vh'],brand:0,notes:'[Jesús y Ángel · 14 s · rápida] ESCALETA: Transición con el punto que late y se convierte en la marca. Se teclea vybra.eu. Pausa de dos segundos antes del «Bienvenidos». Los dos juntos, mirando al público. GUION: JESÚS: Y por eso nace Vybra. [pausa] LOS DOS: Bienvenidos a Vybra.'},
- {id:'s-how',tx:'sweep',spk:'Jesús',t:'1:23',vid:0,ecg:1,steps:3,g:['-10vw','70vh','85vw','-10vh'],notes:'[Jesús · 20 s · normal] ESCALETA: Tres clics, uno por promesa (01, 02, 03). GUION: Vybra son tres promesas. [clic] Todo en un solo mapa: España, Portugal y Andorra, con fecha, lugar y organizador. [clic] Siempre la web oficial: te inscribes con el organizador, sin intermediarios y sin comisión. [clic] Y llegar a tiempo: te avisamos cuando la inscripción abre y cuando cierra.'},
- {id:'s-reel',tx:'ecg',spk:'Ángel',t:'1:43',vid:0,ecg:0,steps:1,g:['60vw','70vh','-20vw','-10vh'],notes:'[Ángel · 12 s · rápida] ESCALETA: La web grabada en portátil y en móvil. Un clic: zoom dentro de la pantalla. GUION: Y esto lo hemos construido nosotros: diseñado y programado, en ordenador y en móvil. [clic] Vamos a entrar.'},
- {id:'s-ficha',spk:'Jesús',t:'1:55',dev:'left',g:['80vw','60vh','-20vw','0vh'],notes:'[Jesús · 12 s · rápida] ESCALETA: Ficha real de la Media Maratón de Sevilla; el cursor pulsa «Participo». GUION: Encuentras tu carrera, te inscribes en la web oficial, pulsas «Participo» y la prueba viaja contigo. Datos reales.'},
- {id:'s-sports',steps:1,spk:'Ángel',t:'2:07',dev:'left',g:['70vw','-15vh','-10vw','75vh'],notes:'[Ángel · 20 s · normal] ESCALETA: Capa 1: «Del atletismo al triatlón». Un clic: capa 2, «Trail. Hybrid Race. CrossFit.». GUION: Vybra reúne todos los deportes: atletismo, ciclismo, triatlón y natación, cada prueba con su web de inscripción. [clic] Y más allá: Trail, con más de ochenta pruebas, Hybrid Race y CrossFit. El deporte que tú haces ya tiene sitio.'},
- {id:'s-biz',tx:'sweep',spk:'Ángel',t:'2:27',vid:0,ecg:1,g:['70vw','-10vh','-10vw','70vh'],notes:'[Ángel · 40 s · lenta] ESCALETA: Línea 1: cuatro planes entran en perspectiva con su precio mensual y anual; Podio en rojo con el pase de socio fundador. Debajo, líneas 2 y 3. GUION: Vybra tiene tres líneas de negocio. La primera, los deportistas: ver pruebas es gratis. Plus, dos con cincuenta al mes o veinticinco al año; Podio, cinco con noventa y nueve al mes o cincuenta y nueve con noventa al año. Y aquí la novedad que nos pidió el jurado: los cien primeros socios fundadores compran el primer año completo de Podio por treinta y cinco con ochenta y ocho euros, de una sola vez. Amigos, para dos, ochenta euros al año. La segunda línea son los organizadores, con su panel: ciento cincuenta euros al año, un precio que todavía es hipótesis. Y la tercera, los clubes: veinticuatro con cincuenta al año para los diez primeros.'},
- {id:'s-clubs',spk:'Ángel',t:'3:07',dev:'left',steps:1,g:['70vw','60vh','-10vw','-10vh'],notes:'[Ángel · 16 s · normal] ESCALETA: Panel real con deportistas de ejemplo. Un clic: el calendario del club. GUION: Vybra Clubes: el club da de alta a sus deportistas, cada uno hace un cuestionario de nivel y tiene su calendario con objetivos. [clic] El entrenador ve todo el club y todas sus pruebas en un solo panel.'},
- {id:'s-sleep',spk:'Jesús',t:'3:23',dev:'left',steps:1,g:['75vw','70vh','-15vw','-15vh'],notes:'[Jesús · 12 s · rápida] ESCALETA: Mapa con alojamientos en azul. Un clic: Vybra Atlas responde con sitios reales. GUION: Desde Plus, el viaje también queda resuelto: alojamientos alrededor de la salida. [clic] Y Vybra Atlas te dice dónde comer cerca. Tu prioridad es competir.'},
- {id:'s-diff',tx:'sweep',spk:'Ángel',t:'3:35',vid:0,ecg:1,steps:1,g:['-15vw','-10vh','80vw','70vh'],notes:'[Ángel · 32 s · normal] ESCALETA: Capa 1: tres fuentes (webs de inscripción, calendarios de federación, redes) convergen en la tarjeta Vybra. Un clic: tabla de competencia con Ahotu, Finishers y CorrerJuntos. GUION: ¿Por qué Vybra y no otra cosa? Hoy cada fuente enseña un trozo. [clic] Hemos analizado a los tres competidores principales según sus webs, a 14 de diciembre. Los tres tienen calendario; Ahotu tiene mapa, y CorrerJuntos, plan con IA. Pero ninguno muestra avisos de apertura y cierre de inscripción, ni dónde dormir y comer, y solo Ahotu ofrece algo parecido a grupos para clubes. Vybra lo junta todo y siempre lleva a la web oficial, sin comisión. Donde pone «no consta», es que no aparece en su web.'},
- {id:'s-pre',tx:'sweep',spk:'Jesús',t:'4:07',vid:0,ecg:1,steps:1,g:['70vw','-10vh','-15vw','70vh'],notes:'[Jesús · 36 s · normal] ESCALETA: Capa 1: acciones online y offline de la preventa, con cifras. Un clic: tabla de hipótesis con su estado, validada o pendiente. GUION: La preventa, con datos. Online: Instagram, con 18.326 reproducciones en 30 días sin pagar publicidad; 741 visitas al perfil y 36 toques al enlace; y 24 clics en puertas falsas de Trail, Hybrid y CrossFit. Offline: SINERCOM, con tríptico y acreditaciones, nos dio 36 cuentas en 24 horas, y hemos hablado en persona con entre 30 y 35 deportistas. [clic] ¿Qué hemos validado? Que hay demanda y que se capta público sin publicidad. Lo que todavía no: que paguen. Hay 0 pagos hasta hoy; lo que nos dicen en persona no es lo que pagan. Por eso el siguiente paso es cerrar los 10 primeros socios fundadores.'},
- {id:'s-ig',tx:'sweep',spk:'Ángel',t:'4:43',vid:0,ecg:1,g:['-15vw','-10vh','80vw','70vh'],notes:'[Ángel · 24 s · normal] ESCALETA: Curva de reproducciones por día (aproximada) y seis cifras reales de Instagram Insights, del 14 de noviembre al 13 de diciembre. GUION: La demanda ya existe. En 30 días, @vybra_es suma 18.326 reproducciones, un 870 por ciento más que el mes anterior, y llega a 3.637 cuentas. Seis de cada diez reproducciones son de gente que no nos sigue: es público nuevo. Pasamos de 45 a 124 seguidores, 741 visitas al perfil y 36 toques al enlace de la web. La curva diaria es aproximada; los totales son los de Instagram.'},
- {id:'s-data',spk:'Ángel',t:'5:07',vid:0,ecg:1,g:['-15vw','-10vh','80vw','70vh'],notes:'[Jesús · 20 s · normal] ESCALETA: Contadores (pruebas, provincias, 60 cuentas, 36 en 24 horas) y línea de tiempo. GUION: Y en la web: más de trescientas pruebas en directo, 44 provincias, 60 cuentas de deportistas y 36 de ellas en solo 24 horas, durante SINERCOM. Todo en ocho semanas, del 7 de octubre al 26 de noviembre.'},
- {id:'s-fin',tx:'sweep',spk:'Ángel',t:'5:27',vid:0,ecg:1,steps:1,g:['60vw','60vh','-20vw','-20vh'],notes:'[Ángel · 56 s · normal] ESCALETA: Capa 1: tres escenarios a 5 años (prudente 1,5 %, base 3 %, ambiciosa 5 %) con ingresos, costes, resultado y el año en que los ingresos cubren los costes. Un clic: escenario base, barras por línea de negocio, costes y aporte de cada línea. GUION: Nos dijisteis que un 8 por ciento era demasiado para un modelo freemium y que faltaban costes. Hemos rehecho la proyección a cinco años con tres conversiones: 1,5, 3 y 5 por ciento. Son hipótesis, no previsiones: el mercado es la oportunidad, no el pronóstico. Y nuestros costes son bajísimos, porque Vybra la construimos con IA: pagamos 21 euros al mes de IA y un mes de ElevenLabs cada tres, más infraestructura, comisiones de cobro y marketing; los fundadores no cobramos. Por eso en el escenario base los ingresos cubren los costes ya en el año 1, y en el prudente en el año 2. [clic] En el base, el año 5 factura unos 35.600 euros: 60 por ciento deportistas, 26 por ciento organizadores y 14 por ciento clubes, frente a unos 8.700 de costes.'},
- {id:'s-team',tx:'sweep',spk:'Jesús',t:'6:23',vid:0,ecg:1,steps:1,g:['30vw','80vh','30vw','-30vh'],notes:'[Jesús · 40 s · normal] ESCALETA: Capa 1: seis perfiles con su función y su competencia. Un clic: cómo desarrollamos la tecnología y el resto, y el riesgo asumido. GUION: El equipo, por funciones. Yo, Jesús Chamorro, estrategia, organizadores, clubes y la imagen en directo. Ángel Peralta, tecnología: web, API, datos, IA y pagos. Gonzalo Márquez, redactor jefe, da calidad a los textos; Ramón Sánchez y Fernando García redactan contenidos y textos de la web; y Juan Moreno lleva la marca y las redes. [clic] ¿Y la tecnología? Ángel programa sobre infraestructura gestionada: Cloudflare, GitHub, Supabase y Stripe; los datos de las pruebas se actualizan solos. El riesgo es depender de un solo desarrollador: lo cubrimos con código en GitHub y una reserva de personal desde el año 2 para tareas puntuales.'},
- {id:'s-end',tx:'dot',spk:'Jesús',t:'7:03',vid:.5,vd:.72,vs:1.02,ecg:1,steps:1,g:['5vw','10vh','95vw','90vh'],notes:'[Jesús · 14 s · rápida] ESCALETA: Aparece el nombre grande, «Vybra.», y el lema. Un clic: el QR de vybra.eu. Los dos juntos en la última frase. GUION: «Caminante, no hay camino, se hace camino al andar», escribió Machado. Y todo camino empieza en una línea de salida. [clic] Entrad ahora en vybra.eu y haceos socios fundadores. Gracias. LOS DOS: Vybra, conecta con el deporte.'}
+ {id:'s-prob',spk:'Jesús',t:'0:00',vid:0,ecg:0,brand:0,steps:1,g:['60vw','-20vh','-10vw','80vh'],notes:'[Vídeo · 20 s] ESCALETA: Pantalla en negro con el aviso «Toca para empezar». Pulsa → UNA vez: arranca el vídeo con voz (20 s): un deportista pierde horas con doce pestañas para encontrar carrera, inscripción, viaje y alojamiento; al final todo cabe en una sola pestaña. El nombre NO aparece: se desvela en la siguiente diapositiva. NO hables encima. GUION: [silencio mientras suena el vídeo] Eso es lo que vive hoy cualquier deportista un domingo por la mañana. ¿Y si todo estuviera en un solo sitio?'},
+ {id:'s-brand',tx:'dot',spk:'Jesús y Ángel',t:'0:24',vid:0,ecg:1,g:['30vw','40vh','30vw','40vh'],brand:0,notes:'[Jesús y Ángel · 12 s · rápida] ESCALETA: Aquí se desvela el nombre: letras, punto que late y dominio escribiéndose. GUION: Ese sitio existe. Se llama Vybra: conecta con el deporte. Somos Jesús y Ángel, y esta es nuestra propuesta.'},
+ {id:'s-how',tx:'sweep',spk:'Jesús',t:'0:38',vid:0,ecg:1,steps:3,g:['-10vw','70vh','85vw','-10vh'],notes:'[Jesús · 20 s · normal] ESCALETA: Tres clics, uno por promesa (01, 02, 03). GUION: Vybra son tres promesas. [clic] Todo en un solo mapa: España, Portugal y Andorra, con fecha, lugar y organizador. [clic] Siempre la web oficial: te inscribes con el organizador, sin intermediarios y sin comisión. [clic] Y llegar a tiempo: te avisamos cuando la inscripción abre y cuando cierra.'},
+ {id:'s-reel',tx:'ecg',spk:'Ángel',t:'1:00',vid:0,ecg:0,steps:1,g:['60vw','70vh','-20vw','-10vh'],notes:'[Ángel · 12 s · rápida] ESCALETA: La web grabada en portátil y en móvil. Un clic: zoom dentro de la pantalla. GUION: Y esto lo hemos construido nosotros: diseñado y programado, en ordenador y en móvil. [clic] Vamos a entrar.'},
+ {id:'s-ficha',spk:'Jesús',t:'1:14',dev:'left',g:['80vw','60vh','-20vw','0vh'],notes:'[Jesús · 12 s · rápida] ESCALETA: Ficha real de la Media Maratón de Sevilla; el cursor pulsa «Participo». GUION: Encuentras tu carrera, te inscribes en la web oficial, pulsas «Participo» y la prueba viaja contigo. Datos reales.'},
+ {id:'s-sports',steps:1,spk:'Ángel',t:'1:28',dev:'left',g:['70vw','-15vh','-10vw','75vh'],notes:'[Ángel · 20 s · normal] ESCALETA: Capa 1: «Del atletismo al triatlón». Un clic: capa 2, «Trail. Hybrid Race. CrossFit.». GUION: Vybra reúne todos los deportes: atletismo, ciclismo, triatlón y natación, cada prueba con su web de inscripción. [clic] Y más allá: Trail, con más de ochenta pruebas, Hybrid Race y CrossFit. El deporte que tú haces ya tiene sitio.'},
+ {id:'s-sleep',spk:'Jesús',t:'1:50',dev:'left',steps:1,g:['75vw','70vh','-15vw','-15vh'],notes:'[Jesús · 12 s · rápida] ESCALETA: Mapa con alojamientos en azul. Un clic: Vybra Atlas responde con sitios reales. GUION: Desde Plus, el viaje también queda resuelto: alojamientos alrededor de la salida. [clic] Y Vybra Atlas te dice dónde comer cerca. Tu prioridad es competir.'},
+ {id:'s-org',spk:'Jesús',t:'2:04',dev:'left',g:['70vw','60vh','-10vw','-10vh'],notes:'[Jesús · 14 s · normal] ESCALETA: Panel real de un organizador con cifras de ejemplo: visitas a su ficha y clics en «Participo». GUION: Y el organizador también gana: ve en su panel cuántas personas visitan su prueba y cuántas pulsan «Participo». Es la segunda línea de negocio: 70 euros al año por organizador, un precio que todavía validaremos.'},
+ {id:'s-clubs',spk:'Ángel',t:'2:20',dev:'left',steps:1,g:['70vw','60vh','-10vw','-10vh'],notes:'[Ángel · 16 s · normal] ESCALETA: Panel real con deportistas de ejemplo. Un clic: el calendario del club. GUION: Vybra Clubes: el club da de alta a sus deportistas, cada uno hace un cuestionario de nivel y tiene su calendario con objetivos. [clic] El entrenador ve todo el club y todas sus pruebas en un solo panel.'},
+ {id:'s-diff',tx:'sweep',spk:'Ángel',t:'2:38',vid:0,ecg:1,steps:1,g:['-15vw','-10vh','80vw','70vh'],notes:'[Ángel · 32 s · normal] ESCALETA: Capa 1: tres fuentes (webs de inscripción, calendarios de federación, redes) convergen en la tarjeta Vybra. Un clic: tabla de competencia con Ahotu, Finishers y CorrerJuntos. GUION: ¿Por qué Vybra y no otra cosa? Hoy cada fuente enseña un trozo. [clic] Hemos analizado a los tres competidores principales según sus webs, a 14 de diciembre. Los tres tienen calendario; Ahotu tiene mapa, y CorrerJuntos, plan con IA. Pero ninguno muestra avisos de apertura y cierre de inscripción, ni dónde dormir y comer, y solo Ahotu ofrece algo parecido a grupos para clubes. Vybra lo junta todo y siempre lleva a la web oficial, sin comisión. Donde pone «no consta», es que no aparece en su web.'},
+ {id:'s-biz',tx:'sweep',spk:'Ángel',t:'3:12',vid:0,ecg:1,g:['70vw','-10vh','-10vw','70vh'],notes:'[Ángel · 40 s · lenta] ESCALETA: Línea 1: cuatro planes entran en perspectiva con su precio mensual y anual; Podio en rojo con el pase de socio fundador. Debajo, líneas 2 y 3. GUION: Vybra tiene tres líneas de negocio. La primera, los deportistas: ver pruebas es gratis. Plus, dos con cincuenta al mes o veinticinco al año; Podio, cinco con noventa y nueve al mes o cincuenta y nueve con noventa al año. Y aquí la novedad que nos pidió el jurado: los cien primeros socios fundadores compran el primer año completo de Podio por treinta y cinco con ochenta y ocho euros, de una sola vez. Amigos, para dos, ochenta euros al año. La segunda línea son los organizadores, con su panel: setenta euros al año, un precio que todavía es hipótesis. Y la tercera, los clubes: veinticuatro con cincuenta al año para los diez primeros.'},
+ {id:'s-pre',tx:'sweep',spk:'Jesús',t:'3:54',vid:0,ecg:1,steps:1,g:['70vw','-10vh','-15vw','70vh'],notes:'[Jesús · 36 s · normal] ESCALETA: Capa 1: acciones online y offline de la preventa, con cifras. Un clic: tabla de hipótesis con su estado, validada o pendiente. GUION: La preventa, con datos. Online: Instagram sin pagar publicidad, con el enlace de la web como única puerta de entrada, cuyos resultados veremos ahora mismo; y 24 clics en puertas falsas de Trail, Hybrid y CrossFit. Offline: SINERCOM, con tríptico y acreditaciones, nos dio 36 cuentas en 24 horas, y hemos hablado en persona con entre 30 y 35 deportistas. [clic] ¿Qué hemos validado? Que hay demanda y que se capta público sin publicidad. Lo que todavía no: que paguen. Hay 0 pagos hasta hoy; lo que nos dicen en persona no es lo que pagan. Por eso el siguiente paso es cerrar los 10 primeros socios fundadores.'},
+ {id:'s-ig',tx:'sweep',spk:'Ángel',t:'4:32',vid:0,ecg:1,g:['-15vw','-10vh','80vw','70vh'],notes:'[Ángel · 24 s · normal] ESCALETA: Curva de reproducciones por día (aproximada) y seis cifras reales de Instagram Insights, del 14 de noviembre al 13 de diciembre. GUION: La demanda ya existe. En 30 días, @vybra_es suma 18.326 reproducciones, un 870 por ciento más que el mes anterior, y llega a 3.637 cuentas. Seis de cada diez reproducciones son de gente que no nos sigue: es público nuevo. Pasamos de 45 a 124 seguidores, 741 visitas al perfil y 36 toques al enlace de la web. La curva diaria es aproximada; los totales son los de Instagram.'},
+ {id:'s-data',spk:'Ángel',t:'4:58',vid:0,ecg:1,g:['-15vw','-10vh','80vw','70vh'],notes:'[Jesús · 20 s · normal] ESCALETA: Contadores (pruebas, provincias, 60 cuentas, 36 en 24 horas) y línea de tiempo. GUION: Y en la web: más de trescientas pruebas en directo, 44 provincias, 60 cuentas de deportistas y más de seiscientas interacciones de uso registradas. Todo en ocho semanas, del 7 de octubre al 26 de noviembre.'},
+ {id:'s-fin',tx:'sweep',spk:'Ángel',t:'5:20',vid:0,ecg:1,steps:1,g:['60vw','60vh','-20vw','-20vh'],notes:'[Ángel · 56 s · normal] ESCALETA: Capa 1: tres escenarios a 5 años (prudente 1,5 %, base 3 %, ambiciosa 5 %) con ingresos, costes, resultado y el año en que los ingresos cubren costes. Un clic: escenario base, barras por línea de negocio, costes y aporte de cada línea. GUION: Nos dijisteis que faltaban costes y que un 8 por ciento de conversión era mucho. Hemos rehecho la proyección a cinco años con tres conversiones: 1,5, 3 y 5 por ciento. Son hipótesis, no previsiones. Y nuestros costes son muy bajos, porque Vybra la construimos con IA: pagamos 21 euros al mes de IA y un mes de ElevenLabs cada tres, más infraestructura, comisiones de cobro y marketing; los fundadores no cobramos. Por eso en los escenarios base y prudente los ingresos cubren los costes en el año 2, y en el ambicioso en el año 1. [clic] En el base, el año 5 facturamos unos 30.560 euros: 70 por ciento de deportistas, 14 por ciento de organizadores, a 70 euros al año, y 16 por ciento de clubes, frente a unos 7.818 de costes.'},
+ {id:'s-road',tx:'sweep',spk:'Jesús',t:'6:18',vid:0,ecg:1,g:['-10vw','60vh','85vw','-10vh'],notes:'[Jesús · 20 s · normal] ESCALETA: Cinco hitos de izquierda a derecha, de la preventa de hoy al año 5. GUION: ¿Y ahora qué? Primero, cerrar los diez primeros socios fundadores: es la prueba de que se paga. Después, mil cuentas y los primeros organizadores y clubes en 2027; en 2028 los ingresos ya cubren costes; y en el año cinco, veinte mil cuentas. Son hipótesis, y cada paso lo revisamos con datos reales antes de dar el siguiente.'},
+ {id:'s-team',tx:'sweep',spk:'Jesús',t:'6:40',vid:0,ecg:1,steps:1,g:['30vw','80vh','30vw','-30vh'],notes:'[Jesús · 40 s · normal] ESCALETA: Capa 1: seis perfiles con su función y su competencia. Un clic: cómo desarrollamos la tecnología y el resto, y el riesgo asumido. GUION: El equipo, por funciones. Yo, Jesús Chamorro, estrategia, organizadores, clubes y la imagen en directo. Ángel Peralta, tecnología: web, API, datos, IA y pagos. Gonzalo Márquez, redactor jefe, da calidad a los textos; Ramón Sánchez y Fernando García redactan contenidos y textos de la web; y Juan Moreno lleva la marca y las redes. [clic] ¿Y la tecnología? Ángel programa sobre infraestructura gestionada: Cloudflare, GitHub, Supabase y Stripe; los datos de las pruebas se actualizan solos. El riesgo es depender de un solo desarrollador: lo cubrimos con código en GitHub y una reserva de personal desde el año 2 para tareas puntuales.'},
+ {id:'s-end',tx:'dot',spk:'Jesús',t:'7:22',vid:.5,vd:.72,vs:1.02,ecg:1,steps:1,g:['5vw','10vh','95vw','90vh'],notes:'[Jesús · 14 s · rápida] ESCALETA: Aparece el nombre grande, «Vybra.», y el lema. Un clic: el QR de vybra.eu. Los dos juntos en la última frase. GUION: «Caminante, no hay camino, se hace camino al andar», escribió Machado. Y todo camino empieza en una línea de salida. [clic] Entrad ahora en vybra.eu y haceos socios fundadores. Gracias. LOS DOS: Vybra, conecta con el deporte.'}
 ];
 
 if(!IG){const k=SC.findIndex(x=>x.id==='s-ig');if(k>-1)SC.splice(k,1)}
@@ -1025,6 +1040,7 @@ function applySteps(i){const el=secs[i];$$('#'+SC[i].id+' .st').forEach(x=>{x.cl
   if(SC[i].id==='s-sleep'){el.classList.toggle('atl',step>=1);if(entering){}else if(step>=1&&ready&&!forceV){if(!el._at){el._at=1;hideCur();PILOT['s-atlas'](tok).catch(x=>console.warn(x))}}else{el._at=0;$('#atlas').classList.remove('v')}}
   if(SC[i].id==='s-sports'||SC[i].id==='s-radar'){const on=step>=1;el.classList.toggle('l2',on);
     if(!entering&&ready&&!forceV){if(SC[i].id==='s-sports'){if(on&&!el._s2){el._s2=1;PILOT['s-sports2'](tok).catch(x=>console.warn(x))}else if(!on&&el._s2){el._s2=0;const t=++tok;PILOT['s-sports'](t).catch(x=>console.warn(x))}}else radarScroll(on)}}
+  if(SC[i].id==='s-road'){el.classList.remove('l2');setTimeout(()=>{if(cur===i)el.classList.add('l2')},500)}
   if(SC[i].id==='s-data'){el.classList.remove('l2');setTimeout(()=>{if(cur===i){el.classList.add('l2');$$('#s-data [data-count]').forEach(b=>count(b,+b.dataset.count,1600))}},500)}
   if(SC[i].id==='s-ig')drawIG();
   if(SC[i].id==='s-prob'){const pv=$('#pv');el.classList.toggle('playing',step>=1);if(step>=1){if(el._pp!==1){el._pp=1;pv.currentTime=0;pv.muted=false;const pr=pv.play();if(pr)pr.catch(()=>{pv.muted=true;pv.play().catch(()=>{})})}}else{el._pp=0;pv.pause();try{pv.currentTime=0}catch(e){}}}
@@ -1107,7 +1123,7 @@ let mt;addEventListener('mousemove',()=>{document.body.classList.remove('nocur')
 
 /* caché sin conexión + precarga de todo el material en segundo plano */
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});
-  const warm=()=>['problema','btt','run','kb','row','watch','web-hero','web-phone','web-sports','web-podio','web-ficha','web-clubs'].forEach((n,i)=>setTimeout(()=>fetch('media/'+n+'.mp4').catch(()=>{}),i*1200));
+  const warm=()=>['problema','web-hero','web-phone','web-ficha','web-sports','web-clubs','web-org'].forEach((n,i)=>setTimeout(()=>fetch('media/'+n+'.mp4').catch(()=>{}),i*1200));
   addEventListener('load',()=>setTimeout(warm,2500))}
 /* arranque */
 const start=Math.max(0,Math.min(SC.length-1,(parseInt(location.hash.slice(1))||1)-1));
