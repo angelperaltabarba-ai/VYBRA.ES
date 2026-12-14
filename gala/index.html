@@ -567,6 +567,23 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
 #tx .mk{display:block;width:max-content;max-width:none;border:0;padding:0;gap:0;text-align:center;font:400 clamp(64px,10vw,190px)/1 var(--fd);letter-spacing:-.04em}
 #tx .mk .mw{display:block;white-space:nowrap}
 #tx .mk svg{width:clamp(180px,20vw,380px);margin-top:2svh}
+/* Instagram: capturas en móvil limpio (sin isla ni batería) */
+#s-ig{--ph:50svh}
+#s-ig .igg{grid-template-columns:minmax(0,1fr) auto;gap:2.4vw;align-items:center;margin-top:2.6svh}
+#s-ig .igl{display:flex;flex-direction:column;gap:1.4svh;min-width:0}
+#s-ig .igc{padding:1.6svh 1.2vw 1.2svh}#s-ig .igc h4{font-size:clamp(12px,.9vw,17px);letter-spacing:.08em;white-space:nowrap}#s-ig .igc svg{height:11svh}
+#s-ig .igk6{grid-template-columns:repeat(3,minmax(0,1fr));gap:.9vw}
+#s-ig .igk6 .kpi{padding:1.1svh .7vw}
+#s-ig .igk6 .kpi b{font-size:clamp(26px,2.5vw,48px)}
+#s-ig .igk6 .kpi span{font-size:clamp(12px,.88vw,17px);margin-top:.4svh}
+#s-ig .igs{display:flex;gap:1.1vw;margin:0;flex:none;min-height:0;align-items:center}
+#s-ig .igph{flex:none;width:calc(var(--ph)*.567 + 18px);padding:9px;border-radius:34px;background:linear-gradient(150deg,#34343b,#0c0c0f 70%);box-shadow:0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.22),0 30px 70px rgba(0,0,0,.65),0 0 60px rgba(229,18,27,.16)}
+#s-ig .igph img{display:block;flex:none;width:100%;height:auto;max-height:none;aspect-ratio:600/1058;object-fit:cover;object-position:top;border:0;border-radius:26px;background:#101012}
+@media(prefers-reduced-motion:no-preference){#s-ig .igph{opacity:0;transform:translateY(46px) scale(.97);transition:opacity .8s var(--e),transform 1.1s var(--e)}
+#s-ig.on .igph{opacity:1;transform:none;transition-delay:calc(.7s + var(--i)*.14s)}}
+.fin3 dd.neg{color:#ff6a6a}.fin3 .u .pv{color:#5be08a}.fin3 .u .nv{color:#ff6a6a}
+.fin3 .u b{font:inherit;font-weight:800}
+.fin3 .u b{display:inline}
 </style>
 </head>
 <body>
@@ -815,9 +832,9 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
   <p class="kick">Métricas reales · Instagram <span id="ighandle">@vybra_es</span></p>
   <h2 class="h2">La demanda <span class="y">ya existe</span>.</h2>
   <div class="igg">
+    <div class="igl">
     <div class="igc"><h4>Reproducciones al día <span id="igrange"></span></h4>
       <svg id="igsvg" viewBox="0 0 600 220" preserveAspectRatio="none"><defs><linearGradient id="igf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5121B" stop-opacity=".45"/><stop offset="1" stop-color="#E5121B" stop-opacity="0"/></linearGradient></defs></svg>
-      <div class="igs" id="igshots"></div>
     </div>
     <div class="igk6">
       <div class="kpi r"><b id="igv">0</b><span>reproducciones en 30 días</span></div>
@@ -827,6 +844,8 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
       <div class="kpi"><b id="igp">0</b><span>visitas al perfil</span></div>
       <div class="kpi r"><b id="iglk">0</b><span>toques al enlace de la web</span></div>
     </div>
+    </div>
+    <div class="igs" id="igshots"></div>
   </div>
   <p class="src">Fuente: Instagram Insights de @vybra_es, del 14 nov al 13 dic 2026. La curva diaria es aproximada (reconstruida del gráfico); los totales son los de Instagram.</p>
 </section>
@@ -855,17 +874,17 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
     <p class="kick">Proyección a 5 años · hipótesis, no previsión</p>
     <h2 class="h2">Tres escenarios, <span class="y">con todos los costes</span>.</h2>
     <div class="fin3"><div class="" style="--i:0"><h5>Prudente · 1,5 % de pago</h5><b>7.969 €</b><p class="u">ingresos del año 5</p>
-      <dl><div><dt>Cuentas / de pago</dt><dd>7.500 / 112</dd></div><div><dt>Costes año 5</dt><dd>2.716 €</dd></div><div><dt>Resultado 5 años</dt><dd class="pos">+9.287 €</dd></div></dl>
-      <p class="be">Ingresos cubren costes: <b>año 2</b></p><p class="u">Acumulado positivo desde el año 3</p></div><div class="r" style="--i:1"><h5>Base · 3 % de pago</h5><b>30.560 €</b><p class="u">ingresos del año 5</p>
-      <dl><div><dt>Cuentas / de pago</dt><dd>20.000 / 600</dd></div><div><dt>Costes año 5</dt><dd>7.818 €</dd></div><div><dt>Resultado 5 años</dt><dd class="pos">+46.012 €</dd></div></dl>
-      <p class="be">Ingresos cubren costes: <b>año 2</b></p><p class="u">Acumulado positivo desde el año 2</p></div><div class="" style="--i:2"><h5>Ambiciosa · 5 % de pago</h5><b>109.150 €</b><p class="u">ingresos del año 5</p>
-      <dl><div><dt>Cuentas / de pago</dt><dd>50.000 / 2.500</dd></div><div><dt>Costes año 5</dt><dd>24.174 €</dd></div><div><dt>Resultado 5 años</dt><dd class="pos">+173.766 €</dd></div></dl>
-      <p class="be">Ingresos cubren costes: <b>año 1</b></p><p class="u">Acumulado positivo desde el año 1</p></div></div>
-    <p class="src">Hipótesis propias: conversión freemium del 1,5 / 3 / 5 % sobre cuentas; ingreso medio de 43 € al año por deportista de pago; organizadores a 70 € y clubes a 49 € al año. Costes: IA (21 € al mes), voz (ElevenLabs, 1 mes cada 3), infraestructura, comisión de cobro (3 %), marketing y una reserva del 10 % de los ingresos para tareas puntuales; los fundadores no cobran. El mercado (1 de cada 5 españoles ha corrido una popular; 85.000 finalistas en las seis grandes maratones) es la oportunidad, no la previsión.</p>
+      <dl><div><dt>Cuentas / de pago</dt><dd>7.500 / 112</dd></div><div><dt>Costes año 5</dt><dd>20.797 €</dd></div><div><dt>Resultado 5 años</dt><dd class="neg">−45.623 €</dd></div></dl>
+      <p class="be">Años con beneficio: <b>2</b></p><p class="u">Resultado del año 5: <b class="nv">−12.829 €</b></p></div><div class="r" style="--i:1"><h5>Base · 3 % de pago</h5><b>30.560 €</b><p class="u">ingresos del año 5</p>
+      <dl><div><dt>Cuentas / de pago</dt><dd>20.000 / 600</dd></div><div><dt>Costes año 5</dt><dd>23.345 €</dd></div><div><dt>Resultado 5 años</dt><dd class="neg">−3.908 €</dd></div></dl>
+      <p class="be">Años con beneficio: <b>1, 2 y 5</b></p><p class="u">Resultado del año 5: <b class="pv">+7.215 €</b></p></div><div class="" style="--i:2"><h5>Ambiciosa · 5 % de pago</h5><b>109.150 €</b><p class="u">ingresos del año 5</p>
+      <dl><div><dt>Cuentas / de pago</dt><dd>50.000 / 2.500</dd></div><div><dt>Costes año 5</dt><dd>32.140 €</dd></div><div><dt>Resultado 5 años</dt><dd class="pos">+138.059 €</dd></div></dl>
+      <p class="be">Años con beneficio: <b>todos</b></p><p class="u">Resultado del año 5: <b class="pv">+77.010 €</b></p></div></div>
+    <p class="src">Hipótesis propias: conversión del 1,5 / 3 / 5 % sobre cuentas; 43 € al año por deportista de pago, 70 € por organizador y 49 € por club. Costes de hoy: IA 21 € al mes, voz (ElevenLabs) 1 mes de cada 3 y dominio; Supabase, Cloudflare y GitHub, en planes gratuitos. Años 1 y 2: lo hace la IA, sin sueldos. Desde el año 3: planes de pago (≈ 28 € al mes) y 400 € al mes para cada uno de los cuatro redactores y community manager. Los fundadores no cobran. Comisión de cobro 3 % y marketing 8 %.</p>
   </div>
   <div class="lay b">
     <p class="kick">Escenario base · 3 % de conversión</p>
-    <h2 class="h2">Cada línea aporta, <span class="y">y los costes son bajísimos</span>.</h2>
+    <h2 class="h2">Dos años sin sueldos, <span class="y">y desde el año 3, cuatro sueldos</span>.</h2>
     <div class="finb">
       <div class="fchart" id="fchart"></div>
       <div class="fside">
@@ -874,7 +893,7 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
         <div class="ln3"><i class="o"></i><span>Organizadores</span><b>4.375 €</b><em>14 %</em></div>
         <div class="ln3"><i class="c"></i><span>Clubes</span><b>4.900 €</b><em>16 %</em></div>
         <h4 style="margin-top:2.4vh">Costes · año 5</h4>
-        <p class="cst">IA y voz <b>340 €</b> · Infraestructura <b>2.240 €</b> · Comisiones <b>917 €</b> · Marketing <b>2.445 €</b> · Personal <b>1.876 €</b></p>
+        <p class="cst">IA y voz <b>340 €</b> · Infraestructura <b>443 €</b> · Comisiones <b>917 €</b> · Marketing <b>2.445 €</b> · Sueldos (4 × 400 €/mes) <b>19.200 €</b></p>
       </div>
     </div>
   </div>
@@ -887,7 +906,7 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
     <div style="--i:0"><b>DIC 2026</b><span>Preventa: 100 plazas de socios fundadores<br>Meta de validación: 10 pagos reales</span></div>
     <div style="--i:1"><b>AÑO 1 · 2027</b><span>1.000 cuentas<br>6 organizadores<br>6 clubes<br>Ingresos: 1.002 €</span></div>
     <div style="--i:2"><b>AÑO 2 · 2028</b><span>3.000 cuentas<br>15 organizadores<br>20 clubes<br>Los ingresos cubren costes</span></div>
-    <div style="--i:3"><b>AÑOS 3–4</b><span>De 7.000 a 13.000 cuentas<br>De 30 a 50 organizadores<br>De 45 a 80 clubes</span></div>
+    <div style="--i:3"><b>AÑOS 3–4</b><span>De 7.000 a 13.000 cuentas<br>De 30 a 50 organizadores<br>De 45 a 80 clubes<br>Entran 4 sueldos</span></div>
     <div style="--i:4"><b>AÑO 5 · 2031</b><span>20.000 cuentas<br>75 organizadores<br>120 clubes<br>Ingresos: 30.560 €</span></div>
   </div>
   <p class="src">Hitos del escenario base (3 % de conversión): hipótesis, no previsión. Cada hito se revisa con datos reales antes de dar el siguiente paso.</p>
@@ -913,7 +932,7 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
       <div style="--i:1"><h4>Contenidos y marca</h4><ul><li>Gonzalo, Ramón y Fernando: textos y noticias</li><li>Juan: identidad, formatos y redes</li><li>Jesús: vídeo, fotografía y presentación</li></ul></div>
       <div style="--i:2"><h4>Ventas y crecimiento</h4><ul><li>Jesús: organizadores y clubes, en persona</li><li>SEO: cada ficha de prueba es una página indexable</li><li>Ferias y redes para captar fundadores</li></ul></div>
     </div>
-    <p class="risk"><b>Riesgo asumido:</b> hoy un solo desarrollador. Lo cubrimos con código en GitHub, infraestructura gestionada y una reserva de personal desde el año 2: el 10 % de los ingresos del año anterior, para tareas técnicas puntuales (2.196 € en el año 5 del escenario base).</p>
+    <p class="risk"><b>Riesgo asumido:</b> hoy un solo desarrollador. Lo cubrimos con el código en GitHub y la infraestructura gestionada. <b>Sueldos:</b> años 1 y 2, ninguno, lo hace la IA; desde el año 3, 400 € al mes para Gonzalo, Ramón, Fernando y Juan.</p>
   </div>
 </section>
 
@@ -1034,11 +1053,11 @@ function drawIG(){if(!IG)return;$('#igrange').textContent='· 14 nov – 13 dic'
   sv.querySelectorAll('.ln,.ar,text').forEach(e=>e.remove());
   sv.insertAdjacentHTML('beforeend','<path class="ar" d="'+d+'L'+X(n-1)+' '+(H0-24)+'L'+X(0)+' '+(H0-24)+'Z"/><path class="ln" pathLength="1" d="'+d+'"/><text x="'+P+'" y="'+(H0-6)+'">'+IG.series[0].d.slice(5).split('-').reverse().join('/')+'</text><text x="'+(W0-P)+'" y="'+(H0-6)+'" text-anchor="end">'+IG.series[n-1].d.slice(5).split('-').reverse().join('/')+'</text><text x="'+P+'" y="12">pico ≈ '+fmtN(mx)+' / día (aprox.)</text>');
   $('#ighandle').textContent=IG.handle||'@vybra_es';
-  $('#igshots').innerHTML=(IG.shots||[]).map(f=>'<img src="media/'+f+'" alt="" onerror="this.remove()">').join('');
+  $('#igshots').innerHTML=(IG.shots||[]).map((f,k)=>'<div class="igph" style="--i:'+k+'"><img src="media/'+f+'" alt="Captura de Instagram Insights de @vybra_es" onerror="this.parentNode.remove()"></div>').join('');
   const nf=IG.views?Math.round(100*(IG.viewsNF||0)/IG.views):0;$('#ignf').dataset.suf=' %';
   setTimeout(()=>{count($('#igv'),IG.views||0,1800);count($('#igr'),IG.reach||0,1600);count($('#ignf'),nf,1400);count($('#igf2'),IG.followers||0,1400);count($('#ignet'),IG.net||0,1400);count($('#igp'),IG.profile||0,1600);count($('#iglk'),IG.link||0,1400)},700)}
 /* proyección a 5 años: gráfico del escenario base */
-const FINB=[{"y": 1, "ath": 645, "org": 210, "club": 147, "rev": 1002, "cost": 1010, "res": -8}, {"y": 2, "ath": 2580, "org": 735, "club": 637, "rev": 3952, "cost": 1415, "res": 2537}, {"y": 3, "ath": 6450, "org": 1575, "club": 1592, "rev": 9618, "cost": 2733, "res": 6884}, {"y": 4, "ath": 12900, "org": 2800, "club": 3062, "rev": 18762, "cost": 4906, "res": 13857}, {"y": 5, "ath": 21285, "org": 4375, "club": 4900, "rev": 30560, "cost": 7818, "res": 22742}];
+const FINB=[{"y": 1, "ath": 645, "org": 210, "club": 147, "rev": 1002, "cost": 682, "res": 320}, {"y": 2, "ath": 2580, "org": 735, "club": 637, "rev": 3952, "cost": 787, "res": 3165}, {"y": 3, "ath": 6450, "org": 1575, "club": 1592, "rev": 9618, "cost": 20976, "res": -11359}, {"y": 4, "ath": 12900, "org": 2800, "club": 3062, "rev": 18762, "cost": 22012, "res": -3250}, {"y": 5, "ath": 21285, "org": 4375, "club": 4900, "rev": 30560, "cost": 23345, "res": 7215}];
 function buildFin(){const R=FINB,mx=Math.max(...R.map(r=>Math.max(r.rev,r.cost)))*1.08,fm=n=>fmtN(n),sg=n=>(n>0?'+':n<0?'−':'')+fm(Math.abs(n));
   let h='<div class="yc lab"><div class="plot"></div><b style="visibility:hidden">Año</b><div class="cell">Ingresos</div><div class="cell">Costes</div><div class="cell">Resultado</div></div>';
   R.forEach((r,k)=>{const p=x=>(100*x/mx).toFixed(1)+'%';
@@ -1062,9 +1081,9 @@ let SC=[
  {id:'s-pre',tx:'sweep',spk:'Jesús',t:'3:54',vid:0,ecg:1,steps:1,g:['70vw','-10vh','-15vw','70vh'],notes:'[Jesús · 36 s · normal] ESCALETA: Capa 1: acciones online y offline de la preventa, con cifras. Un clic: tabla de hipótesis con su estado, validada o pendiente. GUION: La preventa, con datos. Online: Instagram sin pagar publicidad, con el enlace de la web como única puerta de entrada, cuyos resultados veremos ahora mismo; y 24 clics en puertas falsas de Trail, Hybrid y CrossFit. Offline: SINERCOM, con tríptico y acreditaciones, nos dio 36 cuentas en 24 horas, y hemos hablado en persona con entre 30 y 35 deportistas. [clic] ¿Qué hemos validado? Que hay demanda y que se capta público sin publicidad. Lo que todavía no: que paguen. Hay 0 pagos hasta hoy; lo que nos dicen en persona no es lo que pagan. Por eso el siguiente paso es cerrar los 10 primeros socios fundadores.'},
  {id:'s-ig',tx:'sweep',spk:'Ángel',t:'4:32',vid:0,ecg:1,g:['-15vw','-10vh','80vw','70vh'],notes:'[Ángel · 24 s · normal] ESCALETA: Curva de reproducciones por día (aproximada) y seis cifras reales de Instagram Insights, del 14 de noviembre al 13 de diciembre. GUION: La demanda ya existe. En 30 días, @vybra_es suma 18.326 reproducciones, un 870 por ciento más que el mes anterior, y llega a 3.637 cuentas. Seis de cada diez reproducciones son de gente que no nos sigue: es público nuevo. Pasamos de 45 a 124 seguidores, 741 visitas al perfil y 36 toques al enlace de la web. La curva diaria es aproximada; los totales son los de Instagram.'},
  {id:'s-data',spk:'Ángel',t:'4:58',vid:0,ecg:1,g:['-15vw','-10vh','80vw','70vh'],notes:'[Jesús · 20 s · normal] ESCALETA: Contadores (pruebas, provincias, 60 cuentas, 36 en 24 horas) y línea de tiempo. GUION: Y en la web: más de trescientas pruebas en directo, 44 provincias, 60 cuentas de deportistas y más de seiscientas interacciones de uso registradas. Todo en ocho semanas, del 7 de octubre al 26 de noviembre.'},
- {id:'s-fin',tx:'sweep',spk:'Ángel',t:'5:20',vid:0,ecg:1,steps:1,g:['60vw','60vh','-20vw','-20vh'],notes:'[Ángel · 56 s · normal] ESCALETA: Capa 1: tres escenarios a 5 años (prudente 1,5 %, base 3 %, ambiciosa 5 %) con ingresos, costes, resultado y el año en que los ingresos cubren costes. Un clic: escenario base, barras por línea de negocio, costes y aporte de cada línea. GUION: Nos dijisteis que faltaban costes y que un 8 por ciento de conversión era mucho. Hemos rehecho la proyección a cinco años con tres conversiones: 1,5, 3 y 5 por ciento. Son hipótesis, no previsiones. Y nuestros costes son muy bajos, porque Vybra la construimos con IA: pagamos 21 euros al mes de IA y un mes de ElevenLabs cada tres, más infraestructura, comisiones de cobro y marketing; los fundadores no cobramos. Por eso en los escenarios base y prudente los ingresos cubren los costes en el año 2, y en el ambicioso en el año 1. [clic] En el base, el año 5 facturamos unos 30.560 euros: 70 por ciento de deportistas, 14 por ciento de organizadores, a 70 euros al año, y 16 por ciento de clubes, frente a unos 7.818 de costes.'},
+ {id:'s-fin',tx:'sweep',spk:'Ángel',t:'5:20',vid:0,ecg:1,steps:1,g:['60vw','60vh','-20vw','-20vh'],notes:'[Ángel · 56 s · normal] ESCALETA: Capa 1: tres escenarios a 5 años (prudente 1,5 %, base 3 %, ambiciosa 5 %) con ingresos, costes, resultado y los años con beneficio. Un clic: escenario base, barras por línea de negocio, costes (con los cuatro sueldos desde el año 3) y aporte de cada línea. GUION: Nos dijisteis que faltaban costes y que un 8 por ciento de conversión era mucho. Hemos rehecho la proyección con tres conversiones: 1,5, 3 y 5 por ciento. Y con los costes que de verdad tenemos hoy: 21 euros al mes de IA, un mes de ElevenLabs cada tres y el dominio; Supabase, Cloudflare y GitHub van en planes gratuitos. Los dos primeros años lo hace todo la IA y nadie cobra; desde el año 3 pasamos a planes de pago y pagamos 400 euros al mes a Gonzalo, Ramón, Fernando y Juan. [clic] En el base, el año 5 facturamos unos 30.560 euros: 70 por ciento deportistas, 14 organizadores, a 70 euros al año, y 16 clubes. Los costes son 23.345, de los que 19.200 son sueldos. Ganamos en los años 1 y 2, el 3 y el 4 hay pérdida por los sueldos, y el 5 volvemos a beneficio: 7.215 euros.'},
  {id:'s-road',tx:'sweep',spk:'Jesús',t:'6:18',vid:0,ecg:1,g:['-10vw','60vh','85vw','-10vh'],notes:'[Jesús · 20 s · normal] ESCALETA: Cinco hitos de izquierda a derecha, de la preventa de hoy al año 5. GUION: ¿Y ahora qué? Primero, cerrar los diez primeros socios fundadores: es la prueba de que se paga. Después, mil cuentas y los primeros organizadores y clubes en 2027; en 2028 los ingresos ya cubren costes; y en el año cinco, veinte mil cuentas. Son hipótesis, y cada paso lo revisamos con datos reales antes de dar el siguiente.'},
- {id:'s-team',tx:'sweep',spk:'Jesús',t:'6:40',vid:0,ecg:1,steps:1,g:['30vw','80vh','30vw','-30vh'],notes:'[Jesús · 40 s · normal] ESCALETA: Capa 1: seis perfiles con su función y su competencia. Un clic: cómo desarrollamos la tecnología y el resto, y el riesgo asumido. GUION: El equipo, por funciones. Yo, Jesús Chamorro, estrategia, organizadores, clubes y la imagen en directo. Ángel Peralta, tecnología: web, API, datos, IA y pagos. Gonzalo Márquez, redactor jefe, da calidad a los textos; Ramón Sánchez y Fernando García redactan contenidos y textos de la web; y Juan Moreno lleva la marca y las redes. [clic] ¿Y la tecnología? Ángel programa sobre infraestructura gestionada: Cloudflare, GitHub, Supabase y Stripe; los datos de las pruebas se actualizan solos. El riesgo es depender de un solo desarrollador: lo cubrimos con código en GitHub y una reserva de personal desde el año 2 para tareas puntuales.'},
+ {id:'s-team',tx:'sweep',spk:'Jesús',t:'6:40',vid:0,ecg:1,steps:1,g:['30vw','80vh','30vw','-30vh'],notes:'[Jesús · 40 s · normal] ESCALETA: Capa 1: seis perfiles con su función y su competencia. Un clic: cómo desarrollamos la tecnología y el resto, y el riesgo asumido. GUION: El equipo, por funciones. Yo, Jesús Chamorro, estrategia, organizadores, clubes y la imagen en directo. Ángel Peralta, tecnología: web, API, datos, IA y pagos. Gonzalo Márquez, redactor jefe, da calidad a los textos; Ramón Sánchez y Fernando García redactan contenidos y textos de la web; y Juan Moreno lleva la marca y las redes. [clic] ¿Y la tecnología? Ángel programa sobre infraestructura gestionada: Cloudflare, GitHub, Supabase y Stripe; los datos de las pruebas se actualizan solos. El riesgo es depender de un solo desarrollador: lo cubrimos con el código en GitHub. Y los sueldos: los dos primeros años lo hace la IA y no pagamos a nadie; desde el año 3, Gonzalo, Ramón, Fernando y Juan cobran 400 euros al mes.'},
  {id:'s-end',tx:'dot',spk:'Jesús',t:'7:22',vid:.5,vd:.72,vs:1.02,ecg:1,steps:1,g:['5vw','10vh','95vw','90vh'],notes:'[Jesús · 14 s · rápida] ESCALETA: Aparece el nombre grande, «Vybra.», y el lema. Un clic: el QR de vybra.eu. Los dos juntos en la última frase. GUION: «Caminante, no hay camino, se hace camino al andar», escribió Machado. Y todo camino empieza en una línea de salida. [clic] Entrad ahora en vybra.eu y haceos socios fundadores. Gracias. LOS DOS: Vybra, conecta con el deporte.'}
 ];
 
