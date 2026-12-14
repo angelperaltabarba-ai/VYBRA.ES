@@ -596,6 +596,7 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
 #s-ig .igk6 .kpi span{font-size:clamp(13px,1vw,19px)}
 .yy{color:var(--red)}.y .yy,.r .yy,b .yy{color:inherit}
 .fchart .b{background:#4aa3ff}.fchart .n{background:#5be08a}.ln3 .b{background:#4aa3ff}.ln3 .n{background:#5be08a}
+#s-road .rdv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none;opacity:.9;filter:brightness(.34) saturate(1.15) contrast(1.1)}
 </style>
 </head>
 <body>
@@ -914,6 +915,7 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
 </section>
 
 <section class="sc" id="s-road" data-chap="Hoja de ruta">
+  <video class="rdv" muted playsinline preload="auto" poster="media/road.jpg" aria-hidden="true" tabindex="-1"><source src="media/road.mp4" type="video/mp4"></video>
   <p class="kick">Hoja de ruta · escenario base</p>
   <h2 class="h2">Del primer socio fundador a <span class="y">20.000 cuentas</span>.</h2>
   <div class="tl rd">
@@ -1207,6 +1209,8 @@ setTimeout(()=>go(start,1),300);
 <script>
 (function(){var vs=[].slice.call(document.querySelectorAll('video.bgv'));vs.forEach(function(v){var sec=v.parentNode;function sync(){if(sec.classList.contains('on')){var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}}
 new MutationObserver(sync).observe(sec,{attributes:true,attributeFilter:['class']});sync()})})();
+(function(){var v=document.querySelector('#s-road .rdv');if(!v)return;var sec=v.parentNode;function sync(){if(sec.classList.contains('on')){try{v.currentTime=0}catch(e){}var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}}
+new MutationObserver(sync).observe(sec,{attributes:true,attributeFilter:['class']});sync()})();
 </script>
 <script>(function(){try{var sel='.h2,.lead,.tagl,.feat li,.how3 li,.risk,.mem2 p,.reelcap p';var re=/Vybra/;document.querySelectorAll('#stage '+sel).forEach(function(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,arr=[];while(n=w.nextNode()){if(re.test(n.nodeValue))arr.push(n)}arr.forEach(function(t){var f=document.createDocumentFragment(),parts=t.nodeValue.split(/(Vybra)/);parts.forEach(function(x){if(x==='Vybra'){var sp=document.createElement('span');sp.className='vb';sp.innerHTML='V<span class="yy">y</span>bra';f.appendChild(sp)}else if(x)f.appendChild(document.createTextNode(x))});t.parentNode.replaceChild(f,t)})})}catch(e){}})();</script>
 </body>
