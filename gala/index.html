@@ -957,7 +957,7 @@ web.addEventListener('load',async()=>{W=web.contentWindow;
   try{W.document.documentElement.dataset.theme='dark';W.document.body.classList.add('fok');W.__galaMap=1}catch(e){}
   ready=!!(W.S&&W.S.ev&&W.S.ev.length>50);if(ready){fillLive();if(cur>=0)runScene(cur,true)}else if(cur>=0)useRec(SC[cur].id)});
 function fillLive(){try{const ev=W.S.ev.filter(e=>e.dt>=W.today());const up=ev.length,pv=new Set(ev.filter(e=>e.country=='ES').map(e=>e.pv)).size,open=ev.filter(e=>W.regSt?/abiert/i.test(String((W.regSt(e)||{}).t||e.reg_state||'')):e.reg_state=='abierta').length;
-  $$('[data-live=up]').forEach(b=>b.dataset.count=up);$$('[data-live=pv]').forEach(b=>b.dataset.count=pv);$('#kmap').textContent=up.toLocaleString('es-ES');
+  $$('[data-live=up]').forEach(b=>b.dataset.count=up);$('#kmap').textContent=up.toLocaleString('es-ES');
   const n=s=>ev.filter(e=>e.sp==s).length;$('#ks1').textContent=`${n('Atletismo')} pruebas de atletismo: 10K, medias maratones y maratones`;$('#ks2').textContent=`${n('BTT')+n('Ciclismo')} de BTT y ciclismo`;$('#ks3').textContent=`${n('Triatlón')+n('Natación')} de triatlón y natación`;$('#ksp1').textContent=`${n('Trail')} carreras por montaña: trail, ultra, vertical`;$('#ksp2').textContent=`${n('Hybrid Race')} pruebas de HYROX, DEKA, Spartan, ATHX e Hyatlón`;$('#ksp3').textContent=`${n('CrossFit')} competiciones de CrossFit de toda España`}catch(e){}}
 function fit(){const sc=$('#dev .scr');if(!sc)return;const w=sc.clientWidth;R.setProperty('--fs',(w/1440).toFixed(4))}
 const DEV={hide:{dx:'50vw',dy:'130vh',dw:'60vw',ds:.9,do:0,dry:'0deg'},left:{dx:'31vw',dy:'52vh',dw:'54vw',ds:1,do:1,dry:'6deg'},full:{dx:'50vw',dy:'52vh',dw:'84vw',ds:1,do:1,dry:'0deg'}};
