@@ -599,6 +599,32 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
 #s-road .rdv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none;opacity:.9;filter:brightness(.34) saturate(1.15) contrast(1.1)}
 .svc.s5{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.1vw}.svc.s5>div{padding:3.4svh 1.2vw}.svc.s5 b{font-size:clamp(19px,1.75vw,34px)}.svc.s5 span{font-size:clamp(14px,1.1vw,21px)}
 @media(max-width:900px){.svc.s5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* diapositiva 16: más grande y más clara */
+#s-fin .fin3{max-width:none;gap:1.8vw;margin-top:2.6svh}
+#s-fin .fin3>div{padding:2.6svh 1.8vw;border-radius:28px}
+#s-fin .fin3 h5{font-size:clamp(15px,1.4vw,28px);white-space:nowrap}
+#s-fin .fin3>div>b{font-size:clamp(50px,5.6vw,108px);margin-top:1.4svh}
+#s-fin .fin3 .u{font-size:clamp(16px,1.35vw,26px);margin-top:.6svh}
+#s-fin .fin3 dl{margin-top:2svh;gap:1svh}
+#s-fin .fin3 dl div{padding-top:1svh}
+#s-fin .fin3 dt,#s-fin .fin3 dd{font-size:clamp(16px,1.45vw,28px)}
+#s-fin .fin3 dd{white-space:nowrap}
+#s-fin .fin3 .be{font-size:clamp(16px,1.4vw,27px);margin-top:1.8svh}
+#s-fin .fin3 .be b{display:inline;font-size:1em;margin:0}
+#s-fin .lay.a .src{font-size:clamp(11px,.85vw,16px)!important;margin-top:2svh}
+#s-fin .finnote{margin:0 0 2.2svh;font:600 clamp(13px,1.05vw,20px)/1.3 var(--fh);color:var(--mut)}
+#s-fin .finb{max-width:none;grid-template-columns:2.35fr 1fr;gap:2.4vw;margin-top:0;align-items:center}
+#s-fin .fchart .plot{height:48svh}
+#s-fin .fchart .stk3{width:70%}
+#s-fin .fchart{column-gap:1vw}
+#s-fin .fchart b{font-size:clamp(17px,1.5vw,29px);margin-top:1.4svh}
+#s-fin .fchart .cell{font-size:clamp(15px,1.28vw,25px);margin-top:1.1svh}
+#s-fin .fchart .lg{font-size:clamp(14px,1.15vw,22px);margin-top:2.2svh}
+#s-fin .fchart u{border-top-width:4px}
+#s-fin .fside h4{font-size:clamp(13px,.95vw,18px)}
+#s-fin .ln3{font-size:clamp(15px,1.2vw,23px);margin-top:1.3svh}
+#s-fin .fside .cst{font-size:clamp(13px,1vw,19px)}
 </style>
 </head>
 <body>
@@ -658,7 +684,7 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
 
 <section class="sc" id="s-how" data-chap="Cómo">
   <p class="kick">Cómo lo hacemos</p>
-  <h2 class="h2">Tres promesas. <span class="y">Cero excusas.</span></h2>
+  <h2 class="h2">Tres promesas. <span class="y">Una solución.</span></h2>
   <div class="whyv">
     <div class="pill3 st" data-s="1"><div class="ico"><i>01</i></div><b>Todo, en un solo mapa</b><span>Todas las pruebas de España, Portugal y Andorra en un sitio, con su fecha, su lugar y su organizador.</span></div>
     <div class="pill3 st" data-s="2"><div class="ico"><i>02</i></div><b>Siempre la web oficial</b><span>Te inscribes con el organizador, en su web y al mismo precio. Sin intermediarios.</span></div>
@@ -743,7 +769,7 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
   <p class="kick">Para los clubes</p>
   <h2 class="h2 xl">Vybra <span class="y">Clubes</span></h2>
   <p class="sub">Todo tu club, <em>en un solo panel</em>.</p>
-  <ul class="feat"><li>Alta de deportistas con nombre y apellidos</li><li>Cuestionario de nivel: Iniciación, Intermedio, Avanzado, Élite</li><li>Calendario y objetivos de cada deportista</li><li class="st" data-s="1">Y el calendario del club, aparte: todas las pruebas de todos sus deportistas</li></ul>
+  <ul class="feat"><li>Alta de deportistas con nombre y apellidos</li><li>Cuestionario de nivel: Iniciación, Intermedio, Avanzado, Élite</li><li>Calendario y objetivos de cada deportista</li><li>Y el calendario del club: todas las pruebas de todos sus deportistas</li></ul>
   <span class="badge demo"><i></i>Panel real con deportistas de ejemplo</span>
 </section>
 
@@ -854,8 +880,7 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
     <p class="src">Hipótesis propias: pasa a pago el 1,5 / 3 / 5 % de las cuentas (43 € deportista, 70 € organizador, 49 € club). Comisiones: el 4 % de las cuentas reserva en Booking (150 €, comisión del 4 %); las de inscripción (0,4 por cuenta, a 1 €) no empiezan hasta el año 3. Infraestructura: IA, voz, dominio y planes gratuitos. Colaboraciones por trabajo (redacción y community manager) desde el año 2; fundadores sin cobrar.</p>
   </div>
   <div class="lay b">
-    <p class="kick">Escenario base · 3 % de conversión</p>
-    <h2 class="h2">El primer año sin pagar al equipo, <span class="y">y desde el año 2, pago por trabajo</span>.</h2>
+    <p class="finnote">Hemos elegido el escenario base: un 3 % de conversión.</p>
     <div class="finb">
       <div class="fchart" id="fchart"></div>
       <div class="fside">
@@ -1050,7 +1075,7 @@ let SC=[
  {id:'s-sports',steps:1,spk:'Jesús',t:'1:50',dev:'left',g:['70vw','-15vh','-10vw','75vh'],notes:'[Jesús · 20 s · normal] ESCALETA: Capa 1: «Del atletismo al triatlón». Un clic: capa 2, «Trail. Hybrid Race. CrossFit.». GUION: Vybra reúne todos los deportes: atletismo, ciclismo, triatlón y natación, cada prueba con su web de inscripción. [clic] Y más allá: Trail, con más de ochenta pruebas, Hybrid Race y CrossFit. El deporte que tú haces ya tiene sitio.'},
  {id:'s-sleep',spk:'Jesús',t:'2:12',dev:'left',steps:1,g:['75vw','70vh','-15vw','-15vh'],notes:'[Jesús · 12 s · rápida] ESCALETA: Vybra en directo, Zurich Maratón de Sevilla. Mapa con alojamientos en azul. Un clic: Vybra Atlas responde con sitios reales. GUION: Desde Plus, el viaje también queda resuelto. Esto es Vybra en directo, con el Zurich Maratón de Sevilla: alojamientos alrededor de la salida. [clic] Y Vybra Atlas te dice dónde comer cerca. Tu prioridad es competir.'},
  {id:'s-org',spk:'Ángel',t:'2:26',dev:'left',g:['70vw','60vh','-10vw','-10vh'],notes:'[Ángel · 14 s · normal] ESCALETA: Panel real de un organizador con cifras de ejemplo: visitas a su ficha y clics en «Participo». GUION: Y el organizador también gana: ve en su panel cuántas personas visitan su prueba y cuántas pulsan «Participo». Es la segunda línea de negocio: 70 euros al año por organizador.'},
- {id:'s-clubs',spk:'Ángel',t:'2:42',dev:'left',steps:1,g:['70vw','60vh','-10vw','-10vh'],notes:'[Ángel · 16 s · normal] ESCALETA: Panel real con deportistas de ejemplo. Un clic: el calendario del club. GUION: Vybra Clubes: el club da de alta a sus deportistas, cada uno hace un cuestionario de nivel y tiene su calendario con objetivos. [clic] El entrenador ve todo el club y todas sus pruebas en un solo panel.'},
+ {id:'s-clubs',spk:'Ángel',t:'2:42',dev:'left',g:['70vw','60vh','-10vw','-10vh'],notes:'[Ángel · 16 s · normal] ESCALETA: Panel real con deportistas de ejemplo. Una sola pantalla, sin clics. GUION: Vybra Clubes: el club da de alta a sus deportistas, cada uno hace un cuestionario de nivel y tiene su calendario con objetivos. El entrenador ve todo el club y todas sus pruebas en un solo panel.'},
  {id:'s-serv',tx:'sweep',spk:'Jesús',t:'3:00',vid:0,ecg:1,g:['60vw','60vh','-20vw','-20vh'],notes:'[Jesús · 26 s · normal] ESCALETA: Cinco tarjetas: Crónicas y prensa, Speaker, Filmmaker, Fotógrafo y Diseño web. Cierra con la apuesta por el talento de la Facultad de Comunicación. GUION: Vybra es más que una web: ofrecemos servicios de comunicación deportiva a organizadores y clubes. Crónicas y prensa, speaker, filmmaker, fotógrafo y diseño web, de la salida a la meta. Y lo hacemos con periodismo joven: apostamos por el talento de la Facultad de Comunicación, y cada trabajo se paga a quien lo hace.'},
  {id:'s-diff',tx:'sweep',spk:'Ángel',t:'3:28',vid:0,ecg:1,g:['-15vw','-10vh','80vw','70vh'],notes:'[Ángel · 28 s · normal] ESCALETA: Una sola capa: tabla de competencia con Ahotu, Finishers y CorrerJuntos, fila a fila. GUION: ¿Por qué Vybra y no otra cosa? Hemos analizado a los tres competidores principales según sus webs, a 14 de diciembre. Todos tienen calendario; Ahotu tiene mapa, y CorrerJuntos, plan con IA. Pero ninguno avisa de apertura y cierre de inscripciones, ni dice dónde dormir y comer, y solo Ahotu ofrece algo parecido para grupos. Vybra lo junta todo y siempre te lleva a la web oficial, al mismo precio. «No consta» significa que no aparece en su web.'},
  {id:'s-biz',tx:'sweep',spk:'Ángel',t:'3:58',vid:0,ecg:1,g:['70vw','-10vh','-10vw','70vh'],notes:'[Ángel · 36 s · lenta] ESCALETA: Línea 1: cuatro planes entran en perspectiva con su precio mensual y anual; Podio en rojo con el pase de socio fundador. Debajo, líneas 2 y 3. GUION: Vybra tiene tres líneas de negocio. La primera, los deportistas: ver pruebas es gratis. Plus, dos con cincuenta al mes o veinticinco al año; Podio, cinco con noventa y nueve al mes o cincuenta y nueve con noventa al año. Y aquí la novedad que nos pidió el jurado: los cien primeros socios fundadores compran el primer año completo de Podio por treinta y cinco con ochenta y ocho euros, de una sola vez. Amigos, para dos, ochenta euros al año. La segunda línea son los organizadores, con su panel: setenta euros al año. Y la tercera, los clubes: veinticuatro con cincuenta al año para los diez primeros.'},
