@@ -642,7 +642,7 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
 <main id="stage">
 
 <section class="sc" id="s-prob" data-chap="El problema">
-  <video id="pv" src="media/apertura.mp4" poster="media/apertura.jpg" playsinline preload="auto"></video>
+  <video id="pv" src="media/apertura-v2.mp4" poster="media/apertura-v2.jpg" playsinline preload="auto"></video>
   <div id="pgo"><i></i><span><span class="kb">Pulsa <b>→</b></span><span class="tc">Toca</span> para empezar</span></div>
 </section>
 
@@ -1177,7 +1177,7 @@ let mt;addEventListener('mousemove',()=>{document.body.classList.remove('nocur')
 
 /* caché sin conexión + precarga de todo el material en segundo plano */
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});
-  const warm=()=>['apertura','montana','web-hero','web-phone','web-ficha','web-sports','web-clubs','web-org'].forEach((n,i)=>setTimeout(()=>fetch('media/'+n+'.mp4').catch(()=>{}),i*1200));
+  const warm=()=>['apertura-v2','montana','web-hero','web-phone','web-ficha','web-radar','web-sports','web-clubs','web-org','web-podio','btt','kb','row','run','watch','road'].forEach((n,i)=>setTimeout(()=>fetch('media/'+n+'.mp4').catch(()=>{}),i*1500));
   addEventListener('load',()=>setTimeout(warm,2500))}
 /* arranque */
 const start=Math.max(0,Math.min(SC.length-1,(parseInt(location.hash.slice(1))||1)-1));
