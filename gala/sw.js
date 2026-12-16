@@ -1,5 +1,5 @@
 /* Caché de la gala: tras la primera carga funciona aunque la red del salón de actos falle */
-const V='gala-v35';
+const V='gala-v36';
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const isDoc=u=>/\/gala\/?$|\.html$|\.json$|\.js$/.test(u.pathname);

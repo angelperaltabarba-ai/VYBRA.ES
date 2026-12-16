@@ -969,8 +969,8 @@ function count(el,to,dur){const suf=el.dataset.suf||'';const t0=performance.now(
 /* ---------- la web en directo (mismo dominio: se puede pilotar) ---------- */
 const web=$('#web');let W=null,ready=false;
 try{localStorage.setItem('vck',localStorage.getItem('vck')||'ess')}catch(e){}
-web.src='/?gala='+Date.now();
-web.addEventListener('load',async()=>{W=web.contentWindow;
+web.tabIndex=-1;web.src='/?gala='+Date.now();
+web.addEventListener('load',async()=>{W=web.contentWindow;hookKeys();
   try{['S','page','tab','role','CODE','orgName','MAP','alojOn','alMk','alCache','atPins','atEv','sport','cpT','cpA','cpLv','cpM','atPl','user','calM','calSel','calDay','today','regSt','boxAround','withD','osmFind','alClear','fdOpen','openEv','doAct','render','alRefresh'].forEach(n=>{let ok=false;try{W.eval('typeof '+n);ok=W.eval('typeof '+n)!=='undefined'}catch(e){}if(!ok||(n in W&&typeof W[n]=='function'))return;try{Object.defineProperty(W,n,{configurable:true,get(){return W.eval(n)},set(v){W.__gv=v;W.eval(n+'=window.__gv')}})}catch(e){}})}catch(e){console.warn(e)}for(let i=0;i<60&&!(W.S&&W.S.ev&&W.S.ev.length);i++)await sleep(250);
   try{W.document.documentElement.dataset.theme='dark';W.document.body.classList.add('fok');W.__galaMap=1}catch(e){}
   ready=!!(W.S&&W.S.ev&&W.S.ev.length>50);if(ready){fillLive();if(cur>=0)runScene(cur,true)}else if(cur>=0)useRec(SC[cur].id)});
@@ -1150,10 +1150,10 @@ function doGo(i,dir){const prev=cur;cur=i;if(SC[i].id!=='s-prob')window._pAuto=0
   if(s.id==='s-end'){applySteps(i)}
   runScene(i);sync();
   try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
-function next(){const s=SC[cur];if(s.steps&&step<s.steps){if(s.id==='s-prob'&&step===0)window._pAuto=1;step++;applySteps(cur);sync();return}go(cur+1,1)}
+function next(){takeFocus();const s=SC[cur];if(s.steps&&step<s.steps){if(s.id==='s-prob'&&step===0)window._pAuto=1;step++;applySteps(cur);sync();return}go(cur+1,1)}
 /* el vídeo de apertura termina en negro: al acabar, salta solo a la siguiente diapositiva */
 $('#pv').addEventListener('ended',()=>{if(window._pAuto&&SC[cur]&&SC[cur].id==='s-prob'&&step>=1){window._pAuto=0;next()}});
-function prev(){const s=SC[cur];if(s.steps&&step>0){step--;applySteps(cur);sync();return}go(cur-1,-1)}
+function prev(){takeFocus();const s=SC[cur];if(s.steps&&step>0){step--;applySteps(cur);sync();return}go(cur-1,-1)}
 
 /* ---------- presentador (ventana aparte, sincronizada) ---------- */
 const bc='BroadcastChannel' in window?new BroadcastChannel('vybra-gala'):null;let t0=null;
@@ -1163,14 +1163,19 @@ function presenter(){const w=open('','vybra-notas','width=900,height=640');if(!w
  w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Vybra · Notas</title><style>body{margin:0;background:#0b0b0d;color:#fff;font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Figtree,Arial,sans-serif;padding:28px}h1{font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#E5121B;margin:0}#spk{font-size:44px;font-weight:800;letter-spacing:-.03em;margin:8px 0 0}#n{font-size:24px;line-height:1.45;margin:20px 0;max-width:60ch}#m{display:flex;gap:24px;color:#aaa;font-size:15px}#tm{font:800 54px/1 -apple-system,Arial;font-variant-numeric:tabular-nums}.b{display:flex;gap:12px;margin-top:20px}button{font:700 18px -apple-system,Arial;padding:14px 22px;border-radius:14px;border:0;background:#E5121B;color:#fff;cursor:pointer}button.g{background:#26262b}</style></head><body><h1 id="c"></h1><div id="spk"></div><div id="m"><span id="pos"></span><span id="tt"></span><span id="nx"></span></div><p id="n"></p><div id="tm">0:00</div><div class="b"><button class="g" id="p">← Atrás</button><button id="x">Avanzar →</button></div><script>const bc=new BroadcastChannel('vybra-gala');let st=null;bc.onmessage=e=>{const m=e.data;if(m.i==null)return;st=m.start||st;document.getElementById('c').textContent=m.chap;document.getElementById('spk').textContent=m.spk;document.getElementById('pos').textContent='Escena '+(m.i+1)+' de '+m.n+(m.steps?' · paso '+m.step+'/'+m.steps:'');document.getElementById('tt').textContent='Objetivo: '+m.t;document.getElementById('nx').textContent='Después: '+m.next;document.getElementById('n').textContent=m.notes};bc.postMessage({cmd:'hello'});document.getElementById('x').onclick=()=>bc.postMessage({cmd:'next'});document.getElementById('p').onclick=()=>bc.postMessage({cmd:'prev'});addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();bc.postMessage({cmd:'next'})}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();bc.postMessage({cmd:'prev'})}});setInterval(()=>{if(!st)return;const s=Math.floor((Date.now()-st)/1000);document.getElementById('tm').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');document.getElementById('tm').style.color=s>480?'#E5121B':'#fff'},500)<\/script></body></html>`);w.document.close();setTimeout(sync,300)}
 
 /* ---------- teclado y mando ---------- */
-addEventListener('keydown',e=>{const k=e.key;
+function onKey(e){const k=e.key;if(e.metaKey||e.ctrlKey||e.altKey)return;
   if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(k)){e.preventDefault();if(!t0)t0=Date.now();next();hint(0)}
   else if(['ArrowLeft','PageUp','ArrowUp','Backspace'].includes(k)){e.preventDefault();prev()}
   else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
   else if(k==='p'||k==='P'){presenter()}
   else if(k==='v'||k==='V'){forceV=!forceV;if(cur>=0)runScene(cur)}
   else if(k==='b'||k==='B'||k==='.'){$('#black').classList.toggle('v')}
-  else if(k==='Home'){go(0,-1)}else if(k==='End'){go(SC.length-1,1)}});
+  else if(k==='Home'){go(0,-1)}else if(k==='End'){go(SC.length-1,1)}}
+addEventListener('keydown',onKey);
+/* la web en directo (iframe) puede quedarse con el foco del teclado: reenviamos sus teclas y devolvemos el foco, para que el mando (que imita las flechas) siempre funcione */
+function takeFocus(){try{web.blur();window.focus();if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur()}catch(e){}}
+function hookKeys(){try{const d=W&&W.document;if(!d||d.__gk)return;d.__gk=1;d.addEventListener('keydown',ev=>{onKey(ev);takeFocus()},true)}catch(e){}}
+setInterval(()=>{hookKeys();if(document.activeElement===web)takeFocus()},500);
 addEventListener('click',e=>{if(e.target.closest('a,button'))return;if(e.clientX>innerWidth*.25){if(!t0)t0=Date.now();next()}else prev();hint(0)});
 let ht;function hint(v){$('#hint').classList.toggle('h0',!v)}setTimeout(()=>hint(0),6000);
 let mt;addEventListener('mousemove',()=>{document.body.classList.remove('nocur');clearTimeout(mt);mt=setTimeout(()=>document.body.classList.add('nocur'),2000)});
