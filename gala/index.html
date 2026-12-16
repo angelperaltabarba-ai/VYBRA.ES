@@ -642,7 +642,7 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
 <main id="stage">
 
 <section class="sc" id="s-prob" data-chap="El problema">
-  <video id="pv" src="media/problema.mp4" poster="media/problema.jpg" playsinline preload="auto"></video>
+  <video id="pv" src="media/apertura.mp4" poster="media/apertura.jpg" playsinline preload="auto"></video>
   <div id="pgo"><i></i><span><span class="kb">Pulsa <b>→</b></span><span class="tc">Toca</span> para empezar</span></div>
 </section>
 
@@ -1066,8 +1066,7 @@ function buildFin(){const R=FINB,mx=Math.max(...R.map(r=>Math.max(r.rev,r.cost))
 buildFin();
 /* ---------- escenas ---------- */
 let SC=[
- {id:'s-prob',spk:'Vídeo',t:'0:00',vid:0,ecg:0,brand:0,steps:1,g:['60vw','-20vh','-10vw','80vh'],notes:'[Vídeo · 20 s] ESCALETA: Pantalla en negro con el aviso «Toca para empezar». Pulsa → UNA vez: arranca el vídeo con voz (20 s): un deportista pierde horas con doce pestañas para encontrar carrera, inscripción, viaje y alojamiento; al final todo cabe en una sola pestaña. El nombre NO aparece: se desvela en la siguiente diapositiva. NO hables encima. GUION: [silencio mientras suena el vídeo] Eso es lo que vive hoy cualquier deportista un domingo por la mañana. ¿Y si todo estuviera en un solo sitio?'},
- {id:'s-brand',tx:'dot',spk:'Jesús y Ángel',t:'0:24',vid:0,ecg:1,g:['30vw','40vh','30vw','40vh'],brand:0,notes:'[Jesús y Ángel · 12 s · rápida] ESCALETA: Aquí se desvela el nombre: letras, punto que late y dominio escribiéndose. GUION: Ese sitio existe. Se llama Vybra: conecta con el deporte. Somos Jesús y Ángel, y esta es nuestra propuesta.'},
+ {id:'s-prob',spk:'Vídeo',t:'0:00',vid:0,ecg:0,brand:0,steps:1,g:['60vw','-20vh','-10vw','80vh'],notes:'[Vídeo · 34 s] ESCALETA: Pantalla en negro con el aviso «Toca para empezar». Pulsa → UNA vez: arranca el teaser con música (34 s): cada domingo hay una carrera en algún sitio, ¿la encuentras? Todas las disciplinas, un mapa de España que se llena de puntos y las líneas convergen en un solo punto; al explotar, el vídeo se funde a negro y la presentación salta SOLA a la siguiente diapositiva (sin pulsar nada). El nombre NO aparece: se desvela en la siguiente diapositiva. NO hables encima. GUION: [silencio mientras suena el vídeo] Eso es lo que vive hoy cualquier deportista un domingo por la mañana. ¿Y si todo estuviera en un solo sitio?',tx:'dot',spk:'Jesús y Ángel',t:'0:24',vid:0,ecg:1,g:['30vw','40vh','30vw','40vh'],brand:0,notes:'[Jesús y Ángel · 12 s · rápida] ESCALETA: Aquí se desvela el nombre: letras, punto que late y dominio escribiéndose. GUION: Ese sitio existe. Se llama Vybra: conecta con el deporte. Somos Jesús y Ángel, y esta es nuestra propuesta.'},
  {id:'s-how',tx:'sweep',spk:'Jesús',t:'0:38',vid:0,ecg:1,steps:3,g:['-10vw','70vh','85vw','-10vh'],notes:'[Jesús · 20 s · normal] ESCALETA: Tres clics, uno por promesa (01, 02, 03). GUION: Vybra son tres promesas. [clic] Todo en un solo mapa: España, Portugal y Andorra, con fecha, lugar y organizador. [clic] Siempre la web oficial: te inscribes con el organizador, en su web y al mismo precio, sin intermediarios. [clic] Y llegar a tiempo: te avisamos cuando la inscripción abre y cuando cierra.'},
  {id:'s-reel',tx:'ecg',spk:'Ángel',t:'1:00',vid:0,ecg:0,steps:1,g:['60vw','70vh','-20vw','-10vh'],notes:'[Ángel · 12 s · rápida] ESCALETA: La web grabada en portátil y en móvil. Un clic: zoom dentro de la pantalla. GUION: Y esto lo hemos construido nosotros: diseñado y programado, en ordenador y en móvil. [clic] Vamos a entrar.'},
  {id:'s-ficha',spk:'Jesús',t:'1:14',dev:'left',g:['80vw','60vh','-20vw','0vh'],notes:'[Jesús · 12 s · rápida] ESCALETA: Ficha real del Zurich Maratón de Sevilla; el cursor pulsa «Participo». GUION: Encuentras tu carrera, te inscribes en la web oficial, pulsas «Participo» y la prueba viaja contigo. Datos reales.'},
@@ -1140,7 +1139,7 @@ function transition(t,mid,end){tx.style.visibility='visible';tmk.innerHTML='';co
     tmk.querySelector('path').animate([{strokeDasharray:'.25 1',strokeDashoffset:1.25},{strokeDasharray:'.25 1',strokeDashoffset:0}],{duration:900,easing:'ease-in-out',fill:'both'});
     setTimeout(()=>{mid();tp2.animate([{opacity:1},{opacity:0}],{duration:700,fill:'forwards'});tmk.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'}).onfinish=()=>{};setTimeout(()=>{tx.style.visibility='hidden';end()},720)},900)}
   else{mid();tx.style.visibility='hidden';end()}}
-function doGo(i,dir){const prev=cur;cur=i;step=dir<0&&SC[i].steps?SC[i].steps:0;
+function doGo(i,dir){const prev=cur;cur=i;if(SC[i].id!=='s-prob')window._pAuto=0;step=dir<0&&SC[i].steps?SC[i].steps:0;
   secs.forEach((el,k)=>{el.classList.toggle('on',k===i);el.classList.toggle('gone',k===prev&&k!==i&&dir>0)});
   setTimeout(()=>{if(prev>=0&&prev!==cur)secs[prev].classList.remove('gone')},1300);
   const s=SC[i];setBg(s);$('#chapn').textContent=String(i+1).padStart(2,'0')+' / '+SC.length;$('#chapt').textContent=secs[i].dataset.chap||'';
@@ -1158,7 +1157,9 @@ function doGo(i,dir){const prev=cur;cur=i;step=dir<0&&SC[i].steps?SC[i].steps:0;
   if(s.id==='s-end'){applySteps(i)}
   runScene(i);sync();
   try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
-function next(){const s=SC[cur];if(s.steps&&step<s.steps){step++;applySteps(cur);sync();return}go(cur+1,1)}
+function next(){const s=SC[cur];if(s.steps&&step<s.steps){if(s.id==='s-prob'&&step===0)window._pAuto=1;step++;applySteps(cur);sync();return}go(cur+1,1)}
+/* el vídeo de apertura termina en negro: al acabar, salta solo a la siguiente diapositiva */
+$('#pv').addEventListener('ended',()=>{if(window._pAuto&&SC[cur]&&SC[cur].id==='s-prob'&&step>=1){window._pAuto=0;next()}});
 function prev(){const s=SC[cur];if(s.steps&&step>0){step--;applySteps(cur);sync();return}go(cur-1,-1)}
 
 /* ---------- presentador (ventana aparte, sincronizada) ---------- */
@@ -1183,7 +1184,7 @@ let mt;addEventListener('mousemove',()=>{document.body.classList.remove('nocur')
 
 /* caché sin conexión + precarga de todo el material en segundo plano */
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});
-  const warm=()=>['problema','montana','web-hero','web-phone','web-ficha','web-sports','web-clubs','web-org'].forEach((n,i)=>setTimeout(()=>fetch('media/'+n+'.mp4').catch(()=>{}),i*1200));
+  const warm=()=>['apertura','montana','web-hero','web-phone','web-ficha','web-sports','web-clubs','web-org'].forEach((n,i)=>setTimeout(()=>fetch('media/'+n+'.mp4').catch(()=>{}),i*1200));
   addEventListener('load',()=>setTimeout(warm,2500))}
 /* arranque */
 const start=Math.max(0,Math.min(SC.length-1,(parseInt(location.hash.slice(1))||1)-1));
