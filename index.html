@@ -1230,7 +1230,9 @@ const NMK=/^(?:\d+[\dA-Zº°ª.,+-]*|[IVXLC]+|BTT|MTB|CXM|OCR|HYROX|DEKA|ATHX|UT
 const cleanNm=t=>{let x=String(t||'');for(let i=0;i<2&&/&[#\w]+;/.test(x);i++){const d=document.createElement('textarea');d.innerHTML=x;x=d.value}x=x.replace(/\s+/g,' ').trim();if(x!==x.toUpperCase()||!/[A-ZÁÉÍÓÚÑ]{4}/.test(x))return x;
 return x.split(' ').map((w,i)=>{const c=w.replace(/[^\wÁÉÍÓÚÑÜÇÀÈÒº°ª.,+-]/g,'');if(NMK.test(c)&&c.length)return w;const l=w.toLowerCase();if(i&&NML.includes(l))return l;return l.replace(/(^|[“"«(\-\/’'])([a-záéíóúñüçàèò])/g,(m,p,q)=>p+q.toUpperCase()).replace(/^([DL])(['’])/,(m,p,q)=>i?p.toLowerCase()+q:m)}).join(' ')};
 const cleanEv=l=>{(l||[]).forEach(e=>{e.nm=cleanNm(e.nm);if(/&[#\w]+;/.test(e.loc||''))e.loc=cleanNm(e.loc)});return l};
-async function loadEv(){const p=new URLSearchParams({limit:'1000'});if(region=='España')p.set('country','ES');else if(region=='Portugal')p.set('country','PT');else if(region=='Andorra')p.set('country','AD');else p.set('region',region);S.ev=cleanEv((await api('/events?'+p)).events)}
+async function loadEv(){const p=new URLSearchParams({limit:'1000'});if(region=='España')p.set('country','ES');else if(region=='Portugal')p.set('country','PT');else if(region=='Andorra')p.set('country','AD');else p.set('region',region);/* el servidor devuelve 1.000 pruebas por respuesta: el año se pide en dos tramos */
+const c1=new Date(Date.now()+110*864e5).toISOString().slice(0,10),c2=new Date(Date.now()+111*864e5).toISOString().slice(0,10),p2_=new URLSearchParams(p);p.set('to',c1);p2_.set('from',c2);
+const [a,b]=await Promise.all([api('/events?'+p),api('/events?'+p2_)]);S.ev=cleanEv((a.events||[]).concat(b.events||[]))}
 /* ---- mis favoritas: 3 gratis, sin limite con plan ---- */
 S.fav=[];S.favEv=[];const FAVMAX=3;const isFav=id=>S.fav.includes(id);
 const HRT='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20.3S3.6 15.2 3.6 9.3A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.4 2.6c0 5.9-8.4 11-8.4 11z"/></svg>';
@@ -1308,8 +1310,8 @@ function loadMapbox(){return window._mbp||(window._mbp=new Promise(function(ok,k
 function initMap(){var el=$('map');if(!el)return;killMap();
 if(MAPBOX_TOKEN&&!window.mapboxgl&&!window._mbfail){el.innerHTML='<div class="sk" style="height:100%;min-height:240px"></div>';loadMapbox().then(function(){if($('map'))initMap()},function(){window._mbfail=1;if($('map'))initMap()});return}
 if(MAPBOX_TOKEN&&window.mapboxgl){el.className='mbx';mapboxgl.accessToken=MAPBOX_TOKEN;var light=document.documentElement.dataset.theme=='light';
-MAP=new mapboxgl.Map({container:'map',style:'mapbox://styles/mapbox/'+(light||window.__galaMap?'streets-v12':'dark-v11'),center:mapFocus?mapFocus.c:RC[region][0],zoom:mapFocus?mapFocus.z:RC[region][1]});mapFocus=null;
-MAP.addControl(new mapboxgl.NavigationControl(),'top-right');MAP.addControl(new mapboxgl.GeolocateControl({trackUserLocation:false}),'top-right');
+MAP=new mapboxgl.Map({container:'map',style:'mapbox://styles/mapbox/'+(light||window.__galaMap?'streets-v12':'dark-v11'),center:mapFocus?mapFocus.c:RC[region][0],zoom:mapFocus?mapFocus.z:RC[region][1],minZoom:3,dragRotate:false,pitchWithRotate:false,touchPitch:false,maxPitch:0});mapFocus=null;MAP.touchZoomRotate.disableRotation();MAP.keyboard.disableRotation();
+MAP.addControl(new mapboxgl.NavigationControl({showCompass:false}),'top-right');MAP.addControl(new mapboxgl.GeolocateControl({trackUserLocation:false}),'top-right');
 MAP.on('load',function(){MAP.addSource('ev',{type:'geojson',data:geo(),cluster:true,clusterMaxZoom:11,clusterRadius:48});
 MAP.addLayer({id:'cl',type:'circle',source:'ev',filter:['has','point_count'],paint:{'circle-color':'#E5121B','circle-radius':['step',['get','point_count'],20,10,26,30,32],'circle-stroke-width':3,'circle-stroke-color':'#fff'}});
 MAP.addLayer({id:'cn',type:'symbol',source:'ev',filter:['has','point_count'],layout:{'text-field':['get','point_count_abbreviated'],'text-size':14},paint:{'text-color':'#fff'}});
@@ -1326,10 +1328,17 @@ var w=m.clientWidth,h=m.clientHeight,c=mp(fb.C[0],fb.C[1],fb.Z),x0=c[0]-w/2,y0=c
 for(var x=Math.floor(x0/256);x<=Math.floor((x0+w)/256);x++)for(var y=Math.floor(y0/256);y<=Math.floor((y0+h)/256);y++){if(y<0||y>=n)continue;t+='<img draggable="false" alt="" src="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/'+fb.Z+'/'+y+'/'+(((x%n)+n)%n)+'" style="left:'+Math.round(x*256-x0)+'px;top:'+Math.round(y*256-y0)+'px" onerror="this.remove()">'}
 S.ev.filter(vis).forEach(function(e){if(e.lat==null)return;var p=mp(e.lat,e.lon,fb.Z);t+='<button class="fbp" data-a="ev" data-v="'+esc(e.id)+'" title="'+esc(e.nm)+'" style="left:'+(p[0]-x0)+'px;top:'+(p[1]-y0)+'px"></button>'});
 $('tiles').innerHTML=t;$('lay').style.transform=''}
-let dr=null;
-document.addEventListener('pointerdown',function(e){if(!MAP&&e.target.closest('#map')&&!e.target.closest('.zc,.fbp'))dr={x:e.clientX,y:e.clientY}});
-addEventListener('pointermove',function(e){if(!dr)return;var l=$('lay');if(l)l.style.transform='translate('+(e.clientX-dr.x)+'px,'+(e.clientY-dr.y)+'px)'});
-addEventListener('pointerup',function(e){if(!dr)return;var dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr=null;if(Math.hypot(dx,dy)<6)return;var c=mp(fb.C[0],fb.C[1],fb.Z);fb.C=un(c[0]-dx,c[1]-dy,fb.Z);fbDraw()});
+/* gestos del mapa de reserva: un dedo mueve, dos dedos amplian */
+let dr=null;const fbP=new Map();
+const fbMid=()=>{const v=[...fbP.values()],a=v[0],b=v[1]||a;return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:v[1]?Math.hypot(a.x-b.x,a.y-b.y):0}};
+function fbEnd(){if(!dr)return;const m=$('map'),k=dr.k,dx=dr.dx,dy=dr.dy,o=dr.o;dr=null;if(!m||MAP)return;const z=Math.max(3,Math.min(17,fb.Z+Math.round(Math.log2(k))));if(z==fb.Z&&Math.hypot(dx,dy)<6){const l=$('lay');if(l)l.style.transform='';return}
+const w=m.clientWidth,h=m.clientHeight,c=mp(fb.C[0],fb.C[1],fb.Z),gx=c[0]-w/2+o.x,gy=c[1]-h/2+o.y,f=Math.pow(2,z-fb.Z);fb.C=un(gx*f-(o.x+dx)+w/2,gy*f-(o.y+dy)+h/2,z);fb.Z=z;fbDraw()}
+function fbStart(){const r=$('map').getBoundingClientRect(),m=fbMid();dr={x:m.x,y:m.y,d:m.d,k:1,dx:0,dy:0,o:{x:m.x-r.left,y:m.y-r.top}}}
+document.addEventListener('pointerdown',function(e){if(MAP||!e.target.closest('#map')||e.target.closest('.zc'))return;if(fbP.size>1)return;if(fbP.size)fbEnd();fbP.set(e.pointerId,{x:e.clientX,y:e.clientY});if(fbP.size>1||!e.target.closest('.fbp'))fbStart()});
+addEventListener('pointermove',function(e){if(!dr||!fbP.has(e.pointerId))return;fbP.set(e.pointerId,{x:e.clientX,y:e.clientY});const m=fbMid(),l=$('lay');dr.dx=m.x-dr.x;dr.dy=m.y-dr.y;dr.k=dr.d?Math.max(.125,Math.min(8,m.d/dr.d)):1;if(l){l.style.transformOrigin=dr.o.x+'px '+dr.o.y+'px';l.style.transform='translate('+dr.dx+'px,'+dr.dy+'px) scale('+dr.k+')'}});
+['pointerup','pointercancel'].forEach(function(t){addEventListener(t,function(e){if(!fbP.delete(e.pointerId))return;fbEnd();if(fbP.size&&!MAP&&$('map'))fbStart()})});
+/* en iPhone el gesto de ampliar es del mapa, no de la pagina entera */
+['gesturestart','gesturechange'].forEach(function(t){document.addEventListener(t,function(e){if($('map')&&tab=='mapa'&&!page&&e.target.closest&&e.target.closest('#view'))e.preventDefault()},{passive:false})});
 addEventListener('resize',function(){if(tab=='mapa'&&!page&&!MAP)fbDraw()});
 /* ---- tablón de noticias ---- */
 const feed=()=>[...S.news].sort((x,y)=>y.ts-x.ts).map(n=>({k:n.c,t:n.t,x:n.x.slice(0,110)}));
@@ -1360,7 +1369,12 @@ let mapF=false;
 function vMapa(){return `<div id="map"></div><div class="alnote" id="alnote" hidden></div><div class="mt${mapF?' open':''}">${vsw()}<div class="mf"><button class="chip mfb" data-a="mft" aria-expanded="${mapF}" aria-controls="rg">${mapF?'Cerrar filtros':'Filtros'}</button><button class="chip altg${alojOn?' on':''}" data-a="altg" aria-pressed="${alojOn}">${HOUSE} Dónde dormir</button>${atPins?`<button class="chip" data-a="atclr">Quitar sitios de Atlas</button>`:''}</div><div class="mf" id="rg">${regChips()}</div><div class="mf"><input id="q" placeholder="Buscar prueba o municipio" value="${esc(q)}" aria-label="Buscar">${fsel('sport',SPP,sport)}${fsel('dfil',DFP,dfil)}</div></div><div class="mcnt" id="mcnt"></div>`}
 const MESC=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
 const cardH=e=>{const d=new Date(e.dt+'T00:00'),im=realImg(e.img),ph=im?'':phImg(e);return `<article class="card ev rc" data-a="ev" data-v="${e.id}" tabindex="0" role="link" aria-label="${esc(e.nm)}"><div class="cv${im?'':' nimg '+spc(e.sp)}" style="background-image:url('${im?esc(e.img):ph}')"><span class="db"><b>${d.getDate()}</b><span>${MESC[d.getMonth()]}</span></span><span class="spl">${esc(e.fmt&&e.fmt!=e.sp?e.sp+' · '+e.fmt:e.sp)}</span>${isFeat(e)?'<span class="ftb">Destacada</span>':''}${favBtn(e)}</div><div class="cx"><h3>${esc(e.nm)}</h3><p class="mm2">${esc(e.loc?e.loc+', ':'')}${esc(e.pv)}${e.hora?' · '+esc(e.hora):''}</p><div class="tg">${cdLive(e)}</div><div class="tg">${e.fed&&e.fed!='Por confirmar'?`<span class="tag g">${esc(e.fed)}</span>`:''}${e.ofi&&e.ofi!='Por confirmar'?`<span class="tag g">${esc(e.ofi)}</span>`:''}${inCal(e)?'<span class="tag" style="background:var(--green);color:#fff">Participas</span>':''}${e.dist?'<span class="m" style="font-size:13px">'+esc(e.dist)+'</span>':''}</div>${e.verified===false?'<p class="cnf">Datos por confirmar</p>':''}</div></article>`};
-function listHtml(){if(!loaded&&!loadErr)return '<div class="sk"></div>'.repeat(5);const l=sorted();if(!l.length)return empty('No hay competiciones con estos filtros','Prueba a quitar algún filtro o a cambiar a «Toda España».');if(ord!='fecha')return l.map(cardH).join('');let m='',h='';l.forEach(e=>{const k=e.dt.slice(0,7);if(k!=m){m=k;h+='<div class="mh">'+new Date(e.dt+'T00:00').toLocaleDateString(LOC(),{month:'long',year:'numeric'})+'</div>'}h+=cardH(e)});return h}
+function listHtml(){if(!loaded&&!loadErr)return '<div class="sk"></div>'.repeat(5);const l=sorted();if(!l.length)return empty('No hay competiciones con estos filtros','Prueba a quitar algún filtro o a cambiar a «Toda España».');return listPart(l,0,lstN)+(l.length>lstN?'<button class="btn g lsm" id="lsm" data-a="lsm">Ver más pruebas</button>':'')}
+/* la lista se pinta por tramos: con mas de mil pruebas, de golpe se atasca el movil */
+let lstN=48,lstO=null;
+function listPart(l,a,b){let m=a?l[a-1].dt.slice(0,7):'',h='';l.slice(a,b).forEach(e=>{const k=e.dt.slice(0,7);if(ord=='fecha'&&k!=m){m=k;h+='<div class="mh">'+new Date(e.dt+'T00:00').toLocaleDateString(LOC(),{month:'long',year:'numeric'})+'</div>'}h+=cardH(e)});return h}
+function listMore(){const b=$('lsm');if(!b)return;const l=sorted(),a=lstN;lstN+=48;b.insertAdjacentHTML('beforebegin',listPart(l,a,lstN));tickCd();if(l.length<=lstN)b.remove();else listWatch()}
+function listWatch(){if(lstO)lstO.disconnect();const b=$('lsm');if(!b||!window.IntersectionObserver)return;lstO=new IntersectionObserver(function(x){if(x.some(y=>y.isIntersecting)){lstO.disconnect();listMore()}},{root:$('view'),rootMargin:'1400px 0px'});lstO.observe(b)}
 let dpOpen=false,dpY=new Date().getFullYear(),dpM=new Date().getMonth(),dpA='';
 const curY=()=>new Date().getFullYear();
 const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -2184,9 +2198,9 @@ var vw=$('view'),top=vw.scrollTop,V=page?({podio:vPodio,grp:vGrp,fd:vFd,pw:vPw,f
 var keep=(tab=='mapa'&&!page);if(!keep)killMap();var key=tab+'|'+(page?page.k+':'+(page.id||''):''),ent=key!==lastKey;lastKey=key;
 vw.innerHTML=V;$('modal').innerHTML=drawer?vDrawer():'';vw.classList.remove('enter');
 if(ent){[].forEach.call(vw.querySelectorAll('.pg>*'),function(el,i){el.style.setProperty('--i',Math.min(i,8))});[].forEach.call(vw.querySelectorAll('.ev'),function(el,i){el.style.setProperty('--i',Math.min(i,10))});vw.scrollTop=0;void vw.offsetWidth;vw.classList.add('enter')}else vw.scrollTop=top;
-if(keep)initMap();if(page&&page.k=='ev')startCd();tickCd();if(tab=='inicio'&&!page)initHero();else heroOff();revealInit()}
+if(keep)initMap();if(page&&page.k=='ev')startCd();tickCd();listWatch();if(tab=='inicio'&&!page)initHero();else heroOff();revealInit()}
 /* actualizaciones parciales: solo cambia la parte afectada */
-function updList(){put('lst',listHtml());var n=sorted().length,c=$('lcnt');if(c){var b=c.querySelector('b'),o=b?+b.dataset.n||0:0;if(b&&o!=n){b.dataset.n=n;tweenN(b,o,n);c.classList.remove('beat');void c.offsetWidth;c.classList.add('beat')}var sp=c.querySelector('span');if(sp)sp.textContent=n==1?'prueba':'pruebas'}var L=$('lst');if(L&&!RM()){var k=0;Array.prototype.forEach.call(L.children,function(x){if(k<10&&x.tagName=='ARTICLE'){x.style.setProperty('--i',k++);x.classList.add('ci')}})}var g=$('dpw');if(g)g.innerHTML=dpTrig();var pp=$('dpbox');if(pp&&dpOpen)pp.innerHTML=dpPanel()}
+function updList(){if($('view').scrollTop<600)lstN=48;put('lst',listHtml());listWatch();var n=sorted().length,c=$('lcnt');if(c){var b=c.querySelector('b'),o=b?+b.dataset.n||0:0;if(b&&o!=n){b.dataset.n=n;tweenN(b,o,n);c.classList.remove('beat');void c.offsetWidth;c.classList.add('beat')}var sp=c.querySelector('span');if(sp)sp.textContent=n==1?'prueba':'pruebas'}var L=$('lst');if(L&&!RM()){var k=0;Array.prototype.forEach.call(L.children,function(x){if(k<10&&x.tagName=='ARTICLE'){x.style.setProperty('--i',k++);x.classList.add('ci')}})}var g=$('dpw');if(g)g.innerHTML=dpTrig();var pp=$('dpbox');if(pp&&dpOpen)pp.innerHTML=dpPanel()}
 function tweenN(el,a,b){if(RM()){el.textContent=b;return}var t0=performance.now(),D=420;(function f(t){var k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=Math.round(a+(b-a)*e);if(k<1)requestAnimationFrame(f)})(t0)}
 function updFilters(){updList();put('df',dateUI())}
 function updRegion(){put('rg',regChips());put('rg2',regSeg())}
@@ -2271,6 +2285,7 @@ if(a=='drawer'){drawer=true;$('modal').innerHTML=vDrawer();return}
 if(a=='dclose'){drawer=false;$('modal').innerHTML='';return}
 if(a=='reply'){replyTo=v;updFicha();var ta=document.querySelector('#ff textarea');if(ta)ta.focus();return}
 if(a=='noreply'){replyTo=null;updFicha();return}
+if(a=='lsm'){listMore();return}
 if(a=='tgc'){showClosed=!showClosed;updFilters();if(tab=='mapa'&&!page)refreshMap();return}
 if(a=='nbt'){if(nbTab==v)return;nbTab=v;put('nth',ntHead());put('ntb',tk(),true);if(tab=='noticias'&&!page)render();return}
 if(a=='enrich'){var tot=0,left=1,wi=0,it2=0;b.classList.add('busy');try{while(left>0&&it2++<8){toast('Buscando imágenes… ('+tot+' encontradas)');var er=await api('/events/enrich',{method:'POST',staff:true,body:{}});tot+=er.found;left=er.left;wi=er.with_image;if(!er.processed)break}}finally{b.classList.remove('busy')}await loadEv();await loadStaff();toast(tot+' imágenes nuevas · '+wi+' pruebas con imagen'+(left?' · quedan '+left+' por revisar (pulsa otra vez)':''));render();return}
@@ -2569,12 +2584,17 @@ nav#nav button{position:relative;z-index:1;min-height:50px;padding:5px 0 4px;bor
 nav#nav button.on{color:var(--red2)}nav#nav button:active{transform:scale(.95)}nav#nav button:focus-visible{outline:3px solid var(--red2);outline-offset:-3px}
 #view>.pg,#view>.ap:last-child{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
 .toast,.ckn{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
-.mcnt{bottom:calc(80px + env(safe-area-inset-bottom,0px))}#map .mapboxgl-ctrl-bottom-right,#map .mapboxgl-ctrl-bottom-left{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+.mcnt{bottom:calc(80px + env(safe-area-inset-bottom,0px))}#map .mapboxgl-ctrl-bottom-right{bottom:calc(72px + env(safe-area-inset-bottom,0px))}#map .mapboxgl-ctrl-bottom-left{bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .zc,#map .mapboxgl-ctrl-top-right{bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
 }
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){nav#nav{background:var(--card)!important}}
 @media(prefers-reduced-transparency:reduce){nav#nav{background:var(--card)!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){nav#nav::after,nav#nav button{transition:none}}
+.lsm{grid-column:1/-1;width:auto;justify-self:center;margin:16px auto;min-height:44px}
+/* mapa: los huecos entre botones dejan pasar los dedos al mapa */
+.mt,.mt .mf,.mcnt,.mnote{pointer-events:none}.mt .vsw,.mt .mf>*{pointer-events:auto}
+#map .mapboxgl-canvas-container,#map .mapboxgl-canvas{touch-action:none}
+#map .mapboxgl-ctrl-group{border-radius:14px;overflow:hidden}#map .mapboxgl-ctrl-group button{width:44px;height:44px}
 /* mapa: en el movil los filtros van plegados */
 .mfb{display:none!important}
 @media(max-width:560px){.mfb{display:inline-flex!important;align-items:center}.mt:not(.open) .mf:nth-of-type(n+3){display:none}.mt .chip{min-height:40px}}
