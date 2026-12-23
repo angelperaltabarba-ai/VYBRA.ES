@@ -2202,7 +2202,7 @@ function put(id,html,fade){var el=$(id);if(!el)return false;el.innerHTML=html;ti
 function renderHead(){$('th').innerHTML=ic(document.documentElement.dataset.theme=='light'?'moon':'sun',20)}
 const secT=t=>t=='eventos'||t=='mapa'?'mapa':t=='mes'||t=='cal'?'mes':t;
 const secOf=()=>page?(page.k=='podio'||page.k=='grp'?'coach':page.k=='nw'?'noticias':page.k=='ev'||page.k=='fd'?(secT(tab)=='mes'?'mes':'mapa'):page.k=='auth'?'acc':''):secT(tab);
-const NAVT=[['inicio','home','Inicio'],['mapa','map','Mapa'],['mes','cal','Calendario'],['coach','flag','Coach'],['noticias','news','Noticias']];
+const NAVT=[['inicio','home','Inicio'],['mapa','pin','Pruebas'],['mes','cal','Calendario'],['coach','flag','Coach'],['noticias','news','Noticias']];
 const navB=t=>t=='coach'?'data-a="podio" data-v="temporada"':'data-a="tab" data-v="'+t+'"';
 function renderTl(){var el=$('tl'),c=secOf();if(el)el.innerHTML=NAVT.slice(1).map(function(t){return '<li><button class="'+(c==t[0]?'on':'')+'"'+(c==t[0]?' aria-current="page"':'')+' '+navB(t[0])+'>'+t[2]+'</button></li>'}).join('');var ab=$('acb');if(ab){ab.textContent=user?'Cuenta':'Entrar';ab.classList.toggle('on',c=='acc')}}
 function renderNav(){var n=$('nav'),c=secOf();n.setAttribute('aria-label','Secciones');n.innerHTML=NAVT.map(function(t){return '<button class="'+(c==t[0]?'on':'')+'"'+(c==t[0]?' aria-current="page"':'')+' '+navB(t[0])+'>'+ic(t[1],22)+'<span>'+t[2]+'</span></button>'}).join('');var ix=NAVT.findIndex(function(t){return t[0]==c});n.style.setProperty('--ix',Math.max(0,ix));n.classList.toggle('nosel',ix<0);renderTl()}
