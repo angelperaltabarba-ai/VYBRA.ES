@@ -97,7 +97,7 @@ def events_table(rows, lbl='tabla'):
         if official.startswith('http'):
             links.append(f'<a href="{E(official)}" rel="noopener" target="_blank">Web de la prueba</a>')
         links.append(f'<a href="{E(booking((r.get("loc") or r.get("pv") or "") + ", España", r["dt"], lbl))}" rel="sponsored noopener" target="_blank">Dormir cerca</a>')
-        h.append(f'<tr><td data-l="Fecha"><b>{E(fdate(r["dt"]))}</b><small>{E(DIAS[datetime.date.fromisoformat(r["dt"]).weekday()])}{E(hora)}</small></td>'
+        h.append(f'<tr><td data-l="Fecha"><b>{E(fdate(r["dt"]))}</b><small>{E(DIAS[datetime.date.fromisoformat(r["dt"]).weekday()])}{E(hora)}{" · Fecha estimada" if r.get("fecha_est") else ""}</small></td>'
                  f'<td data-l="Prueba"><b>{E(r["nm"])}</b><small>{E(r.get("sp") or "")}{(" · " + E(st)) if st else ""}</small></td>'
                  f'<td data-l="Lugar">{E(r.get("loc") or "")}<small>{E(r.get("pv") or "")}</small></td>'
                  f'<td data-l="Enlaces" class="lk">{" ".join(links)}</td></tr>')
