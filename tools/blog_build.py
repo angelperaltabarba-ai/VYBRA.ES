@@ -4,10 +4,13 @@
   blog/posts/*.md      artículos (cabecera --- clave: valor --- + markdown sencillo)
   blog/data/events.json calendario de pruebas (tools/fetch_events.py lo refresca)
 
-Salida: /blog/, /blog/<slug>/, /carreras/<provincia>/, sitemap.xml, robots.txt, rss.xml
+Salida: /blog/, /blog/<slug>/, /carreras/ (índice, provincias, comunidades, deportes y una página por prueba
+con información suficiente), sitemap.xml, robots.txt, rss.xml
+blog/data/pages.json guarda la dirección de cada prueba y la fecha real de cambio de cada página.
 Uso:   python3 tools/blog_build.py [--today AAAA-MM-DD]
 """
-import html, json, os, re, sys, unicodedata, datetime, urllib.parse
+import hashlib, html, json, math, os, re, shutil, sys, unicodedata, datetime, urllib.parse
+from zoneinfo import ZoneInfo
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SITE = 'https://vybra.eu'
@@ -47,6 +50,8 @@ def bkaid():
 
 
 BKAID = bkaid()
+AFF = bool(BKAID or re.search(r"const BKRED='[^']+';", open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()))
+AFFTXT = 'Los enlaces a Booking.com son de afiliado: si reservas, Vybra puede recibir una comisión sin coste extra para ti.' if AFF else 'Vybra no vende viajes: los precios y la reserva están en Booking.com.'
 
 
 def booking(place, day=None, label='blog'):
@@ -67,7 +72,31 @@ def load_events():
         rows = json.load(open(p, encoding='utf-8'))
     except OSError:
         return []
-    return [r for r in rows if r.get('dt') and r['dt'] >= TODAY and not r.get('closed')]
+    rows = [r for r in rows if r.get('dt') and r['dt'] >= TODAY and not r.get('closed')]
+    for r in rows:
+        r['nm'] = nice(r['nm'])
+        r['loc'] = re.sub(r'^(.+?) \((El|La|Los|Las|L.|Els|Les|O|A|Os|As)\)$', r'\2 \1', r.get('loc') or '')
+    return rows
+
+
+KEEP = {'BTT', 'MTB', 'XC', 'XCO', 'XCM', 'KV', 'CXM', 'UCI', 'GP', 'CX', 'RACC', 'CNC', 'HYROX', 'DEKA', 'UD', 'CD', 'CP', 'CEE', 'AMPA', 'ONG', 'ELA', 'RFEA', 'RFEC', 'KB', 'FEDME', 'ATHX', 'BMX', 'OCR'}
+LOWER = {'de', 'del', 'la', 'las', 'el', 'los', 'y', 'e', 'en', 'a', 'al', 'por', 'para', 'con', 'contra', 'i', 'les', 'els', 'dels', 'do', 'da'}
+
+
+def nice(t):
+    """Nombres escritos en mayúsculas, legibles. No cambia ninguna palabra."""
+    t = re.sub(r'\s+', ' ', html.unescape(html.unescape(t or ''))).strip()
+    ls = [c for c in t if c.isalpha()]
+    if not ls or sum(c.isupper() for c in ls) / len(ls) < .7:
+        return t
+
+    def w(m):
+        x = m.group(0)
+        if x.upper() in KEEP or re.fullmatch(r'[IVXL]+', x) or re.fullmatch(r'\d+K', x):
+            return x
+        low = x.lower()
+        return low if low in LOWER and m.start() and t[m.start() - 1] != '“' else low[:1].upper() + low[1:]
+    return re.sub(r"[^\W_]+", w, t)
 
 
 EVENTS = load_events()
@@ -85,6 +114,9 @@ def dedupe(rows):
     return out
 
 
+PATHS = {}  # id de la prueba -> dirección de su página (se rellena en plan_races)
+
+
 def events_table(rows, lbl='tabla'):
     if not rows:
         return '<p class="note">Ahora mismo no hay pruebas que cumplan este criterio en el calendario de Vybra.</p>'
@@ -93,12 +125,13 @@ def events_table(rows, lbl='tabla'):
         st = {'abierta': 'Inscripción abierta', 'cerrada': 'Inscripción cerrada', 'agotada': 'Agotada'}.get(r.get('reg_state') or '', '')
         hora = (' · ' + r['hora']) if r.get('hora') else ''
         official = r.get('reg_url') or r.get('url') or ''
-        links = [f'<a href="/?e={E(urllib.parse.quote(r["id"]))}">Ficha en Vybra</a>']
+        own = PATHS.get(r['id'])
+        links = [f'<a href="{own}">Ver la prueba</a>' if own else f'<a href="/#c={E(urllib.parse.quote(r["id"]))}">Ficha en Vybra</a>']
         if official.startswith('http'):
             links.append(f'<a href="{E(official)}" rel="noopener" target="_blank">Web de la prueba</a>')
         links.append(f'<a href="{E(booking((r.get("loc") or r.get("pv") or "") + ", España", r["dt"], lbl))}" rel="sponsored noopener" target="_blank">Dormir cerca</a>')
         h.append(f'<tr><td data-l="Fecha"><b>{E(fdate(r["dt"]))}</b><small>{E(DIAS[datetime.date.fromisoformat(r["dt"]).weekday()])}{E(hora)}{" · Fecha estimada" if r.get("fecha_est") else ""}</small></td>'
-                 f'<td data-l="Prueba"><b>{E(r["nm"])}</b><small>{E(r.get("sp") or "")}{(" · " + E(st)) if st else ""}</small></td>'
+                 f'<td data-l="Prueba"><b>{E(r["nm"])}</b><small>{(E(r["dist"]) + " · ") if r.get("dist") else ""}{E(r.get("sp") or "")}{(" · " + E(st)) if st else ""}</small></td>'
                  f'<td data-l="Lugar">{E(r.get("loc") or "")}<small>{E(r.get("pv") or "")}</small></td>'
                  f'<td data-l="Enlaces" class="lk">{" ".join(links)}</td></tr>')
     h.append('</tbody></table></div>')
@@ -242,13 +275,19 @@ td small{display:block;color:var(--mu);font-size:13px;line-height:1.4;margin-top
 @media(hover:hover){.card:hover{border-color:var(--ac)}}
 .card h2,.card h3{margin:.55em 0 .3em;font-size:20px}.card p{color:var(--mu);font-size:15px;margin:0}
 .ft{max-width:1040px;margin:0 auto;border-top:1px solid var(--ln);padding:22px 0 40px;color:var(--mu);font-size:14px}.ft a{color:var(--mu)}
+.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:18px;overflow:hidden;margin:22px 0}.fx>div{background:var(--bg);padding:16px 18px}.fx dt{color:var(--mu);font-size:14px}.fx dd{margin:2px 0 0;font:700 18px/1.3 'Cabinet Grotesk',sans-serif;overflow-wrap:anywhere}.fx dd small{display:block;font:400 14px/1.4 'Cabinet Grotesk',sans-serif;color:var(--mu)}
+.ac{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.btn.gh{background:none;color:var(--fg);box-shadow:inset 0 0 0 1px var(--ln)}
+.lks{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:14px 0;list-style:none}.lks a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid var(--ln);border-radius:99px;color:var(--fg);text-decoration:none;font-weight:600;font-size:15px}.lks a:hover{border-color:var(--ac)}.lks small{color:var(--mu)}
 @media(max-width:640px){table.evt thead{display:none}table.evt,table.evt tbody,table.evt tr,table.evt td{display:block;width:100%}table.evt tr{padding:12px 4px;border-bottom:1px solid var(--ln)}table.evt td{border:0;padding:3px 12px}td.lk a{display:inline-block;margin-right:12px}td.lk{white-space:normal}}
 """
 
 
+CSSV = hashlib.sha1(CSS.encode()).hexdigest()[:8]
+
+
 def page(title, desc, path, body, kind='website', ld=None, robots=None, img=None, wide=False, published=None, modified=None):
     url = SITE + path
-    img = img or SITE + '/img/logo/vybra-wordmark.svg'
+    img = img or SITE + '/img/og.png'
     ldj = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     og_time = (f'<meta property="article:published_time" content="{published}">' if published else '') + (f'<meta property="article:modified_time" content="{modified}">' if modified else '')
     return f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -258,11 +297,11 @@ def page(title, desc, path, body, kind='website', ld=None, robots=None, img=None
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{E(img)}">
 <link rel="icon" href="/img/logo/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Blog de Vybra" href="/rss.xml">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap">
-<style>{CSS}</style>{ldj}</head><body>
-<header class="hd"><a class="lg" href="/"><img src="/img/logo/favicon.svg" alt="" width="32" height="32">Vybra</a><nav class="nv" aria-label="Principal"><a href="/">Calendario</a><a href="/carreras/andalucia/">Andalucía</a><a href="/blog/">Blog</a></nav></header>
+<link rel="stylesheet" href="/carreras/seo.css?v={CSSV}">{ldj}</head><body>
+<header class="hd"><a class="lg" href="/"><img src="/img/logo/favicon.svg" alt="" width="32" height="32">Vybra</a><nav class="nv" aria-label="Principal"><a href="/carreras/">Carreras</a><a href="/carreras/andalucia/">Andalucía</a><a href="/blog/">Blog</a></nav></header>
 <main{' class="wide"' if wide else ''}>{body}</main>
 <footer class="ft"><p><strong>Vybra</strong> · Conecta con el deporte. Calendario de carreras de España, Portugal y Andorra. <a href="/">Abrir Vybra</a> · <a href="/blog/">Blog</a> · <a href="/rss.xml">RSS</a></p>
-<p>Enlaces de alojamiento: Booking.com, con enlace de afiliado. Si reservas, Vybra puede recibir una comisión sin coste extra para ti.</p></footer></body></html>'''
+<p>{AFFTXT}</p></footer></body></html>'''
 
 
 def write(path, content):
@@ -312,7 +351,7 @@ def build_posts():
               {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
                   {'@type': 'ListItem', 'position': 1, 'name': 'Vybra', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'Blog', 'item': SITE + '/blog/'},
                   {'@type': 'ListItem', 'position': 3, 'name': p['title'], 'item': SITE + path}]}]
-        write(path, page(p['title'] + ' · Vybra', p['description'], path, art, 'article', ld, published=p['date'], modified=mod))
+        write(path, page(fit(p['title'] + ' · Vybra', p['title']), p['description'], path, art, 'article', ld, published=p['date'], modified=mod))
     cards = ''.join(f'<a class="card" href="/blog/{p["slug"]}/"><span class="tag">{E(p.get("category", "Guías"))}</span><h2>{E(p["title"])}</h2><p>{E(p["description"])}</p></a>' for p in posts)
     idx = ('<h1>Blog de Vybra</h1><p class="lead">Guías, calendarios y consejos para correr, pedalear y competir. Con datos del calendario de Vybra.</p>'
            f'<div class="grid">{cards}</div>')
@@ -321,43 +360,286 @@ def build_posts():
     return posts
 
 
-# ---------- páginas de carreras por provincia ----------
-def build_places():
-    made = []
-    groups = {'andalucia': ('Andalucía', [r for r in EVENTS if r.get('region') == 'Andalucía'])}
-    for pv in AND_PV:
-        groups[slugify(pv)] = (pv, [r for r in EVENTS if r.get('pv') == pv])
-    for slug, (name, rows) in groups.items():
-        rows = dedupe(rows)
-        if not rows:
+# ---------- páginas de carreras ----------
+PJ = os.path.join(ROOT, 'blog', 'data', 'pages.json')
+try:
+    PAGES = json.load(open(PJ, encoding='utf-8'))
+except (OSError, ValueError):
+    PAGES = {}
+KID = re.compile(r'menores|escolar|infantil|juegos municipales|alfakids|\bcadete|juvenil|benjam|alev[ií]n|sub-?1\d', re.I)
+IMG = {'Atletismo': 'atletismo-1', 'Trail': 'trail-1', 'BTT': 'btt-1', 'Ciclismo': 'ciclismo-1', 'Triatlón': 'triatlon-1', 'CrossFit': 'crossfit-1', 'Hybrid Race': 'hybridrace-1', 'Marcha': 'marcha-1', 'Natación': 'natacion-1'}
+
+
+def known(v):
+    return bool(v) and v != 'Por confirmar'
+
+
+def richness(r):
+    """Cuántos datos propios tiene la prueba. Con menos de 3 no se crea página: sería casi vacía."""
+    return sum([bool(re.search(r'\d', r.get('dist') or '')) or r.get('dist') in ('Sprint', 'Olímpico'), bool(r.get('reg_url')), bool(r.get('hora')),
+                bool(r.get('cierre') or r.get('reg_open')), r.get('reg_state') in ('abierta', 'cerrada', 'agotada'), known(r.get('org')), len(r.get('ds') or '') > 70])
+
+
+def plan_races():
+    """Decide qué pruebas tienen página. La dirección de una prueba no cambia nunca aunque cambie su nombre."""
+    old = {v['id']: k for k, v in PAGES.items() if v.get('id')}
+    used = set(PAGES)
+    out, grp = [], {}
+    for r in sorted(dedupe(EVENTS), key=lambda r: (r['id'] not in old, -richness(r))):
+        # la misma prueba partida en una ficha por distancia: una sola página, y las demás se enlazan desde ella
+        g = (r['dt'], slugify(r.get('loc')), urllib.parse.urlsplit(r.get('reg_url') or r.get('org_web') or r['id']).netloc or r['id'])
+        if g in grp and r['id'] not in old and not re.search(r'sportmaniacs|atletismosalmantino|rockthesport|orycron|dorsal', g[2]):
             continue
-        month = rows[0]['dt'][:7]
-        nxt = rows[0]
-        n_open = sum(1 for r in rows if r.get('reg_state') == 'abierta')
-        shown = rows[:60]
-        intro = (f'<p class="lead">Calendario de carreras y pruebas deportivas en {E(name)} con datos de Vybra a fecha de {E(fdate_y(TODAY))}: '
-                 f'{len(rows)} {"prueba" if len(rows) == 1 else "pruebas"} por delante'
-                 f'{f", {n_open} con la inscripción abierta" if n_open else ""}. La próxima es <strong>{E(nxt["nm"])}</strong> ({E(fdate(nxt["dt"]))}, {E(nxt.get("loc") or name)}).</p>')
-        body = (f'<nav class="meta" aria-label="Ruta"><a href="/">Vybra</a> › <a href="/carreras/andalucia/">Carreras</a> › <span>{E(name)}</span></nav>'
-                f'<h1>Carreras en {E(name)}</h1>{intro}{events_table(shown, "carreras-" + slug)}'
-                f'<aside class="cta"><div><b>Avisos de inscripción y mapa</b><span>Filtra por deporte y distancia, guarda pruebas y recibe avisos de Vybra.</span></div><a class="btn" href="/">Abrir el calendario</a></aside>'
-                f'<h2>Otras provincias</h2><p>{" · ".join(f"<a href=\"/carreras/{slugify(x)}/\">{E(x)}</a>" for x in ["Andalucía"] + AND_PV if slugify(x) != slug and slugify(x) in groups and dedupe(groups[slugify(x)][1]))}</p>'
-                f'<p class="note">Datos de Vybra a {E(fdate_y(TODAY))}. Las fechas, horarios y plazos los fija cada organizador: confirma en su web oficial. Los enlaces a Booking.com son de afiliado.</p>')
-        title = f'Carreras en {name}: calendario de pruebas {datetime.date.fromisoformat(TODAY).year}'
-        desc = f'{len(rows)} carreras y pruebas deportivas en {name} con fecha, lugar y enlace a la inscripción. Próxima: {nxt["nm"]} ({fdate(nxt["dt"])}).'
-        ld = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': f'Carreras en {name}', 'itemListElement': [
-            {'@type': 'ListItem', 'position': i + 1, 'item': {'@type': 'SportsEvent', 'name': r['nm'], 'startDate': r['dt'],
-                                                                'location': {'@type': 'Place', 'name': r.get('loc') or name, 'address': {'@type': 'PostalAddress', 'addressRegion': r.get('pv') or name, 'addressCountry': 'ES'}}}} for i, r in enumerate(shown[:30])]}]
-        path = f'/carreras/{slug}/'
-        write(path, page(title + ' · Vybra', desc, path, body, ld=ld, wide=True, robots=None if len(rows) >= 3 else 'noindex,follow'))
-        made.append((path, len(rows) >= 3))
+        keep = r['id'] in old
+        if not r.get('loc') or r.get('fecha_est') or KID.search(r['nm']) or (richness(r) < 3 and not keep):
+            continue
+        path = old.get(r['id'])
+        if not path:
+            y = r['dt'][:4]
+            sl = slugify(re.sub(r'\b20\d\d\b', '', r['nm']))[:60].strip('-') + '-' + y
+            path = f'/carreras/{slugify(r["pv"])}/{sl}/'
+            n = 2
+            while path in used:
+                path = f'/carreras/{slugify(r["pv"])}/{sl}-{n}/'; n += 1
+        used.add(path)
+        grp[g] = path
+        PATHS[r['id']] = path
+        out.append((path, r))
+    return out
+
+
+def km(a, b):
+    try:
+        la, lo, lb, lp = (math.radians(float(x)) for x in (a['lat'], a['lon'], b['lat'], b['lon']))
+    except (KeyError, TypeError, ValueError):
+        return None
+    return 12742 * math.asin(math.sqrt(math.sin((lb - la) / 2) ** 2 + math.cos(la) * math.cos(lb) * math.sin((lp - lo) / 2) ** 2))
+
+
+def crumbs(*it):
+    return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + u} for i, (n, u) in enumerate(it)]}
+
+
+def save(path, content, meta=None, index=True):
+    """Escribe solo si cambia, y guarda la fecha real del último cambio para el sitemap."""
+    h = hashlib.sha1(content.replace(CSSV, '').encode()).hexdigest()[:12]
+    o = PAGES.get(path) or {}
+    d = o['d'] if o.get('h') == h else TODAY
+    PAGES[path] = dict(meta or {}, h=h, d=d, i=index)
+    write(path, content)
+
+
+def ev_ld(r, path=None):
+    tz = 'Atlantic/Canary' if r.get('pv') in ('Las Palmas', 'Santa Cruz de Tenerife') else 'Europe/Lisbon' if r.get('country') == 'PT' else 'Europe/Madrid'
+    start = r['dt']
+    if re.fullmatch(r'\d\d:\d\d', r.get('hora') or ''):
+        start = datetime.datetime.fromisoformat(f'{r["dt"]}T{r["hora"]}').replace(tzinfo=ZoneInfo(tz)).isoformat()
+    x = {'@type': 'SportsEvent', 'name': r['nm'], 'startDate': start, 'eventStatus': 'https://schema.org/EventScheduled',
+         'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+         'location': {'@type': 'Place', 'name': r.get('loc') or r.get('pv'), 'address': {'@type': 'PostalAddress', 'addressLocality': r.get('loc') or '', 'addressRegion': r.get('pv') or '', 'addressCountry': r.get('country') or 'ES'}}}
+    if r.get('sp') and r['sp'] != 'Otros':
+        x['sport'] = r['sp']
+    if known(r.get('org')):
+        x['organizer'] = {'@type': 'Organization', 'name': r['org']}
+        if (r.get('org_web') or '').startswith('http'):
+            x['organizer']['url'] = r['org_web']
+    if path:
+        x['url'] = SITE + path
+    return x
+
+
+def fit(*opts, n=60):
+    return next((o for o in opts if len(o) <= n), opts[-1])
+
+
+def build_race(path, r):
+    y, pv, loc = r['dt'][:4], r['pv'], r['loc']
+    nm, pvs = r['nm'], '/carreras/' + slugify(pv) + '/'
+    if pvs not in PAGES:
+        pvs = '/carreras/'
+    full = nm if y in nm else f'{nm} {y}'
+    st = r.get('reg_state')
+    off = r.get('reg_url') or r.get('url') or r.get('org_web') or ''
+    fx = [('Fecha', E(fdate_y(r['dt'])) + f'<small>{E(DIAS[datetime.date.fromisoformat(r["dt"]).weekday()].capitalize())}</small>')]
+    if r.get('hora'):
+        fx.append(('Hora de salida', E(r['hora'])))
+    fx.append(('Lugar', E(loc) + (f'<small>{E(pv)}</small>' if pv != loc else '')))
+    if r.get('dist'):
+        fx.append(('Distancias' if '·' in r['dist'] else 'Distancia' if re.search(r'\d', r['dist']) else 'Modalidad', E(r['dist'])))
+    fx.append(('Deporte', E(r['sp']) + (f'<small>{E(r["fmt"])}</small>' if r.get('fmt') and r['fmt'] != r['sp'] else '')))
+    if st in ('abierta', 'cerrada', 'agotada') or r.get('cierre') or r.get('reg_open'):
+        a = {'abierta': 'Abierta', 'cerrada': 'Cerrada', 'agotada': 'Agotada'}.get(st) or ('Abre el ' + fdate(r['reg_open']) if r.get('reg_open') and r['reg_open'] > TODAY else 'Cierra el ' + fdate(r['cierre']) if r.get('cierre') and r['cierre'] >= TODAY else 'Consulta la web oficial')
+        ex = ' · '.join(x for x in ((('Abrió' if r['reg_open'] <= TODAY else 'Abre') + f' el {fdate(r["reg_open"])}') if r.get('reg_open') and not a.startswith('Abre ') else '', f'Cierra el {fdate(r["cierre"])}' if r.get('cierre') and not a.startswith('Cierra') else '') if x)
+        fx.append(('Inscripción', E(a) + (f'<small>{E(ex)}</small>' if ex else '')))
+    if known(r.get('org')):
+        fx.append(('Organiza', E(r['org'])))
+    if r.get('pr'):
+        fx.append(('Precio', E(str(r['pr']).replace('.0', '').replace('.', ',')) + ' €'))
+    bits = [f'{E(nm)} se celebra el {E(fdate(r["dt"], True))} de {y} en {E(loc)}' + (f' ({E(pv)})' if pv != loc else '') + (f', con salida a las {E(r["hora"])}' if r.get('hora') else '') + '.']
+    if r.get('dist') and re.search(r'\d', r['dist']):
+        bits.append(('Hay que elegir entre ' + E(r['dist'].replace(' · ', ', ')) if '·' in r['dist'] else 'El recorrido es de ' + E(r['dist'][:1].lower() + r['dist'][1:]) if r['dist'].startswith('Entre') is False else 'El recorrido tiene entre ' + E(r['dist'][6:])) + '.')
+    if st == 'abierta':
+        bits.append('La inscripción está abierta' + (f' hasta el {E(fdate(r["cierre"]))}' if r.get('cierre') and r['cierre'] >= TODAY else '') + '.')
+    elif st == 'agotada':
+        bits.append('Las plazas están agotadas.')
+    elif st == 'cerrada':
+        bits.append('La inscripción está cerrada.')
+    ds = (r.get('ds') or '').strip()
+    near = []
+    for q in EVENTS:
+        twin = q['dt'] == r['dt'] and q.get('loc') == r['loc']
+        if q['id'] == r['id'] or (q['id'] not in PATHS and not twin) or abs((datetime.date.fromisoformat(q['dt']) - datetime.date.fromisoformat(r['dt'])).days) > 60:
+            continue
+        d = km(r, q)
+        if d is not None and d <= 80:
+            near.append((d, q))
+    near = [q for d, q in sorted(near, key=lambda x: (x[1]['sp'] != r['sp'], x[0]))[:6]]
+    near.sort(key=lambda q: q['dt'])
+    sps = SPORTS.get(r['sp'])
+    body = (f'<nav class="meta" aria-label="Ruta"><a href="/carreras/">Carreras</a> › {f'<a href="{pvs}">{E(pv)}</a> › ' if pvs != '/carreras/' else ''}<span>{E(nm)}</span></nav>'
+            f'<h1>{E(full)}</h1><p class="lead">{" ".join(bits)}</p>'
+            f'<div class="ac">' + (f'<a class="btn" href="{E(off)}" rel="noopener" target="_blank">{"Ir a la inscripción" if r.get("reg_url") else "Ver la web de la prueba"}</a>' if off.startswith('http') else '') +
+            f'<a class="btn gh" href="/#c={E(urllib.parse.quote(r["id"]))}">Abrir en Vybra</a></div>'
+            f'<dl class="fx">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in fx)}</dl>'
+            + (f'<h2>Sobre la prueba</h2>' + ''.join(f'<p>{E(x)}</p>' for x in re.split(r'\n+', ds) if x.strip()) if len(ds) > 70 else '') +
+            f'<h2>Cómo llegar y dónde dormir</h2><p>La prueba es en {E(loc)}. Si vienes de lejos, busca alojamiento para la noche del {E(fdate((datetime.date.fromisoformat(r["dt"]) - datetime.timedelta(days=1)).isoformat()))}. En Vybra también puedes ver quién comparte coche.</p>'
+            f'<ul class="lks"><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination={E(urllib.parse.quote(loc + ", " + pv))}" rel="noopener" target="_blank">Ruta en Google Maps</a></li><li><a href="{E(booking(loc + ", " + ("Portugal" if r.get("country") == "PT" else "Andorra" if r.get("country") == "AD" else "España"), r["dt"], "pag-" + r["id"][:24]))}" rel="sponsored noopener" target="_blank">Alojamientos en {E(loc)}</a></li></ul>'
+            + (f'<h2>Otras carreras cerca de {E(loc)}</h2>{events_table(near, "cerca")}' if near else '') +
+            f'<ul class="lks"><li><a href="{pvs}">Carreras en {E(pv) if pvs != "/carreras/" else "España"}</a></li>' + (f'<li><a href="/carreras/{sps[0]}/">{E(sps[1])} en España</a></li>' if sps else '') + '</ul>'
+            '<p class="note">La fecha, el horario y las plazas los fija la organización: confírmalos en su web antes de inscribirte. ¿Hay algo mal? <a href="/#p=organizadores">Avísanos y lo corregimos</a>.</p>')
+    has = ['fecha'] + (['distancias'] if re.search(r'\d', r.get('dist') or '') else []) + (['inscripción'] if r.get('reg_url') or st else ['lugar'])
+    suf = ', '.join(has[:-1]) + (' e ' if has[-1].startswith('i') else ' y ') + has[-1]
+    title = fit(f'{full}: {suf} · Vybra', f'{full}: {suf}', f'{full} · Vybra', full, full[:58].rsplit(' ', 1)[0] + '…')
+    desc = f'{fdate(r["dt"]).capitalize()} de {y} en {loc}' + (f' ({pv})' if pv != loc else '') + '.' + (f' {r["dist"]}.' if r.get('dist') else '') + (' Inscripción abierta.' if st == 'abierta' else '')
+    for more in (' Consulta la hora, el recorrido y cómo inscribirte.' if r.get('hora') else ' Datos de la prueba y enlace a la inscripción.' if r.get('reg_url') else ' Datos de la prueba y enlace a su web.', ' Cómo llegar, dónde dormir y otras carreras cerca.'):
+        if len(desc + more) <= 155:
+            desc += more
+    img = IMG.get(r['sp'])
+    img = f'{SITE}/img/dep/{img}.jpg' if img and os.path.isfile(os.path.join(ROOT, 'img', 'dep', img + '.jpg')) else None
+    ld = [dict({'@context': 'https://schema.org'}, **ev_ld(r, path), description=desc), crumbs(*([('Carreras', '/carreras/')] + ([(pv, pvs)] if pvs != '/carreras/' else []) + [(nm, path)]))]
+    save(path, page(title, desc, path, body, ld=ld, img=img), {'id': r['id'], 'nm': nm, 'dt': r['dt'], 'pv': pv, 'loc': loc})
+
+
+def retire(live):
+    """Pruebas ya celebradas o retiradas: la dirección sigue respondiendo un tiempo, fuera de Google, y después se borra."""
+    lim = (datetime.date.fromisoformat(TODAY) - datetime.timedelta(days=120)).isoformat()
+    for path, v in list(PAGES.items()):
+        if not v.get('id') or path in live:
+            continue
+        if v['dt'] < lim or (v.get('x') or TODAY) < lim:
+            shutil.rmtree(os.path.join(ROOT, path.strip('/')), ignore_errors=True)
+            del PAGES[path]
+            continue
+        past = v['dt'] < TODAY
+        pvs = '/carreras/' + slugify(v['pv']) + '/'
+        t = f'{v["nm"]}: edición celebrada' if past else f'{v["nm"]}: ya no está en el calendario'
+        body = (f'<h1>{E(v["nm"])}</h1><p class="lead">' + (f'Esta edición se celebró el {E(fdate_y(v["dt"]))} en {E(v["loc"])}. Cuando haya fecha para la próxima, la publicaremos en el calendario.' if past else 'Hemos retirado esta prueba del calendario. Consulta la web de la organización.') +
+                f'</p><div class="ac"><a class="btn" href="{pvs if pvs in live else "/carreras/"}">Próximas carreras en {E(v["pv"]) if pvs in live else "España"}</a></div>')
+        save(path, page(t, t + '.', path, body, robots='noindex,follow'), {k: v[k] for k in ('id', 'nm', 'dt', 'pv', 'loc')} | {'x': v.get('x') or TODAY}, index=False)
+
+
+SPORTS = {'Atletismo': ('atletismo', 'Carreras populares y atletismo'), 'Trail': ('trail', 'Trail y carreras de montaña'), 'BTT': ('btt', 'Pruebas de BTT'),
+          'Ciclismo': ('ciclismo', 'Marchas y pruebas de ciclismo'), 'Triatlón': ('triatlon', 'Triatlones y duatlones'), 'Hybrid Race': ('hybrid-race', 'HYROX, DEKA y carreras híbridas'), 'CrossFit': ('crossfit', 'Competiciones de CrossFit')}
+
+
+def by_month(rows, lbl, cap):
+    h, n, cur = [], 0, None
+    for r in rows:
+        if n >= cap:
+            break
+        m = r['dt'][:7]
+        if m != cur:
+            cur = m
+            left = cap - n
+            g = [x for x in rows if x['dt'][:7] == m][:left]
+            h.append(f'<h2 id="{MESES[int(m[5:]) - 1]}-{m[:4]}">{MESES[int(m[5:]) - 1].capitalize()} de {m[:4]}</h2>' + events_table(g, lbl))
+            n += len(g)
+    if len(rows) > n:
+        h.append(f'<p>Hay {len(rows) - n} pruebas más en estas fechas y las siguientes. <a href="/">Míralas en el mapa de Vybra</a>.</p>')
+    return ''.join(h)
+
+
+def chips(L):
+    return '<ul class="lks">' + ''.join(f'<li><a href="{u}">{E(n)} <small>{c}</small></a></li>' for n, u, c in L) + '</ul>'
+
+
+def build_places():
+    """Provincias, comunidades y deportes con al menos 5 pruebas (3 en Andalucía, que ya existían)."""
+    rows = dedupe(EVENTS)
+    es = [r for r in rows if (r.get('country') or 'ES') == 'ES']
+    G = {}
+    for r in es:
+        G.setdefault(('pv', r['pv']), []).append(r)
+        if r.get('region'):
+            G.setdefault(('region', r['region']), []).append(r)
+        if r['sp'] in SPORTS:
+            G.setdefault(('sp', r['sp']), []).append(r)
+    ok = {}
+    for (k, n), L in G.items():
+        if k == 'region' and ('pv', n) in G:
+            continue  # comunidades de una sola provincia: una única página
+        if len(L) >= (3 if n in AND_PV + ['Andalucía'] else 5):
+            ok[(k, n)] = '/carreras/' + (SPORTS[n][0] if k == 'sp' else slugify(n)) + '/'
+    reg = {r['pv']: r.get('region') for r in es}
+    made = set()
+
+    def lst(k, f=lambda n: True):
+        return sorted(((SPORTS[n][1] if k == 'sp' else n, u, len(G[(k, n)])) for (kk, n), u in ok.items() if kk == k and f(n)), key=lambda x: slugify(x[0]))
+    yr = lambda L: max({r['dt'][:4] for r in L}, key=lambda y: sum(r['dt'][:4] == y for r in L))  # el año con más pruebas
+    for (k, n), path in ok.items():
+        L = G[(k, n)]
+        nx = L[0]
+        ab = sum(r.get('reg_state') == 'abierta' for r in L)
+        cnt = {}
+        for r in L:
+            cnt[r['sp']] = cnt.get(r['sp'], 0) + 1
+        top = sorted(cnt.items(), key=lambda x: -x[1])
+        lead = f'{len(L)} pruebas por delante' + (f', {ab} con la inscripción abierta' if ab else '') + f'. La próxima es <strong>{E(nx["nm"])}</strong>, el {E(fdate(nx["dt"]))} en {E(nx.get("loc") or nx["pv"])}.'
+        if k == 'sp':
+            h1 = f'{SPORTS[n][1]} en España {yr(L)}'
+            pc = {}
+            for r in L:
+                pc[r['pv']] = pc.get(r['pv'], 0) + 1
+            tp = sorted(pc.items(), key=lambda x: -x[1])[:3]
+            lead += f' Donde más hay: {E(", ".join(f"{a} ({b})" for a, b in tp))}.'
+            links = f'<h2>Por provincia</h2>{chips([x for x in lst("pv") if x[0] in pc])}'
+            title = fit(f'{SPORTS[n][1]} en España {yr(L)}: calendario · Vybra', f'{SPORTS[n][1]} en España {yr(L)} · Vybra', f'{SPORTS[n][1]} {yr(L)}')
+        else:
+            h1 = f'Carreras en {n} {yr(L)}'
+            lead += ' Por deporte: ' + E(', '.join(f'{b} de {a.lower() if a not in ("BTT", "CrossFit", "Hybrid Race") else a}' for a, b in top if a != 'Otros')) + '.'
+            sib = lst('pv', lambda x: reg.get(x) == (n if k == 'region' else reg.get(n)) and x != n)
+            up = ('region', reg.get(n))
+            links = (f'<h2>{"Provincias de " + E(n) if k == "region" else "Cerca de " + E(n)}</h2>{chips(([(up[1], ok[up], len(G[up]))] if k == "pv" and up in ok else []) + sib)}' if sib or (k == 'pv' and up in ok) else '')
+            links += f'<h2>Por deporte</h2>{chips([x for x in lst("sp") if any(SPORTS[a][1] == x[0] for a in cnt if a in SPORTS)])}'
+            title = fit(f'Carreras en {n} {yr(L)}: calendario y fechas · Vybra', f'Carreras en {n} {yr(L)}: calendario', f'Carreras en {n} {yr(L)}')
+        desc = f'{len(L)} pruebas con fecha, lugar y enlace oficial' + (f', {ab} con inscripción abierta' if ab else '') + f'. Próxima: {nx["nm"]} ({fdate(nx["dt"])}).'
+        if len(desc) > 155:
+            desc = f'{len(L)} pruebas con fecha, lugar, distancias y enlace oficial' + (f', {ab} con inscripción abierta.' if ab else '. Calendario actualizado cada día.')
+        body = (f'<nav class="meta" aria-label="Ruta"><a href="/carreras/">Carreras</a> › <span>{E(SPORTS[n][1] if k == "sp" else n)}</span></nav><h1>{E(h1)}</h1><p class="lead">{lead}</p>'
+                f'{by_month(L, "carreras-" + path.split("/")[2], 80)}{links}'
+                '<aside class="cta"><div><b>Que no se te pase el cierre</b><span>Guarda tus carreras en Vybra y mira cuánto queda para inscribirte.</span></div><a class="btn" href="/">Abrir Vybra</a></aside>'
+                f'<p class="note">Las fechas, los horarios y las plazas los fija cada organización: confírmalos en su web. {AFFTXT}</p>')
+        ld = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': h1, 'numberOfItems': len(L), 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'name': r['nm'], 'url': SITE + PATHS[r['id']]} for i, r in enumerate([x for x in L if x['id'] in PATHS][:50])]},
+            crumbs(('Carreras', '/carreras/'), (SPORTS[n][1] if k == 'sp' else n, path))]
+        if not ld[0]['itemListElement']:
+            ld = ld[1:]
+        save(path, page(title, desc, path, body, ld=ld, wide=True))
+        made.add(path)
+    nr = lst('region')
+    body = (f'<h1>Carreras en España {yr(es)}</h1><p class="lead">{len(es)} carreras y pruebas deportivas con fecha y lugar. Elige tu provincia o tu deporte, o <a href="/">búscalas en el mapa</a>.</p>'
+            f'<h2>Por deporte</h2>{chips(lst("sp"))}<h2>Por comunidad</h2>{chips(nr)}<h2>Por provincia</h2>{chips(lst("pv"))}<h2>Las próximas</h2>{events_table([r for r in es if r["id"] in PATHS][:20], "carreras")}')
+    save('/carreras/', page(f'Carreras en España {yr(es)}: por provincia y deporte · Vybra', f'{len(es)} carreras populares, trail, ciclismo, BTT y triatlón en España, ordenadas por provincia y deporte, con fecha y enlace oficial.', '/carreras/', body,
+                             ld=[crumbs(('Vybra', '/'), ('Carreras', '/carreras/'))], wide=True))
+    made.add('/carreras/')
     return made
 
 
 def build_feeds(posts, places):
     urls = [('/', TODAY, 'daily'), ('/blog/', posts[0]['date'] if posts else TODAY, 'daily')]
     urls += [(f'/blog/{p["slug"]}/', p.get('updated') or p['date'], 'monthly') for p in posts]
-    urls += [(p, TODAY, 'daily') for p, idx in places if idx]
+    urls += [(p, v['d'], 'weekly' if v.get('id') else 'daily') for p, v in sorted(PAGES.items()) if v.get('i')]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'<url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod><changefreq>{c}</changefreq></url>\n' for u, d, c in urls) + '</urlset>\n'
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
@@ -372,7 +654,21 @@ def build_feeds(posts, places):
 
 
 if __name__ == '__main__':
+    write('/carreras/seo.css', CSS)
+    races = plan_races()
     posts = build_posts()
-    places = build_places()
-    build_feeds(posts, places)
-    print(f'{len(posts)} artículos · {len(places)} páginas de carreras · {len(EVENTS)} pruebas en el calendario · fecha {TODAY}')
+    live = build_places()
+    # las provincias sin página propia enlazan al índice general
+    for path, r in races:
+        build_race(path, r)
+    retire(live | {p for p, _ in races})
+    for path in [p for p, v in PAGES.items() if not v.get('id') and p not in live]:  # provincia o deporte que se queda sin pruebas
+        shutil.rmtree(os.path.join(ROOT, path.strip('/'), ''), ignore_errors=True) if not any(q.startswith(path) and q != path for q in PAGES) else None
+        f = os.path.join(ROOT, path.strip('/'), 'index.html')
+        if os.path.isfile(f):
+            os.remove(f)
+        del PAGES[path]
+    json.dump(dict(sorted(PAGES.items())), open(PJ, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    json.dump(PATHS, open(os.path.join(ROOT, 'carreras', 'paginas.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    build_feeds(posts, None)
+    print(f'{len(posts)} artículos · {len(live)} listados · {len(races)} páginas de prueba · {len(EVENTS)} pruebas en el calendario · fecha {TODAY}')
