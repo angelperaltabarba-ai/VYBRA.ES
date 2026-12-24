@@ -126,7 +126,7 @@ def events_table(rows, lbl='tabla'):
         hora = (' · ' + r['hora']) if r.get('hora') else ''
         official = r.get('reg_url') or r.get('url') or ''
         own = PATHS.get(r['id'])
-        links = [f'<a href="{own}">Ver la prueba</a>' if own else f'<a href="/#c={E(urllib.parse.quote(r["id"]))}">Ficha en Vybra</a>']
+        links = [f'<a href="{own}" data-ev="{E(r["id"])}">Ver la prueba</a>' if own else f'<a href="/#c={E(urllib.parse.quote(r["id"]))}" data-ev="{E(r["id"])}">Ver la prueba</a>']
         if official.startswith('http'):
             links.append(f'<a href="{E(official)}" rel="noopener" target="_blank">Web de la prueba</a>')
         links.append(f'<a href="{E(booking((r.get("loc") or r.get("pv") or "") + ", España", r["dt"], lbl))}" rel="sponsored noopener" target="_blank">Dormir cerca</a>')
@@ -304,6 +304,63 @@ def page(title, desc, path, body, kind='website', ld=None, robots=None, img=None
 <p>{AFFTXT}</p></footer></body></html>'''
 
 
+def _h(fn):
+    try:
+        return hashlib.sha1(open(os.path.join(ROOT, 'blog', fn), 'rb').read()).hexdigest()[:8]
+    except OSError:
+        return '0'
+
+
+NAVI = [('inicio', 'Inicio', '<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/>'),
+        ('mapa', 'Pruebas', '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/>'),
+        ('mes', 'Calendario', '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>'),
+        ('coach', 'Coach', '<path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/>'),
+        ('noticias', 'Noticias', '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>')]
+
+
+def reader_page(title, desc, path, body, ld=None, img=None, published=None, modified=None, kind='article'):
+    """Misma cabecera, menú y lector que vybra.eu: quien llega desde un buscador no nota que es otra página."""
+    h = page(title, desc, path, '@@', kind, ld, img=(SITE + img) if img else None, published=published, modified=modified)
+    head = h[:h.index('<link rel="stylesheet" href="/carreras/seo.css')]
+    ldj = h[h.index('<script type="application/ld+json">'):h.index('</head>')] if '<script type="application/ld+json">' in h else ''
+    nav = ''.join(f'<a href="{"/" if k == "inicio" else "/?t=" + k}"{" class=on aria-current=page" if k == "noticias" else ""}>{t}</a>' for k, t, _ in NAVI if k != 'inicio')
+    bar = ''.join(f'<a href="{"/" if k == "inicio" else "/?t=" + k}"{" class=on" if k == "noticias" else ""}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg><span>{t}</span></a>' for k, t, p in NAVI)
+    return head + f'''<script>(function(){{try{{var t=localStorage.getItem('vtheme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}}catch(e){{document.documentElement.dataset.theme='light'}}}})()</script>
+<link rel="stylesheet" href="/blog/sa.css?v={_h('sa.css')}"><link rel="stylesheet" href="/blog/art.css?v={_h('art.css')}"><script src="/blog/art.js?v={_h('art.js')}" defer></script>{ldj}</head><body class="sa">
+<header class="sah"><a class="sal" href="/" aria-label="Vybra, inicio"><img class="l" src="/img/logo/vybra-logo.svg" alt="Vybra" width="78" height="30"><img class="d" src="/img/logo/vybra-logo-dark.svg" alt="Vybra" width="78" height="30"></a><nav aria-label="Principal">{nav}</nav><a class="sab" href="/?t=acc">Entrar</a></header>
+{body}
+<footer class="saf"><p><b>Vybra</b> · Conecta con el deporte.</p><p>{AFFTXT}</p><p><a href="/?t=noticias">Noticias</a> · <a href="/carreras/">Todas las carreras</a> · <a href="/rss.xml">RSS</a></p></footer>
+<nav class="san" aria-label="Secciones">{bar}</nav></body></html>'''
+
+
+# portadas propias de las guías (sellos en /img/guias/), nunca las fotos de las carreras.
+# Un artículo nuevo puede traer la suya con «img: nombre»; si no, se elige por tema y sin repetir la última.
+TEMA = [('san-silvestre', 'san-silvestre'), ('silvestre', 'san-silvestre'), ('navidad', 'navidad'), ('diciembre', 'navidad'), ('malaga', 'malaga'), ('sevilla', 'sevilla'), ('trail', 'trail'), ('montana', 'trail'),
+        ('dormir', 'dormir'), ('alojamiento', 'dormir'), ('viaj', 'dormir'), ('10k', 'primera-10k'), ('princip', 'primera-10k'), ('zapatilla', 'primera-10k'), ('enero', 'enero'), ('andalucia', 'enero')]
+POOL = ['primera-10k', 'enero', 'sevilla', 'dormir', 'trail', 'malaga']
+
+
+def set_images(posts):
+    used = {}
+    for n, p in enumerate(posts[::-1]):
+        k = p.get('img', '')
+        if not k:
+            t = slugify(p['title'] + ' ' + p['slug'])
+            cand = [x for w, x in TEMA if w in t] + POOL
+            k = min(cand, key=lambda x: used.get(x, -1))
+        used[k] = n
+        p['im'] = f'/img/guias/{k}.jpg'
+        p['ims'] = f'/img/guias/{k}-m.jpg'
+
+
+def typ(p):
+    return 'Agenda' if p.get('category') in ('Calendario', 'Agenda') else 'Guía'
+
+
+def mins(h):
+    return max(1, round(len(re.sub(r'<[^>]+>', ' ', h).split()) / 220))
+
+
 def write(path, content):
     full = os.path.join(ROOT, path.strip('/'), 'index.html') if path.endswith('/') else os.path.join(ROOT, path.strip('/'))
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -334,29 +391,34 @@ def build_posts():
             if p['date'] <= TODAY:  # los programados a futuro no salen hasta su día
                 posts.append(p)
     posts.sort(key=lambda p: p['date'], reverse=True)
+    set_images(posts)
     for p in posts:
         path = f'/blog/{p["slug"]}/'
         mod = p.get('updated') or p['date']
         body = md(p['body'], 'blog-' + p['slug'][:30])
         ver = p.get('verified') or mod
-        art = (f'<nav class="meta" aria-label="Ruta"><a href="/blog/">Blog</a> › <span>{E(p.get("category", "Guías"))}</span></nav>'
-               f'<span class="tag">{E(p.get("category", "Guías"))}</span><h1>{E(p["title"])}</h1>'
-               f'<p class="lead">{E(p["description"])}</p>'
-               f'<div class="meta"><span>{E(fdate_y(p["date"]))}</span><span>·</span><span>Datos del calendario de Vybra comprobados el {E(fdate_y(ver))}</span></div>'
-               f'{body}'
-               f'<p class="note">Artículo redactado con ayuda de inteligencia artificial por el equipo de Vybra y contrastado con el calendario de Vybra y las webs oficiales de las pruebas. Las fechas y horarios pueden cambiar: confirma siempre en la web del organizador antes de inscribirte o viajar. Los enlaces a Booking.com son de afiliado.</p>')
+        note = ('<p class="note">Artículo redactado con ayuda de inteligencia artificial por el equipo de Vybra y contrastado con el calendario de Vybra y las webs oficiales de las pruebas. '
+                f'Datos comprobados el {E(fdate_y(ver))}. Las fechas y horarios pueden cambiar: confirma siempre en la web del organizador antes de inscribirte o viajar. {AFFTXT}</p>')
+        toc = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
+        toch = ('<details class="art-toc"><summary>En este artículo</summary><ol>' + ''.join(f'<li><a href="#{a}">{re.sub("<[^>]+>", "", b)}</a></li>' for a, b in toc) + '</ol></details>') if len(toc) > 1 else ''
+        rel = ([q for q in posts if q is not p and typ(q) == typ(p)] + [q for q in posts if typ(q) != typ(p)])[:3]
+        art = (f'<main><a class="arbk" href="/?t=noticias">Noticias</a><article class="art"><div class="arp"></div><header class="arh"><div class="arhx"><p class="ark">{typ(p)}</p><h1>{E(p["title"])}</h1><p class="arl">{E(p["description"])}</p>'
+               f'<div class="arb"><span><b>Equipo de Vybra</b><time datetime="{p["date"]}">{E(fdate_y(p["date"]))}</time> · {mins(body)} min de lectura</span></div></div>'
+               f'<img class="ari" src="{p["im"]}" alt="" width="1500" height="1000"></header>'
+               f'<div class="arw"><aside class="arn"><div class="arns">{toch}<div class="ars"><button type="button" data-share="{SITE}{path}" data-how="share">Compartir</button><button type="button" data-share="{SITE}{path}">Copiar enlace</button></div></div></aside><div class="arx">{body}{note}</div></div>'
+               f'<section class="arm"><h2>Sigue leyendo</h2><div class="arr">' + ''.join(f'<a href="/blog/{q["slug"]}/"><img src="{q["ims"]}" alt="" loading="lazy" width="96" height="72"><span><em>{typ(q)}</em><b>{E(q["title"])}</b></span></a>' for q in rel) + '</div></section></article></main>')
         ld = [{'@context': 'https://schema.org', '@type': 'Article', 'headline': p['title'], 'description': p['description'], 'datePublished': p['date'], 'dateModified': mod,
                'inLanguage': 'es', 'mainEntityOfPage': SITE + path, 'author': {'@type': 'Organization', 'name': 'Vybra', 'url': SITE},
                'publisher': {'@type': 'Organization', 'name': 'Vybra', 'url': SITE, 'logo': {'@type': 'ImageObject', 'url': SITE + '/img/logo/favicon.svg'}}},
               {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-                  {'@type': 'ListItem', 'position': 1, 'name': 'Vybra', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'Blog', 'item': SITE + '/blog/'},
+                  {'@type': 'ListItem', 'position': 1, 'name': 'Vybra', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'Noticias', 'item': SITE + '/blog/'},
                   {'@type': 'ListItem', 'position': 3, 'name': p['title'], 'item': SITE + path}]}]
-        write(path, page(fit(p['title'] + ' · Vybra', p['title']), p['description'], path, art, 'article', ld, published=p['date'], modified=mod))
-    cards = ''.join(f'<a class="card" href="/blog/{p["slug"]}/"><span class="tag">{E(p.get("category", "Guías"))}</span><h2>{E(p["title"])}</h2><p>{E(p["description"])}</p></a>' for p in posts)
-    idx = ('<h1>Blog de Vybra</h1><p class="lead">Guías, calendarios y consejos para correr, pedalear y competir. Con datos del calendario de Vybra.</p>'
-           f'<div class="grid">{cards}</div>')
-    write('/blog/', page('Blog de carreras y deporte popular · Vybra', 'Calendarios de carreras, guías de inscripción, dónde dormir y consejos para tu próxima prueba. Con datos reales del calendario de Vybra.', '/blog/', idx, wide=True,
-                         ld=[{'@context': 'https://schema.org', '@type': 'Blog', 'name': 'Blog de Vybra', 'url': SITE + '/blog/', 'inLanguage': 'es'}]))
+        write(path, reader_page(fit(p['title'] + ' · Vybra', p['title']), p['description'], path, art, ld, img=p['im'], published=p['date'], modified=mod))
+    cards = ''.join(f'<a href="/blog/{p["slug"]}/"><img src="{p["ims"]}" alt="" loading="lazy" width="96" height="72"><span><em>{typ(p)} · {E(fdate(p["date"]))}</em><b>{E(p["title"])}</b></span></a>' for p in posts)
+    idx = ('<main><article class="art"><header class="sax"><h1>Guías y agenda</h1><p class="arl">Calendarios de carreras, inscripciones, dónde dormir y consejos para tu próxima prueba. Con datos del calendario de Vybra.</p></header>'
+           f'<section class="arm"><div class="arr">{cards}</div></section></article></main>')
+    write('/blog/', reader_page('Guías y agenda de carreras · Vybra', 'Calendarios de carreras, guías de inscripción, dónde dormir y consejos para tu próxima prueba. Con datos reales del calendario de Vybra.', '/blog/', idx, kind='website',
+                                ld=[{'@context': 'https://schema.org', '@type': 'Blog', 'name': 'Guías y agenda de Vybra', 'url': SITE + '/blog/', 'inLanguage': 'es'}]))
     return posts
 
 
@@ -647,7 +709,7 @@ def build_feeds(posts, places):
         'User-agent: *\nAllow: /\nDisallow: /preview/\n\nSitemap: https://vybra.eu/sitemap.xml\n')
     items = ''.join(
         f'<item><title>{E(p["title"])}</title><link>{SITE}/blog/{p["slug"]}/</link><guid>{SITE}/blog/{p["slug"]}/</guid>'
-        f'<pubDate>{datetime.datetime.fromisoformat(p["date"]).strftime("%a, %d %b %Y 08:00:00 +0000")}</pubDate><description>{E(p["description"])}</description></item>' for p in posts[:30])
+        f'<pubDate>{datetime.datetime.fromisoformat(p["date"]).strftime("%a, %d %b %Y 08:00:00 +0000")}</pubDate><category>{typ(p)}</category><enclosure url="{SITE}{p["im"]}" type="image/jpeg" length="0"/><description>{E(p["description"])}</description></item>' for p in posts[:30])
     open(os.path.join(ROOT, 'rss.xml'), 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Blog de Vybra</title><link>https://vybra.eu/blog/</link>'
         '<description>Calendarios de carreras, guías y consejos de Vybra.</description><language>es</language>' + items + '</channel></rss>\n')

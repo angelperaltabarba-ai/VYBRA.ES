@@ -2,6 +2,7 @@
 title: Dónde dormir para una carrera: guía para reservar alojamiento sin liarte
 description: Cómo elegir alojamiento para una media maratón, un trail o una prueba de fin de semana: cuándo reservar, qué filtros usar y qué mirar antes de confirmar.
 date: 2026-12-18
+img: dormir
 category: Guías
 verified: 2026-12-18
 ---

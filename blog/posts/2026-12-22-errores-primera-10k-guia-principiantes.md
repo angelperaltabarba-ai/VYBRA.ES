@@ -2,6 +2,7 @@
 title: Primera 10K: 8 errores de principiante que conviene evitar
 description: Salir demasiado rápido, estrenar zapatillas o no leer el reglamento: los fallos más comunes en una primera 10K y cómo evitarlos, con pruebas de Andalucía.
 date: 2026-12-22
+img: primera-10k
 category: Guías
 verified: 2026-12-22
 ---

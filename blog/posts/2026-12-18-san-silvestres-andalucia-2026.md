@@ -2,6 +2,7 @@
 title: San Silvestres en Andalucía 2026: calendario por fechas y provincias
 description: Todas las carreras de fin de año de Andalucía que están en el calendario de Vybra, del 19 al 31 de diciembre, con enlace a su ficha y a la web de la prueba.
 date: 2026-12-18
+img: san-silvestre
 category: Calendario
 verified: 2026-12-18
 ---

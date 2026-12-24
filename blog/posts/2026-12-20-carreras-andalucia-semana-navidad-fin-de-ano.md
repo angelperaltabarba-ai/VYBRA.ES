@@ -2,6 +2,7 @@
 title: Carreras en Andalucía del 21 de diciembre al 3 de enero: agenda de Navidad y Fin de Año
 description: Qué carreras hay en Andalucía la semana del 21 al 27 de diciembre y las primeras citas de la siguiente, con fechas, provincias y enlaces para inscribirte.
 date: 2026-12-20
+img: navidad
 category: Calendario
 verified: 2026-12-20
 ---

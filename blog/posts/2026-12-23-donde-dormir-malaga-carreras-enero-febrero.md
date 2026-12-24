@@ -2,6 +2,7 @@
 title: Dónde dormir en Málaga para correr en enero y febrero de 2027
 description: Alhaurín, Álora, Torremolinos o Montes de Málaga: pruebas de la provincia, qué zona elegir para dormir y cómo reservar bien la víspera de la carrera.
 date: 2026-12-23
+img: malaga
 category: Guías
 verified: 2026-12-23
 ---

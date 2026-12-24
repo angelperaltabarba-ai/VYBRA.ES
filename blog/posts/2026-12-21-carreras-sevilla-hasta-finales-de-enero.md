@@ -2,6 +2,7 @@
 title: Carreras en Sevilla hasta finales de enero: San Silvestres y medias maratones
 description: Calendario de carreras en la provincia de Sevilla del 21 de diciembre al 31 de enero: San Silvestres, un cross de montaña y cuatro medias maratones, con fechas y enlaces.
 date: 2026-12-21
+img: sevilla
 category: Calendario
 verified: 2026-12-21
 ---

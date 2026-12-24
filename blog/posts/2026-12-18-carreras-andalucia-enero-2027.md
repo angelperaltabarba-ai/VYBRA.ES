@@ -2,6 +2,7 @@
 title: Carreras en Andalucía en enero de 2027: medias maratones, trails y populares
 description: Las pruebas de enero de 2027 en Andalucía que ya están en el calendario de Vybra, por fecha y con enlaces a la ficha y a la web oficial.
 date: 2026-12-18
+img: enero
 category: Calendario
 verified: 2026-12-18
 ---
