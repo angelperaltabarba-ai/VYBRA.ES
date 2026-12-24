@@ -145,7 +145,7 @@
 "i": true
 },
 "/carreras/andalucia/": {
-"h": "8754d3282d82",
+"h": "272c5f145e87",
 "d": "2026-12-24",
 "i": true
 },
@@ -175,7 +175,7 @@
 "i": true
 },
 "/carreras/asturias/": {
-"h": "af1b6b7409b7",
+"h": "7821f20103c3",
 "d": "2026-12-24",
 "i": true
 },
@@ -196,6 +196,16 @@
 "pv": "Asturias",
 "loc": "Navia",
 "h": "9898c2ef5ae9",
+"d": "2026-12-24",
+"i": true
+},
+"/carreras/asturias/allande-extremo-2027/": {
+"id": "im_empa-t_2f5b7485f94eca",
+"nm": "Allande Extremo",
+"dt": "2027-04-17",
+"pv": "Asturias",
+"loc": "Pola de Allande",
+"h": "03d1a28d6365",
 "d": "2026-12-24",
 "i": true
 },
@@ -265,7 +275,17 @@
 "dt": "2027-04-04",
 "pv": "Asturias",
 "loc": "Candás",
-"h": "218ccbe40b93",
+"h": "2c7d3fe213bb",
+"d": "2026-12-24",
+"i": true
+},
+"/carreras/asturias/maraton-xtremelagos-y-trailxtreme-2027/": {
+"id": "im_empa-t_d9d2df8cf0ff21",
+"nm": "Maratón Xtremelagos y Trailxtreme",
+"dt": "2027-05-08",
+"pv": "Asturias",
+"loc": "Cangas de Onís-Covadonga",
+"h": "6e486b541526",
 "d": "2026-12-24",
 "i": true
 },
@@ -275,7 +295,7 @@
 "dt": "2027-04-10",
 "pv": "Asturias",
 "loc": "Bezanes",
-"h": "9e5597e90d75",
+"h": "3de5496c96aa",
 "d": "2026-12-24",
 "i": true
 },
@@ -395,7 +415,7 @@
 "dt": "2027-03-21",
 "pv": "Asturias",
 "loc": "Arriondas",
-"h": "273d4c8c77b7",
+"h": "ecde5413c8a7",
 "d": "2026-12-24",
 "i": true
 },
@@ -405,7 +425,7 @@
 "dt": "2027-06-19",
 "pv": "Asturias",
 "loc": "Amieva",
-"h": "12985b76ffd3",
+"h": "95794b71c006",
 "d": "2026-12-24",
 "i": true
 },
@@ -415,7 +435,7 @@
 "dt": "2027-03-20",
 "pv": "Asturias",
 "loc": "Setienes, Valdés",
-"h": "c228480803c1",
+"h": "c66fe1e3a9b4",
 "d": "2026-12-24",
 "i": true
 },
@@ -435,7 +455,7 @@
 "dt": "2027-03-14",
 "pv": "Asturias",
 "loc": "Cadavedo, Valdés",
-"h": "3561f6ac111f",
+"h": "5366400479ee",
 "d": "2026-12-24",
 "i": true
 },
@@ -455,7 +475,7 @@
 "dt": "2027-03-14",
 "pv": "Asturias",
 "loc": "Nava",
-"h": "d062c9b6820a",
+"h": "218794c749bd",
 "d": "2026-12-24",
 "i": true
 },
@@ -971,7 +991,7 @@
 "i": true
 },
 "/carreras/castellon/": {
-"h": "eaa9a2cdef5e",
+"h": "8599a2dc66d7",
 "d": "2026-12-24",
 "i": true
 },
@@ -991,7 +1011,17 @@
 "dt": "2027-03-13",
 "pv": "Castellón",
 "loc": "Useras/Useres (les)",
-"h": "56db717cfb5b",
+"h": "4962bde3ffda",
+"d": "2026-12-24",
+"i": true
+},
+"/carreras/castellon/mediterranean-epic-gran-fondo-2027/": {
+"id": "im_fed-cic-rfec_07d690cbd42bf2",
+"nm": "Mediterranean Epic Gran Fondo",
+"dt": "2027-04-24",
+"pv": "Castellón",
+"loc": "Oropesa del Mar",
+"h": "61cdfcc58bbe",
 "d": "2026-12-24",
 "i": true
 },
@@ -1021,7 +1051,7 @@
 "dt": "2027-03-14",
 "pv": "Castellón",
 "loc": "Castellón de la Plana",
-"h": "04dd66dacd3a",
+"h": "a89c57e7e6ed",
 "d": "2026-12-24",
 "i": true
 },
@@ -1062,7 +1092,7 @@
 "i": true
 },
 "/carreras/ciclismo/": {
-"h": "1cb1f84ba476",
+"h": "0d3908984cb1",
 "d": "2026-12-24",
 "i": true
 },
@@ -1112,7 +1142,7 @@
 "i": true
 },
 "/carreras/comunitat-valenciana/": {
-"h": "58c4e077bc88",
+"h": "de2bd721077d",
 "d": "2026-12-24",
 "i": true
 },
@@ -1487,7 +1517,7 @@
 "dt": "2027-07-03",
 "pv": "León",
 "loc": "Boñar",
-"h": "0234c1ddcbcd",
+"h": "79007bf1e5b1",
 "d": "2026-12-24",
 "i": true
 },
@@ -1547,7 +1577,7 @@
 "dt": "2027-03-14",
 "pv": "Lugo",
 "loc": "Mondoñedo",
-"h": "1bdff7c262bf",
+"h": "666ea08523cd",
 "d": "2026-12-24",
 "i": true
 },
@@ -2103,7 +2133,7 @@
 "i": true
 },
 "/carreras/sevilla/": {
-"h": "6991f9548897",
+"h": "eae0b71494ba",
 "d": "2026-12-24",
 "i": true
 },
@@ -2174,7 +2204,7 @@
 "dt": "2027-05-02",
 "pv": "Sevilla",
 "loc": "Sevilla",
-"h": "e77cab7c3017",
+"h": "00116d069d0d",
 "d": "2026-12-24",
 "i": true
 },
@@ -2404,12 +2434,12 @@
 "i": true
 },
 "/carreras/trail/": {
-"h": "7123e21093f1",
+"h": "832aae7721fe",
 "d": "2026-12-24",
 "i": true
 },
 "/carreras/triatlon/": {
-"h": "b38573127faf",
+"h": "d2885d4fe7c6",
 "d": "2026-12-24",
 "i": true
 },
@@ -2424,7 +2454,7 @@
 "dt": "2027-05-01",
 "pv": "Valencia",
 "loc": "Museros",
-"h": "ad1e24773841",
+"h": "5d3d09ad38a1",
 "d": "2026-12-24",
 "i": true
 },
