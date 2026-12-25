@@ -1,6 +1,6 @@
 ---
 title: Carreras en Andalucía este fin de semana (26 y 27 de diciembre): San Silvestres en Sevilla, Cádiz y Almería
-description: Las carreras del sábado 26 y el domingo 27 de diciembre en Andalucía: San Silvestres en Sevilla, Cádiz, Almería y Huelva, con distancias y consejos para el día.
+description: Carreras del sábado 26 y el domingo 27 de diciembre en Andalucía: San Silvestres en Sevilla, Cádiz, Almería y Huelva, con distancias y consejos para el día.
 date: 2026-12-25
 img: san-silvestre
 category: Calendario
