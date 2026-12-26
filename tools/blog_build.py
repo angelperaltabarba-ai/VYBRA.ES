@@ -182,7 +182,9 @@ def directive(line, lbl):
     if name == 'dormir':
         place = a.get('loc', '')
         url = booking(place + ', España', a.get('date'), lbl)
-        extra = f' la noche del {fdate(a["date"])}' if a.get('date') and a['date'] >= TODAY else ''
+        # booking() entra la víspera de «date»: el texto dice esa misma noche
+        noche = (datetime.date.fromisoformat(a['date']) - datetime.timedelta(days=1)).isoformat() if a.get('date') else ''
+        extra = f' la noche del {fdate(noche)}' if noche and a['date'] >= TODAY else ''
         return (f'<aside class="cta"><div><b>{E(a.get("label") or "¿Dónde dormir en " + place + "?")}</b>'
                 f'<span>Alojamientos disponibles en {E(place)}{E(extra)}. Reserva en Booking.com.</span></div>'
                 f'<a class="btn" href="{E(url)}" rel="sponsored noopener" target="_blank">Ver alojamientos</a></aside>')
@@ -410,7 +412,7 @@ def build_posts():
         rel = ([q for q in posts if q is not p and typ(q) == typ(p)] + [q for q in posts if typ(q) != typ(p)])[:3]
         art = (f'<main><a class="arbk" href="/?t=noticias">Noticias</a><article class="art"><div class="arp"></div><header class="arh"><div class="arhx"><p class="ark">{typ(p)}</p><h1>{E(p["title"])}</h1><p class="arl">{E(p["description"])}</p>'
                f'<div class="arb"><span><b>Equipo de Vybra</b><time datetime="{p["date"]}">{E(fdate_y(p["date"]))}</time> · {mins(body)} min de lectura</span></div></div>'
-               f'<img class="ari" src="{p["im"]}" alt="" width="1500" height="1000"></header>'
+               f'<img class="ari" src="{p["im"]}" alt="{E(p.get("alt", ""))}" width="1500" height="1000"></header>'
                f'<div class="arw"><aside class="arn"><div class="arns">{toch}<div class="ars"><button type="button" data-share="{SITE}{path}" data-how="share">Compartir</button><button type="button" data-share="{SITE}{path}">Copiar enlace</button></div></div></aside><div class="arx">{body}{note}</div></div>'
                f'<section class="arm"><h2>Sigue leyendo</h2><div class="arr">' + ''.join(f'<a href="/blog/{q["slug"]}/"><img src="{q["ims"]}" alt="" loading="lazy" width="96" height="72"><span><em>{typ(q)}</em><b>{E(q["title"])}</b></span></a>' for q in rel) + '</div></section></article></main>')
         ld = [{'@context': 'https://schema.org', '@type': 'Article', 'headline': p['title'], 'description': p['description'], 'datePublished': p['date'], 'dateModified': mod,

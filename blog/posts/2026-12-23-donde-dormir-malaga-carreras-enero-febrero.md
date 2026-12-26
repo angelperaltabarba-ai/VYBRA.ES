@@ -43,7 +43,7 @@ Los datos salen del calendario de Vybra; las marcadas como verificadas se compro
 
 Estos enlaces abren Booking.com con el destino y la noche anterior a la prueba:
 
-::dormir loc="Alhaurín de la Torre" date=2027-01-09 label="Dormir en Alhaurín de la Torre (trail del 10 de enero)"
+::dormir loc="Alhaurín de la Torre" date=2027-01-10 label="Dormir en Alhaurín de la Torre (trail del 10 de enero)"
 
 ::dormir loc="Torremolinos" date=2027-02-07 label="Dormir en Torremolinos (media maratón del 7 de febrero)"
 
