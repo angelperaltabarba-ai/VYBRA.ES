@@ -413,6 +413,10 @@ def build_posts():
               {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
                   {'@type': 'ListItem', 'position': 1, 'name': 'Vybra', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'Noticias', 'item': SITE + '/blog/'},
                   {'@type': 'ListItem', 'position': 3, 'name': p['title'], 'item': SITE + path}]}]
+        if p.get('faq'):  # «faq: si» en la cabecera: los títulos ### en forma de pregunta se marcan como preguntas frecuentes
+            qa = re.findall(r'^### (¿.+?\?)\n+(.+?)$', p['body'], re.M)
+            plain = lambda s: re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', s).replace('**', '')
+            ld.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': plain(x)}} for q, x in qa]})
         write(path, reader_page(fit(p['title'] + ' · Vybra', p['title']), p['description'], path, art, ld, img=p['im'], published=p['date'], modified=mod))
     cards = ''.join(f'<a href="/blog/{p["slug"]}/"><img src="{p["ims"]}" alt="" loading="lazy" width="96" height="72"><span><em>{typ(p)} · {E(fdate(p["date"]))}</em><b>{E(p["title"])}</b></span></a>' for p in posts)
     idx = ('<main><article class="art"><header class="sax"><h1>Guías y agenda</h1><p class="arl">Calendarios de carreras, inscripciones, dónde dormir y consejos para tu próxima prueba. Con datos del calendario de Vybra.</p></header>'
