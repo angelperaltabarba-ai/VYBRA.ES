@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>if(!/[?&]m=1/.test(location.search)&&top===self&&(innerWidth<1000||innerHeight<520)){location.replace("m.html"+location.hash)}</script>
+<script>if(!/[?&]m=1/.test(location.search)&&top===self&&(innerWidth<1000||innerHeight<520||matchMedia("(pointer:coarse)").matches||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1))){location.replace("movil.html"+location.hash)}</script>
 <title>Vybra · Gala</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
@@ -526,6 +526,7 @@ body.prob #chap,body.prob #hint{opacity:0!important;transition:opacity .3s}
 
 /* ---- móvil: aviso de girar, textos táctiles, rótulo estable ---- */
 .tc{display:none}
+.mob #hint{display:none}
 @media (hover:none){.kb{display:none}.tc{display:inline}}
 #pgo span{white-space:nowrap}
 @media (max-height:500px) and (orientation:landscape){#pgo{bottom:max(14px,env(safe-area-inset-bottom));padding:10px 20px;font-size:16px}#pgo i{width:22px;height:22px}#pgo i::after{border-left-width:7px;border-top-width:5px;border-bottom-width:5px}}
@@ -969,7 +970,7 @@ function count(el,to,dur){const suf=el.dataset.suf||'';const t0=performance.now(
 /* ---------- la web en directo (mismo dominio: se puede pilotar) ---------- */
 const web=$('#web');let W=null,ready=false;
 try{localStorage.setItem('vck',localStorage.getItem('vck')||'ess')}catch(e){}
-web.tabIndex=-1;web.src='/?gala='+Date.now();
+web.tabIndex=-1;const loadWeb=()=>{if(!web.src)web.src='/?gala='+Date.now()};if(!/[?&]m=1/.test(location.search)||parent===self)loadWeb();
 web.addEventListener('load',async()=>{W=web.contentWindow;hookKeys();
   try{['S','page','tab','role','CODE','orgName','MAP','alojOn','alMk','alCache','atPins','atEv','sport','cpT','cpA','cpLv','cpM','atPl','user','calM','calSel','calDay','today','regSt','boxAround','withD','osmFind','alClear','fdOpen','openEv','doAct','render','alRefresh'].forEach(n=>{let ok=false;try{W.eval('typeof '+n);ok=W.eval('typeof '+n)!=='undefined'}catch(e){}if(!ok||(n in W&&typeof W[n]=='function'))return;try{Object.defineProperty(W,n,{configurable:true,get(){return W.eval(n)},set(v){W.__gv=v;W.eval(n+'=window.__gv')}})}catch(e){}})}catch(e){console.warn(e)}for(let i=0;i<60&&!(W.S&&W.S.ev&&W.S.ev.length);i++)await sleep(250);
   try{W.document.documentElement.dataset.theme='dark';W.document.body.classList.add('fok');W.__galaMap=1}catch(e){}
@@ -991,8 +992,10 @@ function reveal(){try{W.document.querySelectorAll('.ap,.rv').forEach(e=>e.classL
 async function radarScroll(on){try{const r=W.document.getElementById('rdr'),as=W.document.querySelector('.calside');if(!as)return;if(on&&r)await scrollView(Math.max(0,r.getBoundingClientRect().top-as.getBoundingClientRect().top+as.scrollTop-50),2200,as);else await scrollView(0,1400,as)}catch(e){}}
 function cleanWeb(){try{W.role='';W.CODE='';W.orgName='';W.S.cp=null;W.S.ct=null;W.S.ost=null;W.alojOn=false;if(W.alClear)W.alClear();W.atPins=null;W.atEv=null;W.sport='';W.page=null;if(W.__demoU){W.user=null;W.S.me=null;W.S.sub=null;W.S.cal=[];W.S.radar=null;W.__demoU=false}}catch(e){}}
 const REC={'s-radar':'media/web-radar.mp4','s-podio':'media/web-podio.mp4','s-ficha':'media/web-ficha.mp4','s-sports':'media/web-sports.mp4','s-clubs':'media/web-clubs.mp4','s-org':'media/web-org.mp4'};let forceV=false;
+/* móvil (movil.html): las demos van en vídeo grabado; la web en directo solo se carga para la escena de alojamientos */
+const MOB=/[?&]m=1/.test(location.search)&&parent!==self;const live=id=>ready&&!forceV&&!(MOB&&REC[id]);if(MOB)document.body.classList.add('mob');
 const devv=document.getElementById('devv');
-function useRec(id){const src=REC[id];const on=(forceV||!ready)&&!!src;document.getElementById('dev').classList.toggle('usev',on);if(on){if(!devv.src.endsWith(src))devv.src=src;devv.currentTime=0;devv.play().catch(()=>{})}else devv.pause()}
+function useRec(id){const src=REC[id];const on=!live(id)&&!!src;document.getElementById('dev').classList.toggle('usev',on);if(on){if(!devv.src.endsWith(src))devv.src=src;devv.currentTime=0;devv.play().catch(()=>{})}else devv.pause()}
 setTimeout(()=>{if(!ready&&cur>=0)useRec(SC[cur].id)},9000);
 const SEV=()=>(W.S.ev||[]).find(x=>x.id==='n52')||(W.S.ev||[]).find(x=>/^Zurich Marat[oó]n de Sevilla$/i.test(x.nm))||{id:'n52',nm:'Zurich Maratón de Sevilla',lat:37.38283,lon:-5.97317,dt:'2027-02-21',pv:'Sevilla',ex:1};
 const waitEv=async(ms)=>{const t0=Date.now();while(!((W.S.ev||[]).length)&&Date.now()-t0<ms)await sleep(400)};
@@ -1089,16 +1092,16 @@ function setBg(s){R.setProperty('--vo',s.vid||0);R.setProperty('--vd',s.vd!=null
   if(s.vid>0){bv.play().catch(()=>{})}}
 function applySteps(i){const el=secs[i];$$('#'+SC[i].id+' .st').forEach(x=>{x.classList.toggle('in',+x.dataset.s<=step)});
   if(SC[i].id==='s-reel'){const z=step>=1;if(z&&!el.classList.contains('zoom')){const v=$('#rv1');v.currentTime=0;v.play().catch(()=>{})}el.classList.toggle('zoom',z);document.body.classList.toggle('zoomreel',z)}else document.body.classList.remove('zoomreel');
-  if(SC[i].id==='s-sleep'){el.classList.toggle('atl',step>=1);if(entering){}else if(step>=1&&ready&&!forceV){if(!el._at){el._at=1;hideCur();PILOT['s-atlas'](tok).catch(x=>console.warn(x))}}else{el._at=0;$('#atlas').classList.remove('v')}}
+  if(SC[i].id==='s-sleep'){el.classList.toggle('atl',step>=1);if(entering){}else if(step>=1&&live(SC[i].id)){if(!el._at){el._at=1;hideCur();PILOT['s-atlas'](tok).catch(x=>console.warn(x))}}else{el._at=0;$('#atlas').classList.remove('v')}}
   if(SC[i].id==='s-sports'||SC[i].id==='s-radar'){const on=step>=1;el.classList.toggle('l2',on);
-    if(!entering&&ready&&!forceV){if(SC[i].id==='s-sports'){if(on&&!el._s2){el._s2=1;PILOT['s-sports2'](tok).catch(x=>console.warn(x))}else if(!on&&el._s2){el._s2=0;const t=++tok;PILOT['s-sports'](t).catch(x=>console.warn(x))}}else radarScroll(on)}}
+    if(!entering&&live(SC[i].id)){if(SC[i].id==='s-sports'){if(on&&!el._s2){el._s2=1;PILOT['s-sports2'](tok).catch(x=>console.warn(x))}else if(!on&&el._s2){el._s2=0;const t=++tok;PILOT['s-sports'](t).catch(x=>console.warn(x))}}else radarScroll(on)}}
   if(SC[i].id==='s-road'){el.classList.remove('l2');setTimeout(()=>{if(cur===i)el.classList.add('l2')},500)}
   if(SC[i].id==='s-data'){el.classList.remove('l2');setTimeout(()=>{if(cur===i){el.classList.add('l2');$$('#s-data [data-count]').forEach(b=>count(b,+b.dataset.count,1600))}},500)}
   if(SC[i].id==='s-ig')drawIG();
   if(SC[i].id==='s-prob'){const pv=$('#pv');el.classList.toggle('playing',step>=1);if(step>=1){if(el._pp!==1){el._pp=1;pv.currentTime=0;pv.muted=false;const pr=pv.play();if(pr)pr.catch(()=>{pv.muted=true;pv.play().catch(()=>{})})}}else{el._pp=0;pv.pause();try{pv.currentTime=0}catch(e){}}}
   if(['s-fin','s-team'].includes(SC[i].id)){el.classList.toggle('l2',step>=1)}
   if(SC[i].id==='s-diff'){el.classList.remove('l2');setTimeout(()=>{if(cur===i)el.classList.add('l2')},350)}
-  if(SC[i].id==='s-clubs'&&ready&&!forceV){try{if(step>=1){W.cpA=null;W.cpT='cal';W.cpM=new Date('2026-12-01T00:00');W.render();W.document.getElementById('view').scrollTop=0}else if(el._cs){W.cpT='dep';W.cpA=null;W.render()}el._cs=step}catch(e){}}
+  if(SC[i].id==='s-clubs'&&live(SC[i].id)){try{if(step>=1){W.cpA=null;W.cpT='cal';W.cpM=new Date('2026-12-01T00:00');W.render();W.document.getElementById('view').scrollTop=0}else if(el._cs){W.cpT='dep';W.cpA=null;W.render()}el._cs=step}catch(e){}}
   if(SC[i].id==='s-field'){el.classList.toggle('collapse',step>=4);el.classList.toggle('dim',step>=1);$('#fieldc').style.opacity=step>=4?0:1;$('#fieldc').style.transition='opacity .8s';
     $$('#s-field .num').forEach(n=>{const b=n.querySelector('b');if(+n.dataset.s<=step&&!b._d){b._d=1;count(b,+b.dataset.count,1400)}})}
   if(SC[i].id==='s-biz'||SC[i].id==='s-how')null;}
@@ -1106,10 +1109,10 @@ async function runScene(i,again){const s=SC[i];const t=++tok;
   secs[i]._at=0;
   if(s.id!=='s-sleep')$('#atlas').classList.remove('v');
   if(s.dev){dev(s.dev);useRec(s.id);
-    if(s.id==='s-sleep'&&step>=1&&ready&&!forceV){cleanWeb();secs[i]._at=1;hideCur();try{await PILOT['s-atlas'](t)}catch(e){console.warn(e)}}
-    else if(s.id==='s-sports'&&step>=1&&ready&&!forceV){secs[i]._s2=1;try{await PILOT['s-sports2'](t)}catch(e){console.warn(e)}}
+    if(s.id==='s-sleep'&&step>=1&&live(s.id)){cleanWeb();secs[i]._at=1;hideCur();try{await PILOT['s-atlas'](t)}catch(e){console.warn(e)}}
+    else if(s.id==='s-sports'&&step>=1&&live(s.id)){secs[i]._s2=1;try{await PILOT['s-sports2'](t)}catch(e){console.warn(e)}}
     else{if(s.id==='s-sports')secs[i]._s2=0;if(s.id==='s-sleep'){$('#atlas').classList.remove('v')}
-      if(ready&&!forceV&&PILOT[s.id]){try{await PILOT[s.id](t)}catch(e){console.warn(e)}}}}
+      if(live(s.id)&&PILOT[s.id]){try{await PILOT[s.id](t)}catch(e){console.warn(e)}}}}
   else{dev('hide');hideCur();devv.pause()}}
 let busy=false;const tx=$('#tx'),tp1=tx.querySelector('.p1'),tp2=tx.querySelector('.p2'),tmk=tx.querySelector('.mk');
 const MK='<span class="mw">Vybra</span><svg viewBox="0 0 200 40"><path pathLength="1" d="M0 20H80l6-12 10 26 8-30 8 22 6-6H200"/></svg>';
@@ -1157,10 +1160,16 @@ function prev(){takeFocus();const s=SC[cur];if(s.steps&&step>0){step--;applyStep
 
 /* ---------- presentador (ventana aparte, sincronizada) ---------- */
 const bc='BroadcastChannel' in window?new BroadcastChannel('vybra-gala'):null;let t0=null;
-function sync(){if(!bc)return;const s=SC[cur],n=SC[cur+1];bc.postMessage({i:cur,n:SC.length,step,steps:s.steps||0,spk:s.spk,t:s.t,notes:s.notes,chap:secs[cur].dataset.chap,next:n?(secs[cur+1].dataset.chap+' · '+n.spk):'Fin',start:t0})}
+function sync(){tell();if(!bc)return;const s=SC[cur],n=SC[cur+1];bc.postMessage({i:cur,n:SC.length,step,steps:s.steps||0,spk:s.spk,t:s.t,notes:s.notes,chap:secs[cur].dataset.chap,next:n?(secs[cur+1].dataset.chap+' · '+n.spk):'Fin',start:t0})}
 if(bc)bc.onmessage=e=>{const m=e.data;if(m.cmd==='next')next();if(m.cmd==='prev')prev();if(m.cmd==='hello')sync()};
 function presenter(){const w=open('','vybra-notas','width=900,height=640');if(!w)return;t0=t0||Date.now();
  w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Vybra · Notas</title><style>body{margin:0;background:#0b0b0d;color:#fff;font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Figtree,Arial,sans-serif;padding:28px}h1{font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#E5121B;margin:0}#spk{font-size:44px;font-weight:800;letter-spacing:-.03em;margin:8px 0 0}#n{font-size:24px;line-height:1.45;margin:20px 0;max-width:60ch}#m{display:flex;gap:24px;color:#aaa;font-size:15px}#tm{font:800 54px/1 -apple-system,Arial;font-variant-numeric:tabular-nums}.b{display:flex;gap:12px;margin-top:20px}button{font:700 18px -apple-system,Arial;padding:14px 22px;border-radius:14px;border:0;background:#E5121B;color:#fff;cursor:pointer}button.g{background:#26262b}</style></head><body><h1 id="c"></h1><div id="spk"></div><div id="m"><span id="pos"></span><span id="tt"></span><span id="nx"></span></div><p id="n"></p><div id="tm">0:00</div><div class="b"><button class="g" id="p">← Atrás</button><button id="x">Avanzar →</button></div><script>const bc=new BroadcastChannel('vybra-gala');let st=null;bc.onmessage=e=>{const m=e.data;if(m.i==null)return;st=m.start||st;document.getElementById('c').textContent=m.chap;document.getElementById('spk').textContent=m.spk;document.getElementById('pos').textContent='Escena '+(m.i+1)+' de '+m.n+(m.steps?' · paso '+m.step+'/'+m.steps:'');document.getElementById('tt').textContent='Objetivo: '+m.t;document.getElementById('nx').textContent='Después: '+m.next;document.getElementById('n').textContent=m.notes};bc.postMessage({cmd:'hello'});document.getElementById('x').onclick=()=>bc.postMessage({cmd:'next'});document.getElementById('p').onclick=()=>bc.postMessage({cmd:'prev'});addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();bc.postMessage({cmd:'next'})}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();bc.postMessage({cmd:'prev'})}});setInterval(()=>{if(!st)return;const s=Math.floor((Date.now()-st)/1000);document.getElementById('tm').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');document.getElementById('tm').style.color=s>480?'#E5121B':'#fff'},500)<\/script></body></html>`);w.document.close();setTimeout(sync,300)}
+
+/* ---------- móvil: movil.html maneja los gestos y pide avanzar, volver o saltar ---------- */
+function tell(){if(!MOB)return;if(cur>=3&&cur<=7)loadWeb();const n=SC[cur+1];if(n&&REC[n.id])fetch(REC[n.id]).catch(()=>{});
+  try{parent.galaState({i:cur,n:SC.length,id:SC[cur].id,step,steps:SC[cur].steps||0,ids:SC.map(x=>x.id),muted:pvMuted()})}catch(e){}}
+const pvMuted=()=>{const v=$('#pv');return SC[cur].id==='s-prob'&&step>=1&&v.muted};
+if(MOB){$('#pv').addEventListener('volumechange',tell);window.gala={next:()=>{if(!t0)t0=Date.now();next()},prev,go:i=>{if(i!==cur)go(i,1)},sound:()=>{const v=$('#pv');v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}}}
 
 /* ---------- teclado y mando ---------- */
 function onKey(e){const k=e.key;if(e.metaKey||e.ctrlKey||e.altKey)return;
@@ -1182,7 +1191,7 @@ let mt;addEventListener('mousemove',()=>{document.body.classList.remove('nocur')
 
 /* caché sin conexión + precarga de todo el material en segundo plano */
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});
-  const warm=()=>['apertura-v2','montana','web-hero','web-phone','web-ficha','web-radar','web-sports','web-clubs','web-org','web-podio','btt','kb','row','run','watch','road'].forEach((n,i)=>setTimeout(()=>fetch('media/'+n+'.mp4').catch(()=>{}),i*1500));
+  const warm=()=>MOB?0:['apertura-v2','montana','web-hero','web-phone','web-ficha','web-radar','web-sports','web-clubs','web-org','web-podio','btt','kb','row','run','watch','road'].forEach((n,i)=>setTimeout(()=>fetch('media/'+n+'.mp4').catch(()=>{}),i*1500));
   addEventListener('load',()=>setTimeout(warm,2500))}
 /* arranque */
 const start=Math.max(0,Math.min(SC.length-1,(parseInt(location.hash.slice(1))||1)-1));

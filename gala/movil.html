@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vybra Gala">
+<link rel="apple-touch-icon" href="icono.png">
+<title>Vybra · Gala LabProCom</title>
+<style>
+:root{--red:#E5121B;--e:cubic-bezier(.23,1,.32,1);--sheet:cubic-bezier(.32,.72,0,1);--gl:rgba(38,38,44,.72);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;font:400 17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,Arial,sans-serif}
+#root{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#000}
+#box{position:absolute;overflow:hidden;background:#000}
+#mv{position:absolute;inset:0;transform-origin:0 0;transition:transform .42s var(--e)}
+#mv.drag{transition:none}
+#f{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;transform-origin:0 0;opacity:0;transition:opacity .4s}
+.ok #f{opacity:1}
+#touch{position:absolute;inset:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font-family:inherit;font-size:17px;font-weight:600;line-height:1;color:#fff;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform .14s var(--e),opacity .2s,background-color .2s}
+button:active{transform:scale(.95)}
+button:disabled{opacity:.3}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rd{display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:50%;background:var(--gl)}
+/* horizontal: los mandos viven en las bandas negras, fuera de la diapositiva */
+.land .rd.c{position:absolute;z-index:4}
+#snd{position:absolute;z-index:4;display:none;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:var(--red)}
+.mute #snd{display:inline-flex}
+#tip{position:absolute;z-index:3;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:99px;background:rgba(28,28,33,.94);font-size:15px;line-height:1.2;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+#tip.h{opacity:0}
+/* vertical: diapositiva arriba, mandos e índice debajo */
+#pan{position:absolute;left:0;right:0;display:flex;flex-direction:column;background:#000}
+#now{padding:16px 20px 0}
+#now p{margin:0;color:rgba(255,255,255,.66);font-size:15px;font-variant-numeric:tabular-nums}
+#now h1{margin:2px 0 0;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.015em}
+#ctl{display:flex;gap:10px;padding:16px 20px}
+#ctl button{min-height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;background:#26262c}
+#ctl .p{width:60px;flex:none}
+#ctl .n{flex:1;background:var(--red)}
+#ctl .g{padding:0 16px;flex:none}
+#idx{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 12px calc(16px + env(safe-area-inset-bottom,0px))}
+#idx button{display:flex;align-items:center;gap:14px;width:100%;min-height:48px;padding:8px;border-radius:12px;background:none;text-align:left;font-weight:500;line-height:1.25}
+#idx button i{width:26px;flex:none;font-style:normal;color:rgba(255,255,255,.6);text-align:right;font-variant-numeric:tabular-nums}
+#idx button[aria-current=true]{background:#26262c;font-weight:700}
+#idx button[aria-current=true] i{color:#ff5a61}
+#idx small{display:block;margin:14px 8px 0;color:rgba(255,255,255,.62);font-size:14px;line-height:1.4}
+.app #idx small{display:none}
+#scrim{position:absolute;inset:0;z-index:5;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+.land #pan{z-index:6;top:0;bottom:0;right:auto;width:min(360px,60%);padding-left:var(--sl,0px);background:#16161a;transform:translateX(-102%);visibility:hidden;transition:transform .4s var(--sheet),visibility 0s .4s}
+.land.open #pan{transform:none;visibility:visible;transition:transform .4s var(--sheet)}
+.land.open #scrim{opacity:1;pointer-events:auto}
+.land #ctl{display:none}
+.land #now{padding-bottom:10px}
+/* sin bandas negras los mandos quedan sobre la diapositiva: se atenúan en reposo */
+.sobre .rd.c{opacity:.32}
+.sobre.vis .rd.c,.sobre .rd.c:active{opacity:1}
+.port .c,.port #scrim{display:none}
+.port.spin #ctl .g{display:none}
+@media (prefers-reduced-motion:reduce){#mv,#pan,.land #pan,.land.open #pan,button{transition-duration:.01s}}
+</style>
+</head>
+<body>
+<div id="root">
+  <div id="box"><div id="mv"><iframe id="f" title="Presentación Vybra" allow="autoplay; fullscreen; screen-wake-lock"></iframe></div>
+    <div id="touch" role="img" aria-label="Diapositiva. Desliza o toca para avanzar."></div><div id="tip" class="h" role="status"></div></div>
+  <button id="snd"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500zM16 9a4.200 4.200 0 0 1 0 6M18.600 6.400a8 8 0 0 1 0 11.200"/></svg>Activar sonido</button>
+  <button class="rd c" id="cm" aria-label="Índice"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button class="rd c" id="cr" aria-label="Volver a vertical"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="rd c" id="cp" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button>
+  <button class="rd c" id="cn" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></button>
+  <div id="scrim"></div>
+  <div id="pan">
+    <div id="now"><p id="pos">&nbsp;</p><h1 id="ttl">Cargando…</h1></div>
+    <div id="ctl">
+      <button class="p" id="bp" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button>
+      <button class="n" id="bn">Siguiente</button>
+      <button class="g" id="bg"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg>Ampliar</button>
+    </div>
+    <nav id="idx" aria-label="Diapositivas"></nav>
+  </div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},B=document.body,root=$('root'),box=$('box'),mv=$('mv'),f=$('f'),tc=$('touch'),W=1280,H=720;
+var NM={'s-prob':'Vídeo de apertura','s-how':'Tres promesas','s-reel':'La web, por dentro','s-ficha':'La ficha de una carrera','s-radar':'Calendario y Vybra Radar','s-sports':'Todos los deportes','s-sleep':'Dónde dormir y comer','s-org':'Organizadores','s-clubs':'Clubes','s-serv':'Servicios','s-diff':'La competencia','s-biz':'Modelo de negocio','s-ig':'Preventa e Instagram','s-data':'Datos de la web','s-fin':'Proyección a cinco años','s-road':'Hoja de ruta','s-team':'El equipo','s-end':'Bienvenidos a Vybra'};
+var TOUCH=matchMedia('(pointer:coarse)').matches||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+var st=null,spin=false,rot=false,bw=0,bh=0,z=1,zx=0,zy=0;
+if(navigator.standalone||matchMedia('(display-mode:standalone)').matches)B.classList.add('app');
+function inset(){var d=document.createElement('div');d.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';B.appendChild(d);var c=getComputedStyle(d),r={t:parseFloat(c.paddingTop),r:parseFloat(c.paddingRight),b:parseFloat(c.paddingBottom),l:parseFloat(c.paddingLeft)};d.remove();return r}
+function put(el,p){['left','right','top','bottom'].forEach(function(k){el.style[k]=p[k]!=null?p[k]+'px':'auto'})}
+/* Ampliar: gira la presentación entera por CSS, así funciona aunque el iPhone tenga el giro bloqueado */
+function size(){var w=innerWidth,h=innerHeight,por=h>w,s=inset();
+  if(w>=1000&&h>=520&&!por&&!TOUCH){location.replace('index.html'+location.hash);return}
+  if(!por)spin=false;rot=por&&spin;var land=!por||rot,L=rot?h:w,A=rot?w:h;
+  if(rot)s={l:s.t,r:s.b,t:s.r,b:s.l};
+  B.classList.toggle('land',land);B.classList.toggle('port',!land);if(!land)B.classList.remove('open');
+  root.style.width=L+'px';root.style.height=A+'px';root.style.transform=rot?'translateX('+w+'px) rotate(90deg)':'none';
+  var ox=0,oy=0;
+  var big=land&&A>=560,av=big?A-s.t-Math.max(76,s.b+60):A;B.classList.toggle('big',big);
+  if(land){bw=Math.min(L,av*W/H);bh=bw*H/W;ox=(L-bw)/2;oy=big?s.t+(av-bh)/2:(A-bh)/2;
+    var e=Math.max(10,Math.min(ox/2-24,s.l||99)),m=Math.max(14,s.b);root.style.setProperty('--sl',s.l+'px');
+    put($('cm'),{left:e,top:Math.max(14,s.t)});put($('cp'),{left:e,bottom:m});put($('cn'),{right:e,bottom:m});put($('cr'),{right:e,top:Math.max(14,s.t)});
+    if(big){var y=Math.max(14,s.b);e=Math.max(20,s.l);put($('cm'),{left:e,bottom:y});put($('cn'),{right:e,bottom:y});put($('cp'),{right:e+60,bottom:y});put($('cr'),{left:e+60,bottom:y})}
+    $('cr').style.display=rot?'':'none';$('pan').style.top='0px';$('pan').style.paddingTop=s.t+'px';
+    B.classList.toggle('sobre',!big&&ox<52);vis();put($('snd'),{right:ox+14,top:oy+(!big&&ox<52?70:14)})}
+  else{bw=w;bh=w*H/W;if(bh>h*.55){bh=h*.55;bw=bh*W/H}ox=(w-bw)/2;oy=s.t;$('pan').style.top=oy+bh+'px';$('pan').style.bottom='0px';$('pan').style.paddingTop='0px';put($('snd'),{right:12,top:oy+12})}
+  box.style.cssText='left:'+ox+'px;top:'+oy+'px;width:'+bw+'px;height:'+bh+'px';
+  f.style.transform='scale('+bw/W+')';z=1;zx=zy=0;pose(0);
+  $('tip').style.bottom=land?'14px':'10px'}
+function pose(dx){mv.style.transform='translate('+(zx+dx)+'px,'+zy+'px) scale('+z+')'}
+function G(){try{return f.contentWindow.gala}catch(e){return null}}
+function awake(){try{if(!awake.k&&navigator.wakeLock){awake.k=1;navigator.wakeLock.request('screen').then(function(l){l.addEventListener('release',function(){awake.k=0})},function(){awake.k=0})}}catch(e){}}
+function mover(d){var g=G();if(!g)return;awake();if(z>1){z=1;zx=zy=0;pose(0)}tip('');d>0?g.next():g.prev()}
+var vt;function vis(){B.classList.add('vis');clearTimeout(vt);vt=setTimeout(function(){B.classList.remove('vis')},2500)}
+var tt;function tip(x){clearTimeout(tt);var t=$('tip');if(x)t.textContent=x;t.classList.toggle('h',!x);if(x)tt=setTimeout(function(){t.classList.add('h')},4500)}
+window.galaState=function(s){var nueva=!st||st.i!==s.i;st=s;B.classList.add('ok');B.classList.toggle('mute',!!s.muted);
+  if(!$('idx').firstChild){s.ids.forEach(function(id,i){var b=document.createElement('button');b.innerHTML='<i>'+(i+1)+'</i><span></span>';b.lastChild.textContent=NM[id]||id;b.onclick=function(){var g=G();B.classList.remove('open');if(g){awake();g.go(i)}};$('idx').appendChild(b)});
+    var h=document.createElement('small');h.textContent='Para verla sin las barras de Safari: Compartir y «Añadir a pantalla de inicio».';$('idx').appendChild(h);
+    if(s.i>0)tip('Desliza para pasar de diapositiva')}
+  $('pos').textContent=(s.i+1)+' de '+s.n+(s.steps&&s.id!=='s-prob'?' · paso '+(s.step+1)+' de '+(s.steps+1):'');$('ttl').textContent=NM[s.id]||'';
+  $('bn').textContent=s.id==='s-prob'?(s.step?'Saltar vídeo':'Ver el vídeo'):'Siguiente';
+  var fin=s.i===s.n-1&&s.step>=s.steps,ini=s.i===0&&!s.step;$('bn').disabled=$('cn').disabled=fin;$('bp').disabled=$('cp').disabled=ini;
+  if(nueva){[].forEach.call($('idx').querySelectorAll('button'),function(b,i){b.setAttribute('aria-current',i===s.i)});var a=$('idx').children[s.i],x=$('idx');if(a)x.scrollTop=a.offsetTop-x.offsetTop-x.clientHeight/3;
+    try{history.replaceState(null,'','#'+(s.i+1))}catch(e){}}};
+/* gestos: un dedo desliza o toca; dos dedos amplían; con zoom, un dedo mueve */
+var P={},g0=null;
+function pt(e){return rot?{x:e.clientY,y:innerWidth-e.clientX}:{x:e.clientX,y:e.clientY}}
+function ids(){return Object.keys(P)}
+function clamp(){zx=Math.min(0,Math.max(bw-bw*z,zx));zy=Math.min(0,Math.max(bh-bh*z,zy))}
+function begin(){var k=ids(),r=[box.offsetLeft,box.offsetTop];
+  if(k.length>1){var a=P[k[0]],b=P[k[1]];g0={t:2,d:Math.hypot(a.x-b.x,a.y-b.y)||1,mx:(a.x+b.x)/2-r[0],my:(a.y+b.y)/2-r[1],z:z,zx:zx,zy:zy}}
+  else if(k.length){var p=P[k[0]];g0={t:1,x:p.x,y:p.y,zx:zx,zy:zy,at:performance.now(),was2:!!(g0&&g0.t===2),dx:0,h:[]}}}
+tc.addEventListener('pointerdown',function(e){if(ids().length>1)return;P[e.pointerId]=pt(e);try{tc.setPointerCapture(e.pointerId)}catch(x){}begin();mv.classList.add('drag');vis()});
+tc.addEventListener('pointermove',function(e){if(!P[e.pointerId]||!g0)return;P[e.pointerId]=pt(e);var k=ids();
+  if(g0.t===2&&k.length>1){var a=P[k[0]],b=P[k[1]],mx=(a.x+b.x)/2-box.offsetLeft,my=(a.y+b.y)/2-box.offsetTop;z=Math.max(1,Math.min(4,g0.z*Math.hypot(a.x-b.x,a.y-b.y)/g0.d));
+    zx=mx-(g0.mx-g0.zx)*z/g0.z;zy=my-(g0.my-g0.zy)*z/g0.z;clamp();pose(0);return}
+  var p=P[e.pointerId],dx=p.x-g0.x,dy=p.y-g0.y;g0.dx=dx;g0.dy=dy;g0.h.push([performance.now(),p.x]);if(g0.h.length>5)g0.h.shift();
+  if(z>1){zx=g0.zx+dx;zy=g0.zy+dy;clamp();pose(0)}
+  else if(!g0.was2&&Math.abs(dx)>8){var lim=(st&&((dx>0&&st.i===0&&!st.step)||(dx<0&&st.i===st.n-1&&st.step>=st.steps)))?.12:.45;pose(dx*lim)}});
+function end(e,cancel){if(!P[e.pointerId])return;delete P[e.pointerId];var g=g0;if(ids().length){begin();if(g0)g0.was2=true;return}
+  mv.classList.remove('drag');g0=null;if(z<1.05){z=1;zx=zy=0}pose(0);
+  if(cancel||!g||g.t===2||g.was2)return;
+  var dx=g.dx||0,dy=g.dy||0,h=g.h,v=h.length>1?(h[h.length-1][1]-h[0][1])/Math.max(1,h[h.length-1][0]-h[0][0]):0;
+  if(z>1){return}
+  if(Math.hypot(dx,dy)<10){if(performance.now()-g.at<500)mover(g.x-box.offsetLeft<bw*.25?-1:1);return}
+  if(Math.abs(dx)>Math.abs(dy)&&(Math.abs(dx)>bw*.16||Math.abs(v)>.35&&v*dx>0))mover(dx<0?1:-1)}
+tc.addEventListener('pointerup',function(e){end(e)});tc.addEventListener('pointercancel',function(e){end(e,1)});
+['gesturestart','gesturechange'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault()},{passive:false})});
+$('bn').onclick=$('cn').onclick=function(){mover(1)};$('bp').onclick=$('cp').onclick=function(){mover(-1)};
+$('bg').onclick=function(){spin=true;size();tip('Gira la pantalla')};$('cr').onclick=function(){spin=false;size()};
+$('cm').onclick=function(){B.classList.add('open')};$('scrim').onclick=function(){B.classList.remove('open')};
+$('snd').onclick=function(){var g=G();if(g)g.sound()};
+addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='PageDown')mover(1);else if(e.key==='ArrowLeft'||e.key==='PageUp')mover(-1);else if(e.key==='Escape')B.classList.remove('open')});
+addEventListener('resize',size);addEventListener('orientationchange',function(){setTimeout(size,250)});
+size();f.src='index.html?m=1'+location.hash;
+})();
+</script>
+</body>
+</html>
