@@ -1,12 +1,12 @@
 {
 "/carreras/": {
-"h": "000a20f10ea6",
-"d": "2026-12-25",
+"h": "0af9276ca4ef",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/a-coruna/": {
-"h": "76a757cb25a0",
-"d": "2026-12-25",
+"h": "b87ccc9d26b2",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/a-coruna/combinada-carreira-por-montana-a-camelia-2027/": {
@@ -15,8 +15,8 @@
 "dt": "2027-02-14",
 "pv": "A Coruña",
 "loc": "Vedra",
-"h": "2ae229c85dbf",
-"d": "2026-12-24",
+"h": "66824d0f088f",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/a-coruna/ii-papanoelada-cicloturista-concello-de-padron-2026/": {
@@ -25,9 +25,10 @@
 "dt": "2026-12-26",
 "pv": "A Coruña",
 "loc": "Padrón",
-"h": "8c08df579080",
-"d": "2026-12-24",
-"i": true
+"x": "2026-12-26",
+"h": "8484dd6112e7",
+"d": "2026-12-26",
+"i": false
 },
 "/carreras/a-coruna/xviii-duatlon-de-reis-do-concello-de-vimianzo-2027/": {
 "id": "im_fed-tri-galicia_e35a995719f1e2",
@@ -35,8 +36,8 @@
 "dt": "2027-01-10",
 "pv": "A Coruña",
 "loc": "Vimianzo",
-"h": "741faac125ac",
-"d": "2026-12-24",
+"h": "94cb20811bff",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/alava/hiru-haundiak-2027/": {
@@ -60,8 +61,8 @@
 "i": true
 },
 "/carreras/albacete/": {
-"h": "262d3c6d8fd3",
-"d": "2026-12-25",
+"h": "997636a23945",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/albacete/soy-leyenda-gravel-btt-2027/": {
@@ -75,8 +76,18 @@
 "i": true
 },
 "/carreras/alicante/": {
-"h": "1328ae93b12b",
-"d": "2026-12-25",
+"h": "ac1357d1bfbf",
+"d": "2026-12-26",
+"i": true
+},
+"/carreras/alicante/44-san-silvestre-eldense-2026/": {
+"id": "rd202637568",
+"nm": "44ª San Silvestre Eldense",
+"dt": "2026-12-31",
+"pv": "Alicante",
+"loc": "ELDA",
+"h": "ef3fab3f4086",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/alicante/campeonato-de-espana-supersprint-clubes-liga-fetri-2027/": {
@@ -85,8 +96,8 @@
 "dt": "2027-01-30",
 "pv": "Alicante",
 "loc": "La Nucia",
-"h": "33e7a17503b3",
-"d": "2026-12-24",
+"h": "4ff80b2644c0",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/alicante/cross-perleta-maitino-elche-2027/": {
@@ -115,13 +126,13 @@
 "dt": "2027-02-06",
 "pv": "Alicante",
 "loc": "Jijona",
-"h": "3224835608a2",
-"d": "2026-12-24",
+"h": "c7ad1fefb314",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/almeria/": {
-"h": "29e7ea740f8d",
-"d": "2026-12-25",
+"h": "8bcbfc86fc4d",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/almeria/calar-alto-ride-2027/": {
@@ -145,8 +156,8 @@
 "i": true
 },
 "/carreras/andalucia/": {
-"h": "1db04aa71710",
-"d": "2026-12-25",
+"h": "15c7e76790c9",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/andorra/encamp-andorra-spartan-weekend-2027/": {
@@ -170,13 +181,13 @@
 "i": true
 },
 "/carreras/aragon/": {
-"h": "e0630abbd7cd",
-"d": "2026-12-25",
+"h": "8f21ecc8d92d",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/asturias/": {
-"h": "0f399552d2f0",
-"d": "2026-12-25",
+"h": "ffd457e3a5ca",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/asturias/3-san-silvestre-andarina-medal-2026/": {
@@ -185,9 +196,10 @@
 "dt": "2026-12-27",
 "pv": "Asturias",
 "loc": "Coaña",
-"h": "eef1e6cb5b9f",
-"d": "2026-12-25",
-"i": true
+"x": "2026-12-26",
+"h": "d89d0d26ca7b",
+"d": "2026-12-26",
+"i": false
 },
 "/carreras/asturias/41-san-silvestre-navia-2026/": {
 "id": "sm_41ordm-san-silvestre-navia-2026",
@@ -215,8 +227,8 @@
 "dt": "2026-12-28",
 "pv": "Asturias",
 "loc": "Arriondas",
-"h": "66ad38789978",
-"d": "2026-12-24",
+"h": "29a246220180",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/asturias/carrera-de-reyes-5k-san-esteban-2027/": {
@@ -225,8 +237,8 @@
 "dt": "2027-01-09",
 "pv": "Asturias",
 "loc": "San Esteban de Pravia",
-"h": "f95c0236df39",
-"d": "2026-12-25",
+"h": "af4d516cf9c2",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/asturias/carrera-fin-de-ano-lugones-2026/": {
@@ -235,9 +247,10 @@
 "dt": "2026-12-27",
 "pv": "Asturias",
 "loc": "Lugones",
-"h": "22b7e23fba2c",
-"d": "2026-12-24",
-"i": true
+"x": "2026-12-26",
+"h": "30e1711ef76c",
+"d": "2026-12-26",
+"i": false
 },
 "/carreras/asturias/carrera-sariegu-de-anu-nuevu-2027/": {
 "id": "im_empa-t_2004ea6a652b14",
@@ -245,8 +258,8 @@
 "dt": "2027-01-03",
 "pv": "Asturias",
 "loc": "Sariego",
-"h": "14e0b4161099",
-"d": "2026-12-24",
+"h": "224277f32fb3",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/asturias/cayon-trail-2027/": {
@@ -255,8 +268,8 @@
 "dt": "2027-02-06",
 "pv": "Asturias",
 "loc": "Infiesto",
-"h": "9883255b912b",
-"d": "2026-12-24",
+"h": "9b087e51206e",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/asturias/hybrid-norte-vegadeo-2027/": {
@@ -305,8 +318,8 @@
 "dt": "2026-12-31",
 "pv": "Asturias",
 "loc": "Cudillero",
-"h": "8a0beef695b1",
-"d": "2026-12-25",
+"h": "dd7a03496bd7",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/asturias/san-silvestre-de-nava-2026/": {
@@ -315,8 +328,8 @@
 "dt": "2026-12-31",
 "pv": "Asturias",
 "loc": "Nava",
-"h": "caf6b2e721f5",
-"d": "2026-12-24",
+"h": "ca933d8f140a",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/asturias/san-silvestre-de-pilona-2026/": {
@@ -325,9 +338,10 @@
 "dt": "2026-12-27",
 "pv": "Asturias",
 "loc": "Infiesto",
-"h": "97350fec668a",
-"d": "2026-12-24",
-"i": true
+"x": "2026-12-26",
+"h": "342867c5e122",
+"d": "2026-12-26",
+"i": false
 },
 "/carreras/asturias/san-silvestre-de-salas-2026/": {
 "id": "im_empa-t_cb0bc9471cf934",
@@ -346,8 +360,8 @@
 "dt": "2026-12-31",
 "pv": "Asturias",
 "loc": "Langreo",
-"h": "74f9d5507cbb",
-"d": "2026-12-24",
+"h": "9b40ec672df6",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/asturias/san-silvestre-gozoniega-2026/": {
@@ -356,9 +370,10 @@
 "dt": "2026-12-26",
 "pv": "Asturias",
 "loc": "Luanco",
-"h": "a93dd121e0d5",
-"d": "2026-12-24",
-"i": true
+"x": "2026-12-26",
+"h": "a4669b2eb7ca",
+"d": "2026-12-26",
+"i": false
 },
 "/carreras/asturias/san-silvestre-llanes-2026/": {
 "id": "im_empa-t_0f1c6a9ca43639",
@@ -366,8 +381,8 @@
 "dt": "2026-12-31",
 "pv": "Asturias",
 "loc": "Llanes",
-"h": "bdb596e4f28c",
-"d": "2026-12-24",
+"h": "25fe51f7b1e5",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/asturias/san-silvestre-moscona-2026/": {
@@ -376,8 +391,8 @@
 "dt": "2026-12-31",
 "pv": "Asturias",
 "loc": "Grado",
-"h": "63d295fb19b2",
-"d": "2026-12-25",
+"h": "ba4541b269bb",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/asturias/san-silvestre-pola-de-laviana-2026/": {
@@ -386,8 +401,8 @@
 "dt": "2026-12-31",
 "pv": "Asturias",
 "loc": "Pola de Laviana",
-"h": "b31545fc523e",
-"d": "2026-12-24",
+"h": "e346897b57c7",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/asturias/san-silvestre-trail-mieres-del-camino-2026/": {
@@ -396,8 +411,8 @@
 "dt": "2026-12-27",
 "pv": "Asturias",
 "loc": "Mieres",
-"h": "a49a030c0331",
-"d": "2026-12-24",
+"h": "2f54af67da4f",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/asturias/san-silvestre-villaviciosa-2026/": {
@@ -406,8 +421,8 @@
 "dt": "2026-12-31",
 "pv": "Asturias",
 "loc": "Villaviciosa",
-"h": "92f5f4570113",
-"d": "2026-12-24",
+"h": "b02502934f9d",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/asturias/subida-a-pienzu-2027/": {
@@ -507,8 +522,8 @@
 "dt": "2027-01-03",
 "pv": "Asturias",
 "loc": "Villaviciosa",
-"h": "fd8168e81352",
-"d": "2026-12-24",
+"h": "0e54e9b51eea",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/asturias/xii-san-silvestre-castropol-2026/": {
@@ -522,8 +537,8 @@
 "i": true
 },
 "/carreras/atletismo/": {
-"h": "cae58ed101bc",
-"d": "2026-12-25",
+"h": "874704137df6",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/avila/the-getstrong-championship-2027/": {
@@ -537,8 +552,8 @@
 "i": true
 },
 "/carreras/badajoz/": {
-"h": "14cff659eb05",
-"d": "2026-12-25",
+"h": "44391fc37da8",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/badajoz/coal-gravel-race-2027/": {
@@ -562,8 +577,8 @@
 "i": true
 },
 "/carreras/barcelona/": {
-"h": "06180e2510e8",
-"d": "2026-12-25",
+"h": "ed31d07c302a",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/barcelona/40a-mitja-sant-cugat-2027/": {
@@ -717,8 +732,8 @@
 "i": true
 },
 "/carreras/bizkaia/": {
-"h": "d994c2e3650b",
-"d": "2026-12-25",
+"h": "fb8066612966",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/bizkaia/8-mendiak-2027/": {
@@ -802,13 +817,13 @@
 "i": true
 },
 "/carreras/btt/": {
-"h": "7d634bf0f452",
-"d": "2026-12-25",
+"h": "bf85aa5d7c23",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/burgos/": {
-"h": "39c1437b7e35",
-"d": "2026-12-25",
+"h": "74e4385a127b",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/burgos/burgos-roadbook-ruta-on-road-2027/": {
@@ -822,8 +837,8 @@
 "i": true
 },
 "/carreras/caceres/": {
-"h": "ca2a1c39a86f",
-"d": "2026-12-25",
+"h": "924321df8f24",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/caceres/xiii-san-silvestre-de-carrascalejo-2026/": {
@@ -847,8 +862,8 @@
 "i": true
 },
 "/carreras/cadiz/": {
-"h": "400f2bbd17ab",
-"d": "2026-12-25",
+"h": "569cdb20258c",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/cadiz/100-millas-sierras-del-bandolero-2027/": {
@@ -902,13 +917,13 @@
 "i": true
 },
 "/carreras/canarias/": {
-"h": "e24822521b61",
-"d": "2026-12-25",
+"h": "70654abb74d0",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/cantabria/": {
-"h": "ac5eb8480a92",
-"d": "2026-12-25",
+"h": "59b6cb2074a0",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/cantabria/cayon-backyard-2027/": {
@@ -967,8 +982,8 @@
 "dt": "2026-12-27",
 "pv": "Cantabria",
 "loc": "Unquera",
-"h": "4813a66e23dc",
-"d": "2026-12-24",
+"h": "f19b6b38abf0",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/cantabria/trail-pena-cabarga-2027/": {
@@ -1002,8 +1017,8 @@
 "i": true
 },
 "/carreras/castellon/": {
-"h": "69354bf399f2",
-"d": "2026-12-25",
+"h": "5f8dd0981296",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/castellon/cursa-xtrem-almenara-i-la-marxa-al-castell-2027/": {
@@ -1090,28 +1105,28 @@
 "i": false
 },
 "/carreras/castilla-la-mancha/": {
-"h": "eaeb13edd28f",
-"d": "2026-12-25",
+"h": "b0f1695b1b7c",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/castilla-y-leon/": {
-"h": "a7bb3ce50952",
-"d": "2026-12-25",
+"h": "3dd3861e093e",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/cataluna/": {
-"h": "ad6a331af1da",
-"d": "2026-12-25",
+"h": "0a960036bd3e",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/ciclismo/": {
-"h": "5002a25960b5",
-"d": "2026-12-25",
+"h": "51b1cce0c9c3",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/ciudad-real/": {
-"h": "f429378cfb2a",
-"d": "2026-12-25",
+"h": "afb5dd08add9",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/ciudad-real/el-privilegio-100-millas-2027/": {
@@ -1155,18 +1170,18 @@
 "i": true
 },
 "/carreras/comunitat-valenciana/": {
-"h": "c6f5046d4d6b",
-"d": "2026-12-25",
+"h": "ceb5d8ff3c7e",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/cordoba/": {
-"h": "66610c47283b",
-"d": "2026-12-25",
+"h": "02261318c57a",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/crossfit/": {
-"h": "1a588a0b1f73",
-"d": "2026-12-25",
+"h": "d2f1f8cac6a6",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/cuenca/iv-tour-cycling-serrana-conquense-2027/": {
@@ -1180,13 +1195,13 @@
 "i": true
 },
 "/carreras/extremadura/": {
-"h": "34c0dc05a0bf",
-"d": "2026-12-25",
+"h": "5cf47f4e6fe3",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/galicia/": {
-"h": "c31e789dc9a6",
-"d": "2026-12-25",
+"h": "2358a7bfbf3e",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/gipuzkoa/san-silvestre-donostiarra-2026/": {
@@ -1200,8 +1215,8 @@
 "i": true
 },
 "/carreras/girona/": {
-"h": "967473f56c70",
-"d": "2026-12-25",
+"h": "3873bda1d5b8",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/girona/crematorrons-a-breda-14km-24km-2027/": {
@@ -1245,8 +1260,8 @@
 "i": true
 },
 "/carreras/granada/": {
-"h": "cac8bc1d29ca",
-"d": "2026-12-25",
+"h": "b72b3fbd5bf4",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/granada/16-snow-running-sierra-nevada-2027/": {
@@ -1300,8 +1315,8 @@
 "i": true
 },
 "/carreras/huelva/": {
-"h": "da418022ad1d",
-"d": "2026-12-25",
+"h": "0b4b3a4b5235",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/huelva/cicloturista-la-leyenda-de-tartessos-2027/": {
@@ -1345,8 +1360,8 @@
 "i": true
 },
 "/carreras/huesca/": {
-"h": "c8b9f5a2a07c",
-"d": "2026-12-25",
+"h": "f8a8def89106",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/huesca/gran-maraton-montanas-de-benasque-2027/": {
@@ -1370,13 +1385,13 @@
 "i": true
 },
 "/carreras/hybrid-race/": {
-"h": "feedb5b82777",
-"d": "2026-12-25",
+"h": "17690ede08eb",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/illes-balears/": {
-"h": "bedd8d37f66b",
-"d": "2026-12-25",
+"h": "2cbe40e3c490",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/illes-balears/deka-ibiza-2027/": {
@@ -1430,8 +1445,8 @@
 "i": true
 },
 "/carreras/jaen/": {
-"h": "95aacd87348f",
-"d": "2026-12-25",
+"h": "29518c8b0354",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/jaen/andalucia-bike-race-by-garmin-2027/": {
@@ -1465,8 +1480,8 @@
 "i": true
 },
 "/carreras/las-palmas/": {
-"h": "aeab9b319676",
-"d": "2026-12-25",
+"h": "fcd0296a74ed",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/las-palmas/hibox-hybrid-race-2027/": {
@@ -1500,8 +1515,8 @@
 "i": true
 },
 "/carreras/leon/": {
-"h": "62ba3df6bc90",
-"d": "2026-12-25",
+"h": "3c4bb1a565db",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/leon/10k-ciudad-de-astorga-2027/": {
@@ -1540,8 +1555,8 @@
 "dt": "2026-12-26",
 "pv": "León",
 "loc": "Valdefresno",
-"h": "f85b015a36e3",
-"d": "2026-12-24",
+"h": "88669cf60928",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/leon/xv-transcandamia-2027/": {
@@ -1550,13 +1565,13 @@
 "dt": "2027-01-17",
 "pv": "León",
 "loc": "León",
-"h": "d2905bbbee7f",
-"d": "2026-12-24",
+"h": "9289861d8ee8",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/lleida/": {
-"h": "9bd0d6f5991b",
-"d": "2026-12-25",
+"h": "09627c22e3fd",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/lleida/hoka-val-d-aran-by-utmb-2027/": {
@@ -1570,8 +1585,8 @@
 "i": true
 },
 "/carreras/lugo/": {
-"h": "7283c84ff37a",
-"d": "2026-12-25",
+"h": "0cdf6dd2936f",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/lugo/quiroga-trail-challenge-2027/": {
@@ -1606,8 +1621,8 @@
 "i": false
 },
 "/carreras/madrid/": {
-"h": "3980bbec00c9",
-"d": "2026-12-25",
+"h": "b404392f36d9",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/madrid/33k-1500-epic-alameda-trail-2027/": {
@@ -1646,8 +1661,8 @@
 "dt": "2027-07-10",
 "pv": "Madrid",
 "loc": "Madrid",
-"h": "7711d4aa53d4",
-"d": "2026-12-24",
+"h": "6238ab4ff4dc",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/madrid/fitness-park-hyrox-madrid-2027/": {
@@ -1762,8 +1777,8 @@
 "i": true
 },
 "/carreras/malaga/": {
-"h": "a648718f1d92",
-"d": "2026-12-25",
+"h": "2a0e78a49e5d",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/malaga/101-km-en-24-horas-de-la-legion-2027/": {
@@ -1938,8 +1953,8 @@
 "i": true
 },
 "/carreras/navarra/": {
-"h": "0c3646e71616",
-"d": "2026-12-25",
+"h": "1f61206fafff",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/navarra/vii-urdiaingo-ziklo-krossa-2027/": {
@@ -1953,8 +1968,8 @@
 "i": true
 },
 "/carreras/ourense/": {
-"h": "b17d722b120a",
-"d": "2026-12-25",
+"h": "bc8b6bb04c2f",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/ourense/cavernicola-race-mapfre-barbadas-2027/": {
@@ -1978,13 +1993,13 @@
 "i": true
 },
 "/carreras/pais-vasco/": {
-"h": "de7e7e2e1dad",
-"d": "2026-12-25",
+"h": "8d675f7653a4",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/pontevedra/": {
-"h": "30a065e97b13",
-"d": "2026-12-25",
+"h": "5bb6cfed4861",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/pontevedra/deka-vigo-2027/": {
@@ -2028,8 +2043,8 @@
 "i": true
 },
 "/carreras/salamanca/": {
-"h": "141e13124549",
-"d": "2026-12-25",
+"h": "06f474a39926",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/salamanca/i-carrera-popular-salamanca-de-puente-a-puente-10k-2027/": {
@@ -2093,8 +2108,8 @@
 "i": true
 },
 "/carreras/santa-cruz-de-tenerife/": {
-"h": "87d91fc00299",
-"d": "2026-12-25",
+"h": "4e9a25bfec5e",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/santa-cruz-de-tenerife/chindia-bike-experience-2027/": {
@@ -2148,8 +2163,8 @@
 "i": true
 },
 "/carreras/sevilla/": {
-"h": "47b1014bd52f",
-"d": "2026-12-25",
+"h": "708e7cc7bfee",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/sevilla/circuito-diputacion-de-sevilla-el-ronquillo-2027/": {
@@ -2264,8 +2279,8 @@
 "i": true
 },
 "/carreras/tarragona/": {
-"h": "92bba2e528ca",
-"d": "2026-12-25",
+"h": "60c6c6f5ffae",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/tarragona/cursa-dels-nassos-mont-roig-del-camp-2026/": {
@@ -2289,8 +2304,8 @@
 "i": true
 },
 "/carreras/teruel/": {
-"h": "cf7f8bc9af45",
-"d": "2026-12-25",
+"h": "788bd8a32713",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/teruel/iv-utrillas-carbon-trail-2027/": {
@@ -2324,8 +2339,8 @@
 "i": true
 },
 "/carreras/toledo/": {
-"h": "a33c084b7850",
-"d": "2026-12-25",
+"h": "66fb63a79b70",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/toledo/carrera-el-roscon-santa-cruz-de-la-zarza-toledo-2027/": {
@@ -2398,6 +2413,16 @@
 "d": "2026-12-24",
 "i": true
 },
+"/carreras/toledo/toledo-bike-maraton-mtb-2027/": {
+"id": "sm_toledo-bike-maraton-mtb-2027",
+"nm": "Toledo Bike Maraton MTB 2027",
+"dt": "2027-05-16",
+"pv": "Toledo",
+"loc": "Toledo",
+"h": "f40bb1fbb0a7",
+"d": "2026-12-26",
+"i": true
+},
 "/carreras/toledo/trail-vi-san-pablo-desafio-la-morra-2027/": {
 "id": "sm_trail-vi-san-pablo-desafo-la-morra",
 "nm": "Trail VI San Pablo (Desafío la Morra)",
@@ -2449,18 +2474,18 @@
 "i": true
 },
 "/carreras/trail/": {
-"h": "a329f149195e",
-"d": "2026-12-25",
+"h": "ad42bba9dc6f",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/triatlon/": {
-"h": "16320bf9883f",
-"d": "2026-12-25",
+"h": "a0aa18d28362",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/valencia/": {
-"h": "fecdfb901a89",
-"d": "2026-12-25",
+"h": "d85a559987a2",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/valencia/3-memorandum-alina-sanfelix-2027/": {
@@ -2675,8 +2700,8 @@
 "i": true
 },
 "/carreras/zaragoza/": {
-"h": "150b71cd9188",
-"d": "2026-12-25",
+"h": "be1d06020863",
+"d": "2026-12-26",
 "i": true
 },
 "/carreras/zaragoza/gran-premio-zaragoza-xcc-short-track-2027/": {
