@@ -251,7 +251,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 'Cabinet Grote
 a{color:var(--ac);text-underline-offset:3px}
 .hd{max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:12px;flex-wrap:wrap}
 .lg{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font:900 24px 'Cabinet Grotesk',sans-serif;letter-spacing:-.02em}
-.lg img{width:32px;height:32px;border-radius:8px}
+.lg img{display:block;width:78px;height:30px}
 .nv{display:flex;gap:18px;font-weight:600;font-size:15px}.nv a{color:var(--fg);text-decoration:none}.nv a:hover{color:var(--ac)}
 main{max-width:740px;margin:0 auto;padding:8px 0 56px}main.wide{max-width:1040px}
 h1{font:900 clamp(30px,5.5vw,46px)/1.08 'Cabinet Grotesk',sans-serif;letter-spacing:-.025em;margin:.3em 0 .35em;text-wrap:balance}
@@ -295,10 +295,10 @@ def page(title, desc, path, body, kind='website', ld=None, robots=None, img=None
 {f'<meta name="robots" content="{robots}">' if robots else ''}<meta name="theme-color" content="#E5121B">
 <meta property="og:type" content="{kind}"><meta property="og:site_name" content="Vybra"><meta property="og:locale" content="es_ES"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{E(img)}">{og_time}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{E(img)}">
-<link rel="icon" href="/img/logo/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Blog de Vybra" href="/rss.xml">
+<link rel="icon" href="/img/logo/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/img/logo/icono-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/img/logo/icono-180.png"><link rel="alternate" type="application/rss+xml" title="Blog de Vybra" href="/rss.xml">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap">
 <link rel="stylesheet" href="/carreras/seo.css?v={CSSV}">{ldj}</head><body>
-<header class="hd"><a class="lg" href="/"><img src="/img/logo/favicon.svg" alt="" width="32" height="32">Vybra</a><nav class="nv" aria-label="Principal"><a href="/carreras/">Carreras</a><a href="/carreras/andalucia/">Andalucía</a><a href="/blog/">Blog</a></nav></header>
+<header class="hd"><a class="lg" href="/" aria-label="Vybra, inicio"><picture><source media="(prefers-color-scheme:dark)" srcset="/img/logo/vybra-logo-dark.svg"><img src="/img/logo/vybra-logo.svg" alt="Vybra" width="78" height="30"></picture></a><nav class="nv" aria-label="Principal"><a href="/carreras/">Carreras</a><a href="/carreras/andalucia/">Andalucía</a><a href="/blog/">Blog</a></nav></header>
 <main{' class="wide"' if wide else ''}>{body}</main>
 <footer class="ft"><p><strong>Vybra</strong> · Conecta con el deporte. Calendario de carreras de España, Portugal y Andorra. <a href="/">Abrir Vybra</a> · <a href="/blog/">Blog</a> · <a href="/rss.xml">RSS</a></p>
 <p>{AFFTXT}</p></footer></body></html>'''
@@ -415,7 +415,7 @@ def build_posts():
                f'<section class="arm"><h2>Sigue leyendo</h2><div class="arr">' + ''.join(f'<a href="/blog/{q["slug"]}/"><img src="{q["ims"]}" alt="" loading="lazy" width="96" height="72"><span><em>{typ(q)}</em><b>{E(q["title"])}</b></span></a>' for q in rel) + '</div></section></article></main>')
         ld = [{'@context': 'https://schema.org', '@type': 'Article', 'headline': p['title'], 'description': p['description'], 'datePublished': p['date'], 'dateModified': mod,
                'inLanguage': 'es', 'mainEntityOfPage': SITE + path, 'author': {'@type': 'Organization', 'name': 'Vybra', 'url': SITE},
-               'publisher': {'@type': 'Organization', 'name': 'Vybra', 'url': SITE, 'logo': {'@type': 'ImageObject', 'url': SITE + '/img/logo/favicon.svg'}}},
+               'publisher': {'@type': 'Organization', 'name': 'Vybra', 'url': SITE, 'logo': {'@type': 'ImageObject', 'url': SITE + '/img/logo/icono-512.png'}}},
               {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
                   {'@type': 'ListItem', 'position': 1, 'name': 'Vybra', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'Noticias', 'item': SITE + '/blog/'},
                   {'@type': 'ListItem', 'position': 3, 'name': p['title'], 'item': SITE + path}]}]
