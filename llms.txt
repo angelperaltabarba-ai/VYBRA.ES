@@ -1,0 +1,64 @@
+# Vybra
+
+> Vybra es un calendario online de carreras y pruebas deportivas de España, Portugal y Andorra: carreras populares, trail, BTT, ciclismo, triatlón, HYROX y CrossFit, con mapa, fechas de inscripción y enlace a la web oficial.
+
+- Web: https://vybra.eu/
+- Email: vybraes@gmail.com
+- Instagram: https://www.instagram.com/vybra_es/
+- Premio: ganadora de la XII Gala LabProCom, Universidad de Sevilla, diciembre de 2026
+- El calendario se actualiza cada día. Las fechas las fija cada organización.
+
+## Preguntas frecuentes
+
+### ¿Qué es Vybra?
+Vybra es un calendario online de carreras y pruebas deportivas de España, Portugal y Andorra: carreras populares, trail, BTT, ciclismo, triatlón, HYROX y CrossFit, con mapa, fechas de inscripción y enlace a la web oficial.
+
+### ¿Cuánto cuesta usar Vybra?
+Buscar carreras y ver sus fechas es gratis. Hay planes de pago opcionales: Vybra Plus, 1,99 € al mes; Vybra Podio, 5,99 € al mes; y Vybra Amigos, 7,99 € al mes para dos personas.
+
+### ¿Me puedo inscribir en una carrera desde Vybra?
+Vybra te lleva a la web oficial de cada prueba, y allí te inscribes. No cobra comisión por la inscripción.
+
+### ¿Qué carreras aparecen?
+Ahora mismo hay 1026 pruebas próximas en España, ordenadas por provincia, deporte y fecha. También hay pruebas de Portugal y Andorra.
+
+### ¿Cómo sé si la inscripción está abierta?
+Cada prueba indica si la inscripción está abierta, cuándo cierra o si se han agotado las plazas, cuando la organización lo publica. El calendario se revisa cada día.
+
+### ¿Cómo aviso de un error o añado una carrera?
+Escribe a vybraes@gmail.com con el nombre de la prueba y su web oficial.
+
+## Secciones
+
+- [Qué es Vybra, precios y equipo](https://vybra.eu/blog/que-es-vybra/)
+- [Todas las carreras por provincia y deporte](https://vybra.eu/carreras/)
+- [Carreras populares y atletismo](https://vybra.eu/carreras/atletismo/)
+- [Trail y carreras de montaña](https://vybra.eu/carreras/trail/)
+- [Pruebas de BTT](https://vybra.eu/carreras/btt/)
+- [Marchas y pruebas de ciclismo](https://vybra.eu/carreras/ciclismo/)
+- [Triatlones y duatlones](https://vybra.eu/carreras/triatlon/)
+- [HYROX, DEKA y carreras híbridas](https://vybra.eu/carreras/hybrid-race/)
+- [Competiciones de CrossFit](https://vybra.eu/carreras/crossfit/)
+- [Carreras en Andalucía](https://vybra.eu/carreras/andalucia/)
+- [Carreras en Almería](https://vybra.eu/carreras/almeria/)
+- [Carreras en Cádiz](https://vybra.eu/carreras/cadiz/)
+- [Carreras en Córdoba](https://vybra.eu/carreras/cordoba/)
+- [Carreras en Granada](https://vybra.eu/carreras/granada/)
+- [Carreras en Huelva](https://vybra.eu/carreras/huelva/)
+- [Carreras en Jaén](https://vybra.eu/carreras/jaen/)
+- [Carreras en Málaga](https://vybra.eu/carreras/malaga/)
+- [Carreras en Sevilla](https://vybra.eu/carreras/sevilla/)
+
+## Guías recientes
+
+- [BTT: guía de modalidades para elegir tu primera prueba](https://vybra.eu/blog/btt-guia-modalidades-primera-prueba/): XCO, maratón, media maratón, enduro o descenso: qué significa cada formato de BTT, qué mirar en la ficha y ejemplos reales del calendario andaluz de 2027.
+- [Qué es Vybra: todas tus carreras en un solo sitio](https://vybra.eu/blog/que-es-vybra/): Un calendario para encontrar tu próxima carrera, saber si la inscripción sigue abierta y organizar la temporada. Qué incluye, cuánto cuesta y quién lo hace.
+- [Carreras en Andalucía este fin de semana (26 y 27 de diciembre): San Silvestres en Sevilla, Cádiz y Almería](https://vybra.eu/blog/carreras-andalucia-fin-de-semana-26-27-diciembre/): Carreras del sábado 26 y el domingo 27 de diciembre en Andalucía: San Silvestres en Sevilla, Cádiz, Almería y Huelva, con distancias y consejos para el día.
+- [Dónde dormir en Málaga para correr en enero y febrero de 2027](https://vybra.eu/blog/donde-dormir-malaga-carreras-enero-febrero/): Alhaurín, Álora, Torremolinos o Montes de Málaga: pruebas de la provincia, qué zona elegir para dormir y cómo reservar bien la víspera de la carrera.
+- [Primera 10K: 8 errores de principiante que conviene evitar](https://vybra.eu/blog/errores-primera-10k-guia-principiantes/): Salir demasiado rápido, estrenar zapatillas o no leer el reglamento: los fallos más comunes en una primera 10K y cómo evitarlos, con pruebas de Andalucía.
+- [Carreras en Sevilla hasta finales de enero: San Silvestres y medias maratones](https://vybra.eu/blog/carreras-sevilla-hasta-finales-de-enero/): Calendario de carreras en la provincia de Sevilla del 21 de diciembre al 31 de enero: San Silvestres, un cross de montaña y cuatro medias maratones, con fechas y enlaces.
+- [Carreras en Andalucía del 21 de diciembre al 3 de enero: agenda de Navidad y Fin de Año](https://vybra.eu/blog/carreras-andalucia-semana-navidad-fin-de-ano/): Qué carreras hay en Andalucía la semana del 21 al 27 de diciembre y las primeras citas de la siguiente, con fechas, provincias y enlaces para inscribirte.
+- [Tu primer trail: guía práctica para empezar sin sufrir de más](https://vybra.eu/blog/primer-trail-guia-para-empezar/): Qué es el trail running, qué material necesitas de verdad, cómo leer una ficha de prueba y cómo elegir tu primera carrera de montaña en Andalucía.
+- [Carreras en Andalucía en enero de 2027: medias maratones, trails y populares](https://vybra.eu/blog/carreras-andalucia-enero-2027/): Las pruebas de enero de 2027 en Andalucía que ya están en el calendario de Vybra, por fecha y con enlaces a la ficha y a la web oficial.
+- [Dónde dormir para una carrera: guía para reservar alojamiento sin liarte](https://vybra.eu/blog/donde-dormir-carrera-guia/): Cómo elegir alojamiento para una media maratón, un trail o una prueba de fin de semana: cuándo reservar, qué filtros usar y qué mirar antes de confirmar.
+- [San Silvestres en Andalucía 2026: calendario por fechas y provincias](https://vybra.eu/blog/san-silvestres-andalucia-2026/): Todas las carreras de fin de año de Andalucía que están en el calendario de Vybra, del 19 al 31 de diciembre, con enlace a su ficha y a la web de la prueba.

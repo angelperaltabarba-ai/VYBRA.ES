@@ -20,5 +20,5 @@ jobs:
         run: |
           git config user.name "Vybra bot"
           git config user.email "bot@vybra.eu"
-          git add -A blog carreras sitemap.xml rss.xml robots.txt
+          git add -A blog carreras sitemap.xml rss.xml robots.txt llms.txt
           git diff --cached --quiet || (git commit -m "Blog/SEO: reconstrucción diaria" && git push)

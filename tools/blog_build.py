@@ -702,6 +702,44 @@ def build_places():
     return made
 
 
+# ---------- resumen para asistentes de IA (llms.txt); el artículo está en blog/posts ----------
+SOBRE = 'Vybra es un calendario online de carreras y pruebas deportivas de España, Portugal y Andorra: carreras populares, trail, BTT, ciclismo, triatlón, HYROX y CrossFit, con mapa, fechas de inscripción y enlace a la web oficial.'
+
+
+def planes():
+    """Precios leídos de index.html, para que esta página nunca se quede atrás."""
+    t = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    eur = lambda n: f'{float(n):.2f}'.replace('.', ',') + ' €'
+    out = {}
+    for k in ('plus', 'podio', 'amigos'):
+        m = re.search(r"\{k:'" + k + r"',n:'([^']+)',price:([\d.]+),(?:[^{}]*?)yr:([\d.]+)", t)
+        out[k] = (m[1], eur(m[2]), eur(m[3]))
+    return out
+
+
+def faq_vybra():
+    p = planes()
+    n = sum(r.get('country', 'ES') == 'ES' for r in EVENTS)
+    return [
+        ('¿Qué es Vybra?', SOBRE),
+        ('¿Cuánto cuesta usar Vybra?', f'Buscar carreras y ver sus fechas es gratis. Hay planes de pago opcionales: {p["plus"][0]}, {p["plus"][1]} al mes; {p["podio"][0]}, {p["podio"][1]} al mes; y {p["amigos"][0]}, {p["amigos"][1]} al mes para dos personas.'),
+        ('¿Me puedo inscribir en una carrera desde Vybra?', 'Vybra te lleva a la web oficial de cada prueba, y allí te inscribes. No cobra comisión por la inscripción.'),
+        ('¿Qué carreras aparecen?', f'Ahora mismo hay {n} pruebas próximas en España, ordenadas por provincia, deporte y fecha. También hay pruebas de Portugal y Andorra.'),
+        ('¿Cómo sé si la inscripción está abierta?', 'Cada prueba indica si la inscripción está abierta, cuándo cierra o si se han agotado las plazas, cuando la organización lo publica. El calendario se revisa cada día.'),
+        ('¿Cómo aviso de un error o añado una carrera?', 'Escribe a vybraes@gmail.com con el nombre de la prueba y su web oficial.'),
+    ]
+
+
+def build_llms(posts):
+    secc = [('/blog/que-es-vybra/', 'Qué es Vybra, precios y equipo'), ('/carreras/', 'Todas las carreras por provincia y deporte')]
+    secc += [('/carreras/' + SPORTS[k][0] + '/', SPORTS[k][1]) for k in SPORTS if '/carreras/' + SPORTS[k][0] + '/' in PAGES]
+    secc += [(p, 'Carreras en ' + n) for n, p in ((n, '/carreras/' + slugify(n) + '/') for n in ['Andalucía'] + AND_PV) if p in PAGES]
+    txt = f'# Vybra\n\n> {SOBRE}\n\n- Web: {SITE}/\n- Email: vybraes@gmail.com\n- Instagram: https://www.instagram.com/vybra_es/\n- Premio: ganadora de la XII Gala LabProCom, Universidad de Sevilla, diciembre de 2026\n- El calendario se actualiza cada día. Las fechas las fija cada organización.\n\n## Preguntas frecuentes\n\n'
+    txt += ''.join(f'### {a}\n{b}\n\n' for a, b in faq_vybra())
+    txt += '## Secciones\n\n' + ''.join(f'- [{n}]({SITE}{u})\n' for u, n in secc) + '\n## Guías recientes\n\n' + ''.join(f'- [{p["title"]}]({SITE}/blog/{p["slug"]}/): {p["description"]}\n' for p in posts[:15])
+    open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write(txt)
+
+
 def build_feeds(posts, places):
     urls = [('/', TODAY, 'daily'), ('/blog/', posts[0]['date'] if posts else TODAY, 'daily')]
     urls += [(f'/blog/{p["slug"]}/', p.get('updated') or p['date'], 'monthly') for p in posts]
@@ -737,4 +775,8 @@ if __name__ == '__main__':
     json.dump(dict(sorted(PAGES.items())), open(PJ, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     json.dump(PATHS, open(os.path.join(ROOT, 'carreras', 'paginas.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     build_feeds(posts, None)
+    try:
+        build_llms(posts)
+    except Exception as e:  # nunca debe parar la reconstrucción diaria
+        print('llms.txt no se ha actualizado:', e)
     print(f'{len(posts)} artículos · {len(live)} listados · {len(races)} páginas de prueba · {len(EVENTS)} pruebas en el calendario · fecha {TODAY}')
