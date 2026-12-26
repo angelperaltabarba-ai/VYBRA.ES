@@ -1,5 +1,6 @@
 ---
 title: Tu primer trail: guía práctica para empezar sin sufrir de más
+seo: Tu primer trail: guía práctica para empezar
 description: Qué es el trail running, qué material necesitas de verdad, cómo leer una ficha de prueba y cómo elegir tu primera carrera de montaña en Andalucía.
 date: 2026-12-19
 img: trail
