@@ -50,11 +50,18 @@ def bkaid():
 
 
 BKAID = bkaid()
-AFF = bool(BKAID or re.search(r"const BKRED='[^']+';", open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()))
+S22 = (re.search(r"const S22AID='([^']*)';", open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()) or [0, ''])[1]
+AFF = bool(BKAID or S22 or re.search(r"const BKRED='[^']+';", open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()))
 AFFTXT = 'Los enlaces a Booking.com son de afiliado: si reservas, Vybra puede recibir una comisión sin coste extra para ti.' if AFF else 'Vybra no vende viajes: los precios y la reserva están en Booking.com.'
 
 
 def booking(place, day=None, label='blog'):
+    if S22:  # misma cuenta de Stay22 que index.html
+        q = 'https://www.stay22.com/allez/booking?aid=' + S22 + '&campaign=' + urllib.parse.quote(label) + '&address=' + urllib.parse.quote(place)
+        if day and day >= TODAY:
+            x = datetime.date.fromisoformat(day)
+            q += '&checkin=' + (x - datetime.timedelta(days=1)).isoformat() + '&checkout=' + day
+        return q + '&adults=1&lang=es&currency=EUR'
     q = 'https://www.booking.com/searchresults.es.html?ss=' + urllib.parse.quote(place)
     if day and day >= TODAY:
         x = datetime.date.fromisoformat(day)
@@ -129,7 +136,7 @@ def events_table(rows, lbl='tabla'):
         links = [f'<a href="{own}" data-ev="{E(r["id"])}">Ver la prueba</a>' if own else f'<a href="/#c={E(urllib.parse.quote(r["id"]))}" data-ev="{E(r["id"])}">Ver la prueba</a>']
         if official.startswith('http'):
             links.append(f'<a href="{E(official)}" rel="noopener" target="_blank">Web de la prueba</a>')
-        links.append(f'<a href="{E(booking((r.get("loc") or r.get("pv") or "") + ", España", r["dt"], lbl))}" rel="sponsored noopener" target="_blank">Dormir cerca</a>')
+        links.append(f'<a href="{E(booking((r.get("loc") or r.get("pv") or "") + (", Portugal" if r.get("country") == "PT" else ", Andorra" if r.get("country") == "AD" else ", España"), r["dt"], lbl))}" rel="sponsored noopener" target="_blank">Dormir cerca</a>')
         h.append(f'<tr><td data-l="Fecha"><b>{E(fdate(r["dt"]))}</b><small>{E(DIAS[datetime.date.fromisoformat(r["dt"]).weekday()])}{E(hora)}{" · Fecha estimada" if r.get("fecha_est") else ""}</small></td>'
                  f'<td data-l="Prueba"><b>{E(r["nm"])}</b><small>{(E(r["dist"]) + " · ") if r.get("dist") else ""}{E(r.get("sp") or "")}{(" · " + E(st)) if st else ""}</small></td>'
                  f'<td data-l="Lugar">{E(r.get("loc") or "")}<small>{E(r.get("pv") or "")}</small></td>'
@@ -148,7 +155,7 @@ def inline(s):
     def lk(m):
         t, u = m.group(1), html.unescape(m.group(2))
         ext = u.startswith('http')
-        rel = ' rel="sponsored noopener" target="_blank"' if 'booking.com' in u else (' rel="noopener" target="_blank"' if ext and 'vybra.eu' not in u else '')
+        rel = ' rel="sponsored noopener" target="_blank"' if 'booking.com' in u or 'stay22.com' in u else (' rel="noopener" target="_blank"' if ext and 'vybra.eu' not in u else '')
         return f'<a href="{E(u)}"{rel}>{t}</a>'
     return re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lk, s)
 
@@ -298,7 +305,7 @@ def page(title, desc, path, body, kind='website', ld=None, robots=None, img=None
 <meta property="og:type" content="{kind}"><meta property="og:site_name" content="Vybra"><meta property="og:locale" content="es_ES"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{E(img)}">{og_time}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{E(img)}">
 <link rel="icon" href="/img/logo/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/img/logo/icono-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/img/logo/icono-180.png"><link rel="alternate" type="application/rss+xml" title="Blog de Vybra" href="/rss.xml">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap">
+<script src="/stay22.js" defer></script><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap">
 <link rel="stylesheet" href="/carreras/seo.css?v={CSSV}">{ldj}</head><body>
 <header class="hd"><a class="lg" href="/" aria-label="Vybra, inicio"><picture><source media="(prefers-color-scheme:dark)" srcset="/img/logo/vybra-logo-dark.svg"><img src="/img/logo/vybra-logo.svg" alt="Vybra" width="78" height="30"></picture></a><nav class="nv" aria-label="Principal"><a href="/carreras/">Carreras</a><a href="/carreras/andalucia/">Andalucía</a><a href="/blog/">Blog</a></nav></header>
 <main{' class="wide"' if wide else ''}>{body}</main>
