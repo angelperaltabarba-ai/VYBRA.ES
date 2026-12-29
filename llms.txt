@@ -20,7 +20,7 @@ Buscar carreras y ver sus fechas es gratis. Hay planes de pago opcionales: Vybra
 Vybra te lleva a la web oficial de cada prueba, y allí te inscribes. No cobra comisión por la inscripción.
 
 ### ¿Qué carreras aparecen?
-Ahora mismo hay 992 pruebas próximas en España, ordenadas por provincia, deporte y fecha. También hay pruebas de Portugal y Andorra.
+Ahora mismo hay 982 pruebas próximas en España, ordenadas por provincia, deporte y fecha. También hay pruebas de Portugal y Andorra.
 
 ### ¿Cómo sé si la inscripción está abierta?
 Cada prueba indica si la inscripción está abierta, cuándo cierra o si se han agotado las plazas, cuando la organización lo publica. El calendario se revisa cada día.
@@ -51,6 +51,7 @@ Escribe a vybraes@gmail.com con el nombre de la prueba y su web oficial.
 
 ## Guías recientes
 
+- [Tu primera media maratón: guía práctica para prepararla bien](https://vybra.eu/blog/primera-media-maraton-guia-preparar/): Cómo elegir la prueba, planificar los entrenos, ensayar el día D y repartir el esfuerzo en tu primera media maratón, con citas reales del calendario andaluz de 2027.
 - [Carreras en Andalucía del 28 de diciembre al 10 de enero: San Silvestres y primeras citas de 2027](https://vybra.eu/blog/carreras-andalucia-28-diciembre-10-enero/): Agenda de carreras en Andalucía del 28 de diciembre al 3 de enero y las primeras citas del 10 de enero, con provincias, distancias y qué conviene confirmar.
 - [BTT: guía de modalidades para elegir tu primera prueba](https://vybra.eu/blog/btt-guia-modalidades-primera-prueba/): XCO, maratón, media maratón, enduro o descenso: qué significa cada formato de BTT, qué mirar en la ficha y ejemplos reales del calendario andaluz de 2027.
 - [Cursa dels Nassos 2026: recorrido y salida en Barcelona](https://vybra.eu/blog/cursa-dels-nassos-2026-recorrido-salida-barcelona/): La San Silvestre de Barcelona calle a calle: horarios de salida, metro y tranvía, guardarropa, dorsales y dónde está la meta.
@@ -65,4 +66,3 @@ Escribe a vybraes@gmail.com con el nombre de la prueba y su web oficial.
 - [San Silvestre Vitoria 2026: recorrido y plano oficial](https://vybra.eu/blog/san-silvestre-vitoria-2026-recorrido-plano/): Seis kilómetros desde Mendizabala según el plano de la Policía Local, con los puntos kilométricos, la carrera txiki y la recogida de dorsales.
 - [San Silvestre Zaragoza 2026: recorrido y nueva meta](https://vybra.eu/blog/san-silvestre-zaragoza-2026-recorrido-nueva-meta/): Salida en el Coso, dos puentes sobre el Ebro y meta nueva en San Vicente de Paúl. Calles, horarios, dorsales y dónde quedar al terminar.
 - [Carreras en Andalucía este fin de semana (26 y 27 de diciembre): San Silvestres en Sevilla, Cádiz y Almería](https://vybra.eu/blog/carreras-andalucia-fin-de-semana-26-27-diciembre/): Carreras del sábado 26 y el domingo 27 de diciembre en Andalucía: San Silvestres en Sevilla, Cádiz, Almería y Huelva, con distancias y consejos para el día.
-- [Dónde dormir en Málaga para correr en enero y febrero de 2027](https://vybra.eu/blog/donde-dormir-malaga-carreras-enero-febrero/): Alhaurín, Álora, Torremolinos o Montes de Málaga: pruebas de la provincia, qué zona elegir para dormir y cómo reservar bien la víspera de la carrera.
