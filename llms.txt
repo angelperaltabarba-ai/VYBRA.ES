@@ -20,7 +20,7 @@ Buscar carreras y ver sus fechas es gratis. Hay planes de pago opcionales: Vybra
 Vybra te lleva a la web oficial de cada prueba, y allí te inscribes. No cobra comisión por la inscripción.
 
 ### ¿Qué carreras aparecen?
-Ahora mismo hay 980 pruebas próximas en España, ordenadas por provincia, deporte y fecha. También hay pruebas de Portugal y Andorra.
+Ahora mismo hay 976 pruebas próximas en España, ordenadas por provincia, deporte y fecha. También hay pruebas de Portugal y Andorra.
 
 ### ¿Cómo sé si la inscripción está abierta?
 Cada prueba indica si la inscripción está abierta, cuándo cierra o si se han agotado las plazas, cuando la organización lo publica. El calendario se revisa cada día.
